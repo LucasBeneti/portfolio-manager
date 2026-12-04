@@ -13,6 +13,34 @@ import {
 import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
 import { useGetAssetsQuotes } from '@/queries/useGetAssetsQuotes';
 
+function readStoredValue<T>(key: string): T | undefined {
+  const raw = localStorage.getItem(key);
+  if (!raw || raw === 'undefined') {
+    return undefined;
+  }
+
+  try {
+    return JSON.parse(raw) as T;
+  } catch (error) {
+    console.error(`Não foi possível ler ${key} do localStorage.`, error);
+    return undefined;
+  }
+}
+
+function readStoredArray<T>(key: string): Array<T> | undefined {
+  const value = readStoredValue<unknown>(key);
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (!Array.isArray(value)) {
+    console.error(`O valor de ${key} não é uma lista; ignorando.`);
+    return undefined;
+  }
+
+  return value as Array<T>;
+}
+
 export function UserInformationProvider(props: React.PropsWithChildren) {
   const [userObjectives, setUserObjectives] = React.useState<UserObjectives>();
   const [userAssets, setUserAssets] = React.useState<Array<Asset>>([]);
@@ -59,47 +87,73 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
     );
   }
 
-  React.useEffect(() => {
-    const storedUserAssets = localStorage.getItem(
-      `${LOCAL_STORAGE_PREFIX}userAssets`
-    );
-    const storedUserObjectives = localStorage.getItem(
-      `${LOCAL_STORAGE_PREFIX}userObjectives`
-    );
-    const storedUserSuggestions = localStorage.getItem(
-      `${LOCAL_STORAGE_PREFIX}userSuggestions`
-    );
-    const storedInvestmentSuggestion = localStorage.getItem(
-      `${LOCAL_STORAGE_PREFIX}investmentSuggestion`
+  const loadFromStorage = React.useCallback(() => {
+    const investmentSuggestionKey = `${LOCAL_STORAGE_PREFIX}investmentSuggestion`;
+    const legacyInvestmentSuggestionKey = `${LOCAL_STORAGE_PREFIX}investmentSuggestio`;
+    const legacyInvestmentSuggestion = localStorage.getItem(
+      legacyInvestmentSuggestionKey
     );
 
-    const storedUsdBrlQuote = localStorage.getItem(
+    // The suggestion was historically written under a misspelled key.
+    // Move it to the correct key once, so reloads and exports can find it.
+    if (
+      legacyInvestmentSuggestion &&
+      legacyInvestmentSuggestion !== 'undefined'
+    ) {
+      if (!localStorage.getItem(investmentSuggestionKey)) {
+        localStorage.setItem(
+          investmentSuggestionKey,
+          legacyInvestmentSuggestion
+        );
+      }
+      localStorage.removeItem(legacyInvestmentSuggestionKey);
+    }
+
+    const storedUserAssets = readStoredArray<Asset>(
+      `${LOCAL_STORAGE_PREFIX}userAssets`
+    );
+    const storedUserObjectives = readStoredValue<unknown>(
+      `${LOCAL_STORAGE_PREFIX}userObjectives`
+    );
+    const storedUserSuggestions = readStoredArray<Suggestion>(
+      `${LOCAL_STORAGE_PREFIX}userSuggestions`
+    );
+    const storedInvestmentSuggestion = readStoredArray<InvestmentData>(
+      investmentSuggestionKey
+    );
+    const storedUsdBrlQuote = readStoredValue<number | string>(
       `${LOCAL_STORAGE_PREFIX}USDBRL`
     );
 
-    if (storedUserAssets && storedUserAssets !== 'undefined') {
-      setUserAssets(JSON.parse(storedUserAssets));
-    }
-
-    if (storedUserObjectives && storedUserObjectives !== 'undefined') {
-      setUserObjectives(JSON.parse(storedUserObjectives));
+    if (storedUserAssets) {
+      setUserAssets(storedUserAssets);
     }
 
     if (
-      storedInvestmentSuggestion &&
-      storedInvestmentSuggestion !== 'undefined'
+      storedUserObjectives &&
+      typeof storedUserObjectives === 'object' &&
+      !Array.isArray(storedUserObjectives)
     ) {
-      setInvestmentSuggestions(JSON.parse(storedInvestmentSuggestion));
+      setUserObjectives(storedUserObjectives as UserObjectives);
     }
 
-    if (storedUserSuggestions && storedUserSuggestions !== 'undefined') {
-      setUserSuggestions(JSON.parse(storedUserSuggestions));
+    if (storedInvestmentSuggestion) {
+      setInvestmentSuggestions(storedInvestmentSuggestion);
     }
 
-    if (storedUsdBrlQuote && storedUsdBrlQuote !== 'undefined') {
-      setUsdBrlQuote(parseFloat(JSON.parse(storedUsdBrlQuote)));
+    if (storedUserSuggestions) {
+      setUserSuggestions(storedUserSuggestions);
+    }
+
+    const usdBrlQuote = Number(storedUsdBrlQuote);
+    if (storedUsdBrlQuote !== undefined && Number.isFinite(usdBrlQuote)) {
+      setUsdBrlQuote(usdBrlQuote);
     }
   }, []);
+
+  React.useEffect(() => {
+    loadFromStorage();
+  }, [loadFromStorage]);
 
   const handleAddUserObjectives = React.useCallback((data: UserObjectives) => {
     setUserObjectives(data);
@@ -157,26 +211,24 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
         userAssets && userObjectives
           ? getSuggestions(values.amount, userAssets, userObjectives)
           : [];
-      const suggestionRuns = [];
-      suggestionRuns.push(suggestions);
 
       const mergedSuggestions = mergeAssetsAndSuggestions(
         userAssets,
         suggestions
       );
 
-      setInvestmentSuggestions(mergedSuggestions);
-      localStorage.setItem(
-        `${LOCAL_STORAGE_PREFIX}investmentSuggestio`,
-        JSON.stringify(mergedSuggestions)
-      );
       setUserSuggestions(suggestions);
       localStorage.setItem(
         `${LOCAL_STORAGE_PREFIX}userSuggestions`,
-        JSON.stringify(userSuggestions)
+        JSON.stringify(suggestions)
+      );
+      setInvestmentSuggestions(mergedSuggestions);
+      localStorage.setItem(
+        `${LOCAL_STORAGE_PREFIX}investmentSuggestion`,
+        JSON.stringify(mergedSuggestions)
       );
     },
-    [userAssets, userObjectives, userSuggestions]
+    [userAssets, userObjectives]
   );
 
   const { children } = props;
@@ -193,6 +245,7 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
     handleRemoveUserAsset,
     handleAddUserSuggestions,
     handleSetUSDBRLQuote,
+    reloadFromStorage: loadFromStorage,
   };
   return (
     <UserInformationContext.Provider value={value}>

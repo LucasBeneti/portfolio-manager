@@ -18,6 +18,7 @@ type UserInformationContextValue = {
   handleEditUserAsset: (d: Asset) => void;
   handleRemoveUserAsset: (id: string) => void;
   handleAddUserSuggestions: (values: { amount: number }) => void;
+  reloadFromStorage: () => void;
 };
 
 export const UserInformationContext = createContext<

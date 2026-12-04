@@ -5,10 +5,23 @@ type ComputedCategoryData = {
 };
 type ComputedUserAssets = Record<Category, ComputedCategoryData>;
 
+export function getAssetTotalValue(asset: Asset): number {
+  const isFixedIncome =
+    asset.category === 'fixed-income-br' ||
+    asset.category === 'fixed-income-us';
+
+  return isFixedIncome
+    ? asset.currentValue
+    : asset.currentValue * asset.quantity;
+}
+
 export function computedUserAssets(assets?: Asset[]): ComputedUserAssets {
   if (!assets) {
     return {
       'fixed-income-br': {
+        totalAmount: 0,
+      },
+      'fixed-income-us': {
         totalAmount: 0,
       },
       'stocks-br': {
@@ -32,15 +45,10 @@ export function computedUserAssets(assets?: Asset[]): ComputedUserAssets {
   const amountByCategory = Object.entries(categorygroup).reduce((acc, curr) => {
     const [category, assets] = curr;
 
-    const totalInvestmentInCategory = assets.reduce((acc, curr) => {
-      const investmentValue =
-        curr.category === 'fixed-income-br'
-          ? curr.currentValue
-          : curr.currentValue * curr.quantity;
-
-      const total = acc + investmentValue;
-      return total;
-    }, 0);
+    const totalInvestmentInCategory = assets.reduce(
+      (acc, curr) => acc + getAssetTotalValue(curr),
+      0
+    );
 
     return {
       ...acc,
@@ -65,7 +73,7 @@ export function convertComputedAssetsToChart(
     return {
       investment: category as Category,
       amountInvested: totalAmount,
-      fill: `var(--chart-${category})`,
+      fill: `var(--chart-${category}, var(--chart-1))`,
     };
   });
 }

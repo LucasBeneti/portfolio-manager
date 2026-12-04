@@ -33,6 +33,10 @@ const chartConfig = {
     label: 'Renda fixa',
     color: 'var(--chart-fixed-income-br)',
   },
+  'fixed-income-us': {
+    label: 'Renda fixa americana',
+    color: 'var(--chart-fixed-income-us)',
+  },
   'stocks-br': {
     label: 'Ações Brasileiras',
     color: 'var(--chart-stocks-br)',
@@ -157,7 +161,7 @@ function ChartFooterCategoryData(props: ChartFooterCategoryDataProps) {
               className={`w-3 h-3 rounded-xs ${CATEGORY_BADGE_COLOR[i.investment]?.styling}`}
             ></span>
             <p>
-              {chartConfig?.[i.investment as keyof typeof chartConfig].label}:
+              {CATEGORY_BADGE_COLOR[i.investment]?.title ?? i.investment}:
             </p>
             <p
               className={`font-bold ${isOverObjective ? 'text-green-300' : 'text-red-300'}`}

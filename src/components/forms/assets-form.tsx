@@ -30,6 +30,11 @@ const formSchema = z.object({
 
 type FormType = z.infer<typeof formSchema>;
 
+const FIXED_INCOME_CATEGORIES: Category[] = [
+  'fixed-income-br',
+  'fixed-income-us',
+];
+
 type AssetsFormProps = {
   initialData?: FormType;
   isEdit?: boolean;
@@ -58,7 +63,7 @@ export function AssetsForm(props: AssetsFormProps) {
   }
   function onSubmit(values: Partial<FormType>) {
     try {
-      if (form.getValues('category') === 'fixed-income-br') {
+      if (FIXED_INCOME_CATEGORIES.includes(form.getValues('category'))) {
         values.quantity = 1;
       }
 
@@ -80,8 +85,8 @@ export function AssetsForm(props: AssetsFormProps) {
     }
   }
 
-  const disableQuantityField = Boolean(
-    form.watch('category') === 'fixed-income-br',
+  const disableQuantityField = FIXED_INCOME_CATEGORIES.includes(
+    form.watch('category'),
   );
 
   return (

@@ -16,6 +16,7 @@ import { useUserInformation } from '@/context/user-information';
 
 const CATEGORY_LABELS: Record<string, string> = {
   'fixed-income-br': 'Renda Fixa',
+  'fixed-income-us': 'Renda Fixa Americana',
   'stocks-br': 'Ações Brasileiras',
   'stocks-us': 'Ações Americanas',
   fii: 'Fundos Imobiliários',

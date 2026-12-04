@@ -5,7 +5,7 @@ export const CATEGORY_BADGE_COLOR = {
   },
   'fixed-income-us': {
     title: 'Renda fixa americana',
-    styling: 'bg-amber-700 text-amber-100 font-bold',
+    styling: 'bg-teal-700 text-teal-100 font-bold',
   },
   'stocks-br': {
     title: 'Ações Brasileiras',

@@ -1,4 +1,5 @@
 import type { Asset, Category, UserObjectives, Suggestion } from '@/interfaces';
+import { getAssetTotalValue } from '@/utils/assets-computation';
 
 export function getCurrentAssetsState(assets?: Array<Asset>) {
   const assetsByCategory = assets
@@ -20,18 +21,15 @@ export function getCurrentAssetsState(assets?: Array<Asset>) {
     crypto: 0,
   };
   const sumsByAsset = Object.entries(assetsByCategory).length
-    ? Object.entries(assetsByCategory).reduce(
-        (acc, curr: any) => {
-          const [category, assetArr] = curr;
-          return {
-            ...acc,
-            [category]: assetArr?.reduce((acc: number, curr: Asset) => {
-              const currentAssetValue = curr.currentValue * curr.quantity;
-              return currentAssetValue + acc;
-            }, 0),
-          };
-        },
-        initialSumByAsset as Record<string, number>
+    ? (Object.entries(assetsByCategory) as Array<[Category, Asset[]]>).reduce(
+        (acc, [category, assetArr]) => ({
+          ...acc,
+          [category]: assetArr.reduce(
+            (sum, asset) => sum + getAssetTotalValue(asset),
+            0
+          ),
+        }),
+        { ...initialSumByAsset } as Record<string, number>
       )
     : initialSumByAsset;
 
@@ -78,6 +76,7 @@ export function getSuggestions(
   let remainingInvestment = newInvestment;
   const allocationByCategory: Record<Category, number> = {
     'fixed-income-br': 0,
+    'fixed-income-us': 0,
     'stocks-br': 0,
     'stocks-us': 0,
     fii: 0,
@@ -100,7 +99,6 @@ export function getSuggestions(
 
   // distribuir aporte entre as categorias
   const finalSuggestions: Suggestion[] = [];
-  let allocatedTotalFirstPass = 0;
   for (const cat in allocationByCategory) {
     const category = cat as Category;
     const allocatedValue = allocationByCategory[category];
@@ -126,7 +124,6 @@ export function getSuggestions(
           assetCategory: asset.category,
           suggestedAmount: valueSuggestedAmount,
         });
-        allocatedTotalFirstPass += valueSuggestedAmount.amountToInvest; // novo da primeira passada
       }
     }
   }
@@ -209,11 +206,13 @@ function checkCategoryUnitSituation(category: Category) {
     case 'crypto':
       return 'fraction';
     case 'fii':
-      return 'unit';
     case 'stocks-br':
       return 'unit';
     case 'stocks-us':
       return 'fraction';
+    case 'fixed-income-br':
+    case 'fixed-income-us':
+      return 'none';
     default:
       return 'none';
   }
@@ -260,7 +259,7 @@ export function mergeAssetsAndSuggestions(
       const dataPoint = {
         category: currAsset.category,
         ticker: currAsset.name,
-        currentAmount: currAsset.quantity * currAsset.currentValue,
+        currentAmount: getAssetTotalValue(currAsset),
         currentPrice: currAsset.currentValue,
         grade: currAsset.grade,
         suggestedInvestimentAmount: suggestion.suggestedAmount.amountToInvest,

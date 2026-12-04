@@ -80,6 +80,7 @@
   --sidebar-ring: oklch(0.48 0.08 75);
 
   --chart-fixed-income-br: oklch(0.58 0.1 80);
+  --chart-fixed-income-us: oklch(0.55 0.06 195);
   --chart-stocks-br: oklch(0.48 0.06 260);
   --chart-stocks-us: oklch(0.52 0.05 230);
   --chart-fii: oklch(0.48 0.08 150);
