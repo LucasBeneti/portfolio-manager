@@ -2,13 +2,13 @@
 
 **Portfolio Manager** é uma ferramenta pra quem prefere gerenciar a própria carteira de investimentos, sem depender de recomendações automáticas de plataformas terceiras. O objetivo é te ajudar a organizar seus ativos, definir metas de alocação por categoria e manter a disciplina nos aportes — sempre com base nos seus próprios critérios e sem abrir mão do controle.
 
-Diferente de outras ferramentas por aí, aqui você tem total controle sobre seus dados: nada é enviado para servidores externos. É uma alternativa gratuita e de código aberto para quem segue estratégias como **buy and hold** e **value investing** e quer uma visão clara de onde está e para onde quer ir com a carteira.
+Diferente de outras ferramentas por aí, aqui você tem total controle sobre seus dados: seus ativos, notas, metas e valores ficam armazenados no seu navegador. Para atualizar cotações de ações e FIIs, os tickers cadastrados são enviados ao serviço de cotações — seus valores, notas e metas não são enviados. É uma alternativa gratuita e de código aberto para quem segue estratégias como **buy and hold** e **value investing** e quer uma visão clara de onde está e para onde quer ir com a carteira.
 
 ### Como funciona
 
-Todos os dados adicionados aqui no aplicativo não são enviados para nenhum lugar, apenas são armazenados localmente no `localStorage` (armazenamento do navegador). Isso significa que sua privacidade está preservada — nenhum dado seu sai do seu computador.
+Todos os dados adicionados aqui no aplicativo ficam armazenados localmente no `localStorage` (armazenamento do navegador). Os únicos dados que saem do seu dispositivo são os tickers de ações e FIIs, usados exclusivamente para buscar cotações atualizadas. Seus valores, notas e metas não são enviados a nenhum servidor.
 
-Para facilitar o compartilhamento ou backup dos seus dados, na parte inferior da aba lateral da aplicação, há um botão que leva o usuário para exportar ou importar dados da sua carteira.
+Para facilitar o compartilhamento ou backup dos seus dados, no botão **Dados**, no topo da aplicação, há a opção de exportar ou importar um arquivo com os dados da sua carteira.
 
 #### Como as sugestões funcionam?
 

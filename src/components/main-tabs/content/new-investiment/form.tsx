@@ -55,7 +55,7 @@ export function NewInvestimentForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className='text-foreground font-bold'>
-                Amount (BRL)
+                Valor do aporte (R$)
               </FormLabel>
               <FormControl>
                 <Input

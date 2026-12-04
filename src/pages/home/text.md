@@ -16,7 +16,7 @@ cada categoria, por exemplo:
 - Fundos Imobiliários: 15%
 
 Então essas são as proporções objetivas que o investidor quer manter
-em sua carteira. Na aba de Meus ativos, o investidor deverá cadastrar
+em sua carteira. Na aba de Ativos, o investidor deverá cadastrar
 todos os investimentos que já tem e os que deseja ter, que já estudou
 e está confortável o bastante para ser considerado em novos aportes
 (que é o próximo passo).

@@ -28,7 +28,7 @@ export function CategorySelect({
   return (
     <Select onValueChange={field.onChange} value={field.value}>
       <SelectTrigger className='w-[180px] text-foreground'>
-        <SelectValue placeholder='Categiria do investimento' />
+        <SelectValue placeholder='Categoria do investimento' />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

@@ -84,8 +84,7 @@ export function AboutPage() {
           </AccordionItem>
           <AccordionItem value='item-3'>
             <AccordionTrigger className='font-bold text-foreground'>
-              Devo confiar cegamente no que a tabela de "Novo investimento" me
-              diz?
+              Devo confiar cegamente no que a tabela de "Novo aporte" me diz?
             </AccordionTrigger>
             <AccordionContent className='flex flex-col gap-4 text-balance text-base'>
               <p>
@@ -111,13 +110,15 @@ export function AboutPage() {
             <AccordionContent className='flex flex-col gap-4 text-balance text-base'>
               <p>
                 Sim. Todos os dados que você adiciona aqui ficam armazenados
-                apenas no seu navegador, no <code>localStorage</code>. Nada é
-                enviado para servidores externos — seus dados não saem do seu
-                computador.
+                apenas no seu navegador, no <code>localStorage</code>. Para
+                atualizar cotações de ações e FIIs, os tickers cadastrados são
+                enviados ao serviço de cotações. Seus valores, notas e metas não
+                saem do seu computador.
               </p>
               <p>
                 Se quiser fazer um backup ou migrar para outro dispositivo, use
-                a opção de exportar dados disponível na aba lateral da aplicação.
+                a opção de gerenciar dados no botão <strong>Dados</strong>, no
+                topo da aplicação.
               </p>
             </AccordionContent>
           </AccordionItem>
@@ -127,10 +128,10 @@ export function AboutPage() {
             </AccordionTrigger>
             <AccordionContent className='flex flex-col gap-4 text-balance text-base'>
               <p>
-                Na parte inferior da aba lateral da aplicação, há um botão para
-                gerenciar seus dados. Por lá você pode exportar um arquivo com
-                todas as informações da sua carteira e, em outro dispositivo,
-                importar esse mesmo arquivo.
+                No botão <strong>Dados</strong>, no topo da aplicação, há a
+                opção de gerenciar seus dados. Por lá você pode exportar um
+                arquivo com todas as informações da sua carteira e, em outro
+                dispositivo, importar esse mesmo arquivo.
               </p>
               <p>
                 Esse arquivo contém todos os seus ativos, metas e configurações.

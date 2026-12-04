@@ -1,6 +1,6 @@
 # Organizador de Carteira
 
-Organize seus investimentos, defina metas e receba sugestões de aporte alinhadas com a sua estratégia — tudo armazenado localmente, sem enviar seus dados para lugar nenhum.
+Organize seus investimentos, defina metas e receba sugestões de aporte alinhadas com a sua estratégia — seus ativos, notas, metas e valores ficam armazenados apenas no seu dispositivo. Para atualizar cotações de ações e FIIs, os tickers cadastrados são enviados ao serviço de cotações; nenhum outro dado sai do navegador.
 
 
 
@@ -8,7 +8,7 @@ Organize seus investimentos, defina metas e receba sugestões de aporte alinhada
 
 **1. Cadastre seus ativos**
 
-Na aba "Meus ativos", adicione tudo que você já tem na carteira. Para cada ativo, escolha a categoria (ações brasileiras, FIIs, renda fixa, etc.) e dê uma nota de 0 a 10. Ativos com nota 0 não entram nas sugestões de aporte.
+Na aba "Ativos", adicione tudo que você já tem na carteira. Para cada ativo, escolha a categoria (ações brasileiras, FIIs, renda fixa, etc.) e dê uma nota de 0 a 10. Ativos com nota 0 não entram nas sugestões de aporte.
 
 **2. Defina suas metas**
 

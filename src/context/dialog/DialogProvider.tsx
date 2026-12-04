@@ -113,7 +113,7 @@ function ExportImportUserDataDialog(props: CommonDialogProps) {
     <CustomDialog
       isOpen={isOpen}
       onClose={onClose}
-      title='Exportar dados'
+      title='Gerenciar dados'
       description='Aqui você pode exportar todos os dados armazenados no seu navegador, ou importar um arquivo JSON com dados previamente exportados.'
     >
       <ImportExportUserDataForm />

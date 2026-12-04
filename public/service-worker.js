@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v1';
+const CACHE_NAME = 'portfolio-v2';
 
 // lista de arquivos que serão pre-cached, garantindo que estão disponíveis offline
 const urlsToCache = [

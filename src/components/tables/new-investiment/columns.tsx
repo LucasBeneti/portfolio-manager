@@ -27,7 +27,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
   {
     accessorKey: 'currentAmount',
     header: () => (
-      <div className='max-w-24 text-wrap text-right'>Atual ($)</div>
+      <div className='max-w-24 text-wrap text-right'>Atual (R$)</div>
     ),
     cell: ({ row }) => {
       const amount = row.getValue('currentAmount') as number;
@@ -44,7 +44,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
   {
     accessorKey: 'currentPrice',
     header: () => (
-      <div className='max-w-24 text-wrap text-right'>Preço atual ($)</div>
+      <div className='max-w-24 text-wrap text-right'>Preço atual (R$)</div>
     ),
     cell: ({ row }) => {
       const price = row.getValue('currentPrice') as number;
@@ -84,7 +84,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     accessorKey: 'suggestedInvestimentAmount',
     header: () => (
       <div className='max-w-24 text-wrap text-right'>
-        Sugestão de aporte ($)
+        Sugestão de aporte (R$)
       </div>
     ),
     cell: ({ row }) => {

@@ -26,7 +26,7 @@ export function PWAInstallBanner() {
           <div className='min-w-0'>
             <p className='font-medium text-sm'>Use como aplicativo</p>
             <p className='text-sm text-muted-foreground mt-1'>
-              Instale o Organizador de Carteira na tela inicial do seu celular
+              Instale o Portfolio Manager na tela inicial do seu celular
               ou computador. Tudo funciona igual — seus dados continuam salvos
               só aqui no dispositivo.
             </p>
