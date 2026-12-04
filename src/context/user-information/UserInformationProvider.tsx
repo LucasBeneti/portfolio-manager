@@ -12,7 +12,6 @@ import {
 } from '@/utils/suggestions/current-state';
 import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
 import { useGetAssetsQuotes } from '@/queries/useGetAssetsQuotes';
-import type { StockQuote } from '@/interfaces/stock-quotes';
 
 export function UserInformationProvider(props: React.PropsWithChildren) {
   const [userObjectives, setUserObjectives] = React.useState<UserObjectives>();
@@ -35,34 +34,21 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
     }
   });
 
-  const queries = useGetAssetsQuotes(quotableAssets);
-
-  const quotes = queries.reduce(
-    (acc, query, index) => {
-      const currentTicker = quotableAssets ? quotableAssets[index]?.name : '';
-      if (query.data) {
-        acc[currentTicker] =
-          query.data.currency === 'USD'
-            ? {
-                ...query.data,
-                price: query.data.price * (usdBrlQuote ?? 1),
-              }
-            : query.data;
-      }
-      return acc;
-    },
-    {} as Record<string, StockQuote>
-  );
+  const quotes = useGetAssetsQuotes(quotableAssets);
 
   const updatedAssets = React.useMemo(() => {
     return userAssets.map((asset) => {
-      if (Object.keys(quotes).includes(asset.name)) {
-        asset.currentValue = quotes[asset.name].price;
+      const quote = quotes[asset.name];
+      if (quote) {
+        asset.currentValue =
+          quote.currency === 'USD'
+            ? quote.price * (usdBrlQuote ?? 1)
+            : quote.price;
       }
 
       return asset;
     });
-  }, [userAssets, quotes]);
+  }, [userAssets, quotes, usdBrlQuote]);
 
   function handleSetUSDBRLQuote(value: { usdBrlQuote: number }) {
     const { usdBrlQuote } = value;

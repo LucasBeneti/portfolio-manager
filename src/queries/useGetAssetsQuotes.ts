@@ -1,68 +1,83 @@
-import { useQueries } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import type { Asset } from '@/interfaces';
 import type { StockQuote } from '@/interfaces/stock-quotes';
-import {
-  getCachedQuote,
-  setCachedQuote,
-} from '@/utils/quote-cache';
+import { getCachedQuote, setCachedQuote } from '@/utils/quote-cache';
 
-export function useGetAssetsQuotes(assets?: Array<Asset>) {
-  return useQueries({
-    queries: (assets ?? []).map((asset) => {
-      const isBRStock =
-        asset.category === 'stocks-br' || asset.category === 'fii';
-      return {
-        queryKey: ['stock', asset.name],
-        queryFn: async () => {
-          const fetcher = isBRStock ? fetchBRQuote : fetchUSQuote;
-          try {
-            const quote = await fetcher(asset.name);
-            setCachedQuote(asset.name, quote);
-            return quote;
-          } catch (error) {
-            const cached = getCachedQuote(asset.name);
-            if (cached) {
-              return cached;
-            }
-            throw error;
-          }
-        },
-        initialData: getCachedQuote(asset.name) ?? undefined,
-        initialDataUpdatedAt: 0,
-        staleTime: 21600000,
-        gcTime: 21600000,
-      };
-    }),
+const BFF_URL = import.meta.env.VITE_BFF_URL || 'http://localhost:3001';
+
+type BffResponse = {
+  quotes: Record<string, StockQuote>;
+};
+
+function groupByMarket(assets: Asset[]) {
+  const br: string[] = [];
+  const us: string[] = [];
+  for (const a of assets) {
+    if (a.category === 'stocks-br' || a.category === 'fii') {
+      br.push(a.name);
+    } else if (a.category === 'stocks-us') {
+      us.push(a.name);
+    }
+  }
+  return { br, us };
+}
+
+function buildFromCache(tickers: string[]): Record<string, StockQuote> {
+  const initial: Record<string, StockQuote> = {};
+  for (const ticker of tickers) {
+    const cached = getCachedQuote(ticker);
+    if (cached) initial[ticker] = cached;
+  }
+  return initial;
+}
+
+async function fetchBatch(
+  market: 'br' | 'us',
+  tickers: string[]
+): Promise<Record<string, StockQuote>> {
+  const res = await fetch(`${BFF_URL}/api/quotes/${market}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tickers }),
   });
+  if (!res.ok) throw new Error(`${market} batch failed`);
+  const data: BffResponse = await res.json();
+  return data.quotes;
 }
 
-async function fetchBRQuote(ticker: string): Promise<StockQuote> {
-  const response = await fetch(
-    `https://brapi.dev/api/quote/${ticker}?token=${import.meta.env.VITE_BRAPI_API_TOKEN}`
-  );
-  if (!response.ok) {
-    throw new Error(`Network response was not ok for ${ticker}`);
-  }
-  const data = await response.json();
+export function useGetAssetsQuotes(
+  assets?: Asset[]
+): Record<string, StockQuote> {
+  const { br, us } = groupByMarket(assets ?? []);
 
-  return {
-    currency: data.results[0].currency,
-    price: parseFloat(data.results[0].regularMarketPrice),
-    ticker: data.results[0].symbol,
-  };
-}
+  const brQuery = useQuery({
+    queryKey: ['quotes', 'br', br],
+    queryFn: () => fetchBatch('br', br),
+    initialData: () => buildFromCache(br),
+    staleTime: 4 * 60 * 60 * 1000,
+    gcTime: 4 * 60 * 60 * 1000,
+    enabled: br.length > 0,
+  });
 
-async function fetchUSQuote(ticker: string): Promise<StockQuote> {
-  const response = await fetch(
-    `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${ticker}&apikey=${import.meta.env.VITE_ALPHA_VANTAGE_API_KEY}`
-  );
-  if (!response.ok) {
-    throw new Error(`Network response was not ok for ${ticker}`);
+  const usQuery = useQuery({
+    queryKey: ['quotes', 'us', us],
+    queryFn: () => fetchBatch('us', us),
+    initialData: () => buildFromCache(us),
+    staleTime: 6 * 60 * 60 * 1000,
+    gcTime: 6 * 60 * 60 * 1000,
+    enabled: us.length > 0,
+  });
+
+  const quotes: Record<string, StockQuote> = {};
+
+  for (const quote of Object.values(brQuery.data ?? {})) {
+    quotes[quote.ticker] = quote;
+    setCachedQuote(quote.ticker, quote);
   }
-  const data = await response.json();
-  return {
-    currency: 'USD',
-    price: parseFloat(data['Global Quote']['05. price']),
-    ticker: data['Global Quote']['01. symbol'],
-  };
+  for (const quote of Object.values(usQuery.data ?? {})) {
+    quotes[quote.ticker] = quote;
+    setCachedQuote(quote.ticker, quote);
+  }
+
+  return quotes;
 }
