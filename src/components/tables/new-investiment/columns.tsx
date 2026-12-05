@@ -2,11 +2,14 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { CategoryBadge } from '@/components/category-badge/category-badge';
 import type { Category, InvestmentData } from '@/interfaces';
 import { formatCurrency, formatUnits } from '@/i18n/format';
+import i18n from 'i18next';
 
 export const columns: ColumnDef<InvestmentData>[] = [
   {
     accessorKey: 'category',
-    header: () => <div className='mx-3 text-left'>Categoria</div>,
+    header: () => (
+      <div className='mx-3 text-left'>{i18n.t('tables.colCategory')}</div>
+    ),
     cell: ({ row }) => {
       const category = row.getValue('category') as string;
       return <CategoryBadge name={category as Category} className='mx-3' />;
@@ -27,7 +30,9 @@ export const columns: ColumnDef<InvestmentData>[] = [
   {
     accessorKey: 'currentAmount',
     header: () => (
-      <div className='max-w-24 text-wrap text-right'>Atual (R$)</div>
+      <div className='max-w-24 text-wrap text-right'>
+        {i18n.t('tables.colCurrent')}
+      </div>
     ),
     cell: ({ row }) => {
       const amount = row.getValue('currentAmount') as number;
@@ -39,7 +44,9 @@ export const columns: ColumnDef<InvestmentData>[] = [
   {
     accessorKey: 'currentPrice',
     header: () => (
-      <div className='max-w-24 text-wrap text-right'>Preço atual (R$)</div>
+      <div className='max-w-24 text-wrap text-right'>
+        {i18n.t('tables.colCurrentPrice')}
+      </div>
     ),
     cell: ({ row }) => {
       const price = row.getValue('currentPrice') as number;
@@ -50,7 +57,9 @@ export const columns: ColumnDef<InvestmentData>[] = [
   },
   {
     accessorKey: 'grade',
-    header: () => <div className='text-wrap text-center'>Nota</div>,
+    header: () => (
+      <div className='text-wrap text-center'>{i18n.t('tables.colGrade')}</div>
+    ),
     cell: ({ row }) => {
       const grade = row.getValue('grade') as number;
       return (
@@ -74,7 +83,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     accessorKey: 'suggestedInvestimentAmount',
     header: () => (
       <div className='max-w-24 text-wrap text-right'>
-        Sugestão de aporte (R$)
+        {i18n.t('tables.colSuggestedAmount')}
       </div>
     ),
     cell: ({ row }) => {
@@ -88,7 +97,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     accessorKey: 'suggestedUnitsAmount',
     header: () => (
       <div className='max-w-24 text-wrap text-right'>
-        Sugestão de aporte (un.)
+        {i18n.t('tables.colSuggestedUnits')}
       </div>
     ),
     cell: ({ row }) => {

@@ -75,6 +75,41 @@
     "export": "Exportar",
     "success": "Dados importados com sucesso."
   },
+  "tables": {
+    "colCategory": "Categoria",
+    "colName": "Nome",
+    "colCurrentValue": "Valor atual",
+    "colQuantity": "Quantidade",
+    "colGrade": "Nota",
+    "colActions": "Ações",
+    "colCurrent": "Atual (R$)",
+    "colCurrentPrice": "Preço atual (R$)",
+    "colSuggestedAmount": "Sugestão de aporte (R$)",
+    "colSuggestedUnits": "Sugestão de aporte (un.)",
+    "noResults": "Nenhum resultado encontrado.",
+    "rowsCount": "{{filtered}} de {{total}} linha(s)",
+    "totalInvested": "Total investido:",
+    "filterAria": "Filtrar ativos por categoria",
+    "filterPlaceholder": "Filtrar por categoria",
+    "allCategories": "Todas categorias",
+    "emptyPortfolio": "Sua carteira está vazia.",
+    "emptyPortfolioHint": "Cadastre seu primeiro ativo para começar a acompanhar a carteira.",
+    "noAssetsInCategory": "Nenhum ativo em {{category}}.",
+    "noAssetsFound": "Nenhum ativo encontrado.",
+    "adjustFilter": "Ajuste o filtro para ver os outros ativos.",
+    "clearFilter": "Limpar filtro",
+    "unknownCategory": "esta categoria"
+  },
+  "chart": {
+    "category": "Categoria",
+    "title": "Total investido da carteira",
+    "centerLabel": "Investidos",
+    "totalSr": "Total investido: {{total}}",
+    "empty": "Nenhum valor investido cadastrado ainda.",
+    "aboveGoal": "acima da meta de {{target}}%",
+    "belowGoal": "abaixo da meta de {{target}}%",
+    "onGoal": "na meta de {{target}}%"
+  },
   "dialogs": {
     "newAsset": {
       "title": "Novo ativo",

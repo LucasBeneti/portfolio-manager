@@ -17,9 +17,11 @@ import { columns } from './columns';
 import type { InvestmentData } from '@/interfaces';
 import { formatCurrency } from '@/i18n/format';
 import { useLocaleSync } from '@/i18n/useLocale';
+import { useTranslation } from 'react-i18next';
 
 export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
   useLocaleSync();
+  const { t } = useTranslation();
   const table = useReactTable({
     data: data || [],
     columns,
@@ -70,7 +72,7 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
                   colSpan={columns.length}
                   className='h-24 text-center text-foreground'
                 >
-                  Nenhum resultado encontrado.
+                  {t('tables.noResults')}
                 </TableCell>
               </TableRow>
             )}
@@ -81,13 +83,15 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
       {table.getCoreRowModel().rows.length > 0 && (
         <div className='flex flex-col items-end md:flex-row md:items-center md:justify-between text-sm text-muted-foreground'>
           <div>
-            {table.getFilteredRowModel().rows.length} de{' '}
-            {table.getCoreRowModel().rows.length} linha(s)
+            {t('tables.rowsCount', {
+              filtered: table.getFilteredRowModel().rows.length,
+              total: table.getCoreRowModel().rows.length,
+            })}
           </div>
           <div>
             {table.getFilteredRowModel().rows.length > 0 && (
               <span>
-                Total investido:{' '}
+                {t('tables.totalInvested')}{' '}
                 {formatCurrency(
                   table
                     .getFilteredRowModel()

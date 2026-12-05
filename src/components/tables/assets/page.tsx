@@ -15,20 +15,16 @@ import { DataTable } from './data-table';
 import { useAssetsActions } from '@/hooks/use-assets-actions';
 import { useDialogContext } from '@/context/dialog';
 import { useUserInformation } from '@/context/user-information';
-
-const CATEGORY_LABELS: Record<string, string> = {
-  'fixed-income-br': 'Renda Fixa',
-  'fixed-income-us': 'Renda Fixa Americana',
-  'stocks-br': 'Ações Brasileiras',
-  'stocks-us': 'Ações Americanas',
-  fii: 'Fundos Imobiliários',
-  crypto: 'Criptomoedas',
-};
+import { useTranslation } from 'react-i18next';
+import { useCategoryLabels } from '@/i18n/category-labels';
+import type { Category } from '@/interfaces/assets';
 
 export default function AssetsTable() {
   const { assets } = useUserInformation();
   const { handleEditAsset } = useAssetsActions();
   const { handleOpenNewAssetDialog } = useDialogContext();
+  const { t } = useTranslation();
+  const categoryLabels = useCategoryLabels();
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 
   const categoryFilter =
@@ -44,7 +40,8 @@ export default function AssetsTable() {
   const categoryLabel =
     categoryFilter === 'all'
       ? null
-      : (CATEGORY_LABELS[categoryFilter] ?? 'esta categoria');
+      : (categoryLabels[categoryFilter as Category] ??
+        t('tables.unknownCategory'));
 
   const emptyState = (
     <div className='flex flex-col items-center gap-3 px-4 py-10 text-center'>
@@ -52,23 +49,23 @@ export default function AssetsTable() {
         <p className='font-medium text-foreground'>
           {hasAssets
             ? categoryLabel
-              ? `Nenhum ativo em ${categoryLabel}.`
-              : 'Nenhum ativo encontrado.'
-            : 'Sua carteira está vazia.'}
+              ? t('tables.noAssetsInCategory', { category: categoryLabel })
+              : t('tables.noAssetsFound')
+            : t('tables.emptyPortfolio')}
         </p>
         <p className='mt-1 text-sm text-muted-foreground'>
           {hasAssets
-            ? 'Ajuste o filtro para ver os outros ativos.'
-            : 'Cadastre seu primeiro ativo para começar a acompanhar a carteira.'}
+            ? t('tables.adjustFilter')
+            : t('tables.emptyPortfolioHint')}
         </p>
       </div>
       {hasAssets ? (
         <Button variant='secondary' onClick={() => setColumnFilters([])}>
-          Limpar filtro
+          {t('tables.clearFilter')}
         </Button>
       ) : (
         <Button onClick={() => handleOpenNewAssetDialog()}>
-          Adicionar ativo
+          {t('assetsContent.addAsset')}
         </Button>
       )}
     </div>
@@ -89,14 +86,14 @@ export default function AssetsTable() {
           >
             <SelectTrigger
               className='w-[200px]'
-              aria-label='Filtrar ativos por categoria'
+              aria-label={t('tables.filterAria')}
             >
-              <SelectValue placeholder='Filtrar por categoria' />
+              <SelectValue placeholder={t('tables.filterPlaceholder')} />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value='all'>Todas categorias</SelectItem>
-                {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
+                <SelectItem value='all'>{t('tables.allCategories')}</SelectItem>
+                {Object.entries(categoryLabels).map(([key, label]) => (
                   <SelectItem key={key} value={key}>
                     {label}
                   </SelectItem>

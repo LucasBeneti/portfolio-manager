@@ -4,6 +4,7 @@ import { CategoryBadge } from '../../category-badge/category-badge';
 import type { Category } from '../../../interfaces/assets';
 import { AssetsTableContextualMenu } from '@/components/assets-table-contextual-menu/contextual-menu';
 import { formatCurrency } from '@/i18n/format';
+import i18n from 'i18next';
 
 export const columns: ColumnDef<Asset>[] = [
   {
@@ -13,7 +14,9 @@ export const columns: ColumnDef<Asset>[] = [
   },
   {
     accessorKey: 'category',
-    header: () => <div className='text-left'>Categoria</div>,
+    header: () => (
+      <div className='text-left'>{i18n.t('tables.colCategory')}</div>
+    ),
     filterFn: 'equalsString',
     cell: ({ row }) => {
       const category = row.getValue('category') as Category;
@@ -23,11 +26,13 @@ export const columns: ColumnDef<Asset>[] = [
   },
   {
     accessorKey: 'name',
-    header: 'Nome',
+    header: () => i18n.t('tables.colName'),
   },
   {
     accessorKey: 'currentValue',
-    header: () => <div className='text-right'>Valor atual</div>,
+    header: () => (
+      <div className='text-right'>{i18n.t('tables.colCurrentValue')}</div>
+    ),
     cell: ({ row }) => {
       const currentValue = parseFloat(row.getValue('currentValue'));
       const formatted = formatCurrency(currentValue);
@@ -37,7 +42,9 @@ export const columns: ColumnDef<Asset>[] = [
   },
   {
     accessorKey: 'quantity',
-    header: () => <div className='text-right'>Quantidade</div>,
+    header: () => (
+      <div className='text-right'>{i18n.t('tables.colQuantity')}</div>
+    ),
     cell: ({ row }) => {
       const currentValue = parseFloat(row.getValue('quantity'));
 
@@ -46,7 +53,9 @@ export const columns: ColumnDef<Asset>[] = [
   },
   {
     accessorKey: 'grade',
-    header: () => <div className='text-right'>Nota</div>,
+    header: () => (
+      <div className='text-right'>{i18n.t('tables.colGrade')}</div>
+    ),
     cell: ({ row }) => {
       const grade = parseFloat(row.getValue('grade'));
 
@@ -55,7 +64,9 @@ export const columns: ColumnDef<Asset>[] = [
   },
   {
     id: 'actions',
-    header: () => <span className='sr-only'>Ações</span>,
+    header: () => (
+      <span className='sr-only'>{i18n.t('tables.colActions')}</span>
+    ),
     cell: ({ row }) => {
       const asset = row.original;
       return <AssetsTableContextualMenu asset={asset} />;

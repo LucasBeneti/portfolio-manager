@@ -75,6 +75,41 @@
     "export": "Export",
     "success": "Data imported successfully."
   },
+  "tables": {
+    "colCategory": "Category",
+    "colName": "Name",
+    "colCurrentValue": "Current value",
+    "colQuantity": "Quantity",
+    "colGrade": "Grade",
+    "colActions": "Actions",
+    "colCurrent": "Current (R$)",
+    "colCurrentPrice": "Current price (R$)",
+    "colSuggestedAmount": "Suggested contribution (R$)",
+    "colSuggestedUnits": "Suggested contribution (units)",
+    "noResults": "No results found.",
+    "rowsCount": "{{filtered}} of {{total}} row(s)",
+    "totalInvested": "Total invested:",
+    "filterAria": "Filter assets by category",
+    "filterPlaceholder": "Filter by category",
+    "allCategories": "All categories",
+    "emptyPortfolio": "Your portfolio is empty.",
+    "emptyPortfolioHint": "Add your first asset to start tracking your portfolio.",
+    "noAssetsInCategory": "No assets in {{category}}.",
+    "noAssetsFound": "No assets found.",
+    "adjustFilter": "Adjust the filter to see the other assets.",
+    "clearFilter": "Clear filter",
+    "unknownCategory": "this category"
+  },
+  "chart": {
+    "category": "Category",
+    "title": "Total invested",
+    "centerLabel": "Invested",
+    "totalSr": "Total invested: {{total}}",
+    "empty": "No invested value registered yet.",
+    "aboveGoal": "Above the {{target}}% goal",
+    "belowGoal": "Below the {{target}}% goal",
+    "onGoal": "On the {{target}}% goal"
+  },
   "dialogs": {
     "newAsset": {
       "title": "New asset",

@@ -21,46 +21,61 @@ import {
   convertComputedAssetsToChart,
 } from '@/utils/assets-computation';
 import type { Category } from '@/interfaces';
-import { CATEGORY_BADGE_COLOR } from '@/contants/category';
 import { formatCurrency } from '@/i18n/format';
 import { useLocaleSync } from '@/i18n/useLocale';
+import { CATEGORY_LABEL_KEYS } from '@/i18n/category-labels';
+import { useTranslation } from 'react-i18next';
 
 export const description = 'A donut chart with text';
 
-const chartConfig = {
-  investment: {
-    label: 'Categoria',
-  },
-  'fixed-income-br': {
-    label: 'Renda fixa',
-    color: 'var(--chart-fixed-income-br)',
-  },
-  'fixed-income-us': {
-    label: 'Renda fixa americana',
-    color: 'var(--chart-fixed-income-us)',
-  },
-  'stocks-br': {
-    label: 'Ações Brasileiras',
-    color: 'var(--chart-stocks-br)',
-  },
-  'stocks-us': {
-    label: 'Ações Americanas',
-    color: 'var(--chart-stocks-us)',
-  },
-  fii: {
-    label: 'Fundos Imobiliários',
-    color: 'var(--chart-fii)',
-  },
-  crypto: {
-    label: 'Crypto',
-    color: 'var(--chart-crypto)',
-  },
-} satisfies ChartConfig;
+const CHART_COLORS: Record<string, string> = {
+  'fixed-income-br': 'var(--chart-fixed-income-br)',
+  'fixed-income-us': 'var(--chart-fixed-income-us)',
+  'stocks-br': 'var(--chart-stocks-br)',
+  'stocks-us': 'var(--chart-stocks-us)',
+  fii: 'var(--chart-fii)',
+  crypto: 'var(--chart-crypto)',
+};
 
 export function PortfolioAllocationChart() {
   const { assets } = useUserInformation();
+  const { t } = useTranslation();
   const compAssets = computedUserAssets(assets);
   const formattedData = convertComputedAssetsToChart(compAssets);
+
+  const chartConfig = React.useMemo(
+    () =>
+      ({
+        investment: {
+          label: t('chart.category'),
+        },
+        'fixed-income-br': {
+          label: t('category.fixed-income-br'),
+          color: CHART_COLORS['fixed-income-br'],
+        },
+        'fixed-income-us': {
+          label: t('category.fixed-income-us'),
+          color: CHART_COLORS['fixed-income-us'],
+        },
+        'stocks-br': {
+          label: t('category.stocks-br'),
+          color: CHART_COLORS['stocks-br'],
+        },
+        'stocks-us': {
+          label: t('category.stocks-us'),
+          color: CHART_COLORS['stocks-us'],
+        },
+        fii: {
+          label: t('category.fii'),
+          color: CHART_COLORS.fii,
+        },
+        crypto: {
+          label: t('category.crypto'),
+          color: CHART_COLORS.crypto,
+        },
+      }) satisfies ChartConfig,
+    [t],
+  );
 
   const totalInvested = React.useMemo(() => {
     return formattedData.reduce((acc, curr) => acc + curr.amountInvested, 0);
@@ -74,12 +89,12 @@ export function PortfolioAllocationChart() {
       <Card className='flex w-full flex-col xl:w-auto xl:min-w-[300px]'>
         <CardHeader className='items-center pb-0'>
           <CardTitle className='text-2xl text-center'>
-            Total investido da carteira
+            {t('chart.title')}
           </CardTitle>
         </CardHeader>
         <CardContent className='flex flex-1 items-center justify-center pb-6'>
           <p className='max-w-[220px] text-center text-sm text-muted-foreground'>
-            Nenhum valor investido cadastrado ainda.
+            {t('chart.empty')}
           </p>
         </CardContent>
       </Card>
@@ -90,9 +105,9 @@ export function PortfolioAllocationChart() {
     <Card className='flex w-full flex-col xl:w-auto xl:min-w-[300px]'>
       <CardHeader className='items-center pb-0'>
         <CardTitle className='text-2xl text-center'>
-          Total investido da carteira
+          {t('chart.title')}
         </CardTitle>
-        <p className='sr-only'>Total investido: {formattedTotal}</p>
+        <p className='sr-only'>{t('chart.totalSr', { total: formattedTotal })}</p>
       </CardHeader>
       <CardContent className='flex-1 pb-0'>
         <ChartContainer
@@ -137,7 +152,7 @@ export function PortfolioAllocationChart() {
                           y={(viewBox.cy || 0) + 24}
                           className='fill-muted-foreground'
                         >
-                          Investidos
+                          {t('chart.centerLabel')}
                         </tspan>
                       </text>
                     );
@@ -172,17 +187,17 @@ type ObjectiveStatus = 'over' | 'under' | 'on-target';
 
 const STATUS_STYLES = {
   over: {
-    label: 'acima da meta',
+    labelKey: 'chart.aboveGoal',
     className: 'text-amber-800 dark:text-amber-300',
     Icon: ArrowUp,
   },
   under: {
-    label: 'abaixo da meta',
+    labelKey: 'chart.belowGoal',
     className: 'text-muted-foreground',
     Icon: ArrowDown,
   },
   'on-target': {
-    label: 'na meta',
+    labelKey: 'chart.onGoal',
     className: 'text-emerald-700 dark:text-emerald-300',
     Icon: Check,
   },
@@ -191,6 +206,7 @@ const STATUS_STYLES = {
 function ChartFooterCategoryData(props: ChartFooterCategoryDataProps) {
   const { formattedData, totalInvested } = props;
   const { objectives } = useUserInformation();
+  const { t } = useTranslation();
 
   return (
     <ul className='flex w-full flex-col gap-2'>
@@ -210,6 +226,7 @@ function ChartFooterCategoryData(props: ChartFooterCategoryDataProps) {
                 : 'under';
         const statusStyle = status ? STATUS_STYLES[status] : undefined;
         const StatusIcon = statusStyle?.Icon;
+        const labelKey = CATEGORY_LABEL_KEYS[i.investment];
 
         return (
           <li className='w-full' key={i.investment}>
@@ -220,7 +237,7 @@ function ChartFooterCategoryData(props: ChartFooterCategoryDataProps) {
                 style={{ backgroundColor: i.fill }}
               />
               <span className='flex-1'>
-                {CATEGORY_BADGE_COLOR[i.investment]?.title ?? i.investment}
+                {labelKey ? t(labelKey) : i.investment}
               </span>
               <span className='font-bold tabular-nums'>
                 {percentInvested.toFixed(2)}%
@@ -231,9 +248,7 @@ function ChartFooterCategoryData(props: ChartFooterCategoryDataProps) {
                 className={`ml-5 flex items-center gap-1 text-xs ${statusStyle.className}`}
               >
                 <StatusIcon className='size-3' aria-hidden='true' />
-                <span>
-                  {statusStyle.label} de {target}%
-                </span>
+                <span>{t(statusStyle.labelKey, { target })}</span>
               </div>
             ) : null}
           </li>

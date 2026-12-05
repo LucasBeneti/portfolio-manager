@@ -21,6 +21,7 @@ import { AssetsTableContextualMenu } from '@/components/assets-table-contextual-
 import type { Asset } from '@/interfaces';
 import { formatCurrency, formatQuantity } from '@/i18n/format';
 import { useLocaleSync } from '@/i18n/useLocale';
+import { useTranslation } from 'react-i18next';
 
 interface DataTableProps {
   columns: ColumnDef<Asset>[];
@@ -35,6 +36,15 @@ interface DataTableProps {
   emptyState?: ReactNode;
 }
 
+function NoResultsMessage() {
+  const { t } = useTranslation();
+  return (
+    <p className='px-4 py-10 text-center text-sm text-muted-foreground'>
+      {t('tables.noResults')}
+    </p>
+  );
+}
+
 function AssetCard({
   asset,
   onEdit,
@@ -43,6 +53,7 @@ function AssetCard({
   onEdit?: (asset: Asset) => void;
 }) {
   const lastTapRef = useRef(0);
+  const { t } = useTranslation();
 
   return (
     <div
@@ -70,15 +81,21 @@ function AssetCard({
       </div>
       <dl className='mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm'>
         <div className='col-span-2'>
-          <dt className='text-xs text-muted-foreground'>Valor atual</dt>
+          <dt className='text-xs text-muted-foreground'>
+            {t('tables.colCurrentValue')}
+          </dt>
           <dd className='font-medium'>{formatCurrency(asset.currentValue)}</dd>
         </div>
         <div>
-          <dt className='text-xs text-muted-foreground'>Quantidade</dt>
+          <dt className='text-xs text-muted-foreground'>
+            {t('tables.colQuantity')}
+          </dt>
           <dd className='font-medium'>{formatQuantity(asset.quantity)}</dd>
         </div>
         <div>
-          <dt className='text-xs text-muted-foreground'>Nota</dt>
+          <dt className='text-xs text-muted-foreground'>
+            {t('tables.colGrade')}
+          </dt>
           <dd className='font-medium'>{asset.grade}</dd>
         </div>
       </dl>
@@ -117,9 +134,7 @@ export function DataTable({
     return (
       <div className='rounded-sm border-2'>
         {emptyState ?? (
-          <p className='px-4 py-10 text-center text-sm text-muted-foreground'>
-            Nenhum resultado encontrado.
-          </p>
+          <NoResultsMessage />
         )}
       </div>
     );
