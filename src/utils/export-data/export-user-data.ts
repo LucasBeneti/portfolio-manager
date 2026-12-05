@@ -1,31 +1,11 @@
-import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
+import { EXPORTABLE_KEYS, readRaw } from '@/lib/storage';
 import { toast } from 'sonner';
 
 export function exportUserData() {
-  const neededUserData: Array<string> = [
-    `${LOCAL_STORAGE_PREFIX}userAssets`,
-    `${LOCAL_STORAGE_PREFIX}userObjectives`,
-    `${LOCAL_STORAGE_PREFIX}userSuggestions`,
-    `${LOCAL_STORAGE_PREFIX}investmentSuggestion`,
-  ];
   try {
-    const data: Record<string, string> = {
-      [`${LOCAL_STORAGE_PREFIX}userAssets`]: '',
-      [`${LOCAL_STORAGE_PREFIX}userObjectives`]: '',
-      [`${LOCAL_STORAGE_PREFIX}userSuggestions`]: '',
-      [`${LOCAL_STORAGE_PREFIX}investmentSuggestion`]: '',
-    };
-
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i) || '';
-      if (key && key !== null && neededUserData.includes(key)) {
-        data[key as string] = localStorage.getItem(key) ?? '';
-      }
-    }
-
-    if (Object.keys(data).length === 0) {
-      alert('No data found inf local storage to export.');
-      return;
+    const data: Record<string, string> = {};
+    for (const key of EXPORTABLE_KEYS) {
+      data[key] = readRaw(key) ?? '';
     }
 
     const jsonString = JSON.stringify(data, null, 2);

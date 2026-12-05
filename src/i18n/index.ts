@@ -1,6 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
+import { STORAGE_KEYS, readRaw, writeRaw } from '@/lib/storage';
 import enUS from './locales/en-US.json';
 import ptBR from './locales/pt-BR.json';
 
@@ -10,7 +10,7 @@ export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
 export const DEFAULT_LOCALE: SupportedLocale = 'en-US';
 
-export const LOCALE_STORAGE_KEY = `${LOCAL_STORAGE_PREFIX}locale`;
+export const LOCALE_STORAGE_KEY = STORAGE_KEYS.locale;
 
 const resources = {
   'en-US': { translation: enUS },
@@ -18,13 +18,9 @@ const resources = {
 };
 
 function readStoredLocale(): SupportedLocale | undefined {
-  try {
-    const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored && (SUPPORTED_LOCALES as readonly string[]).includes(stored)) {
-      return stored as SupportedLocale;
-    }
-  } catch {
-    // localStorage unavailable; fall through to the default locale.
+  const stored = readRaw(LOCALE_STORAGE_KEY);
+  if (stored && (SUPPORTED_LOCALES as readonly string[]).includes(stored)) {
+    return stored as SupportedLocale;
   }
   return undefined;
 }
@@ -51,11 +47,7 @@ export { i18n };
 
 export function changeLocale(locale: SupportedLocale) {
   i18n.changeLanguage(locale);
-  try {
-    localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-  } catch {
-    // Ignore persistence failures; the session still switches languages.
-  }
+  writeRaw(LOCALE_STORAGE_KEY, locale);
   document.documentElement.lang = locale;
 }
 

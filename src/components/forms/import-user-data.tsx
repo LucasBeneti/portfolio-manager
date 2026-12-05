@@ -17,7 +17,7 @@ import { exportUserData } from '@/utils/export-data/export-user-data';
 import { toast } from 'sonner';
 import { useDialogContext } from '@/context/dialog';
 import { useUserInformation } from '@/context/user-information';
-import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
+import { EXPORTABLE_KEYS, writeRaw } from '@/lib/storage';
 import { useTranslation } from 'react-i18next';
 import { TranslatedFormMessage } from './translated-form-message';
 
@@ -40,12 +40,7 @@ const fileSchema = z.object({
 
 type FileFormData = z.infer<typeof fileSchema>;
 
-const EXPECTED_STORAGE_KEYS = [
-  `${LOCAL_STORAGE_PREFIX}userAssets`,
-  `${LOCAL_STORAGE_PREFIX}userObjectives`,
-  `${LOCAL_STORAGE_PREFIX}userSuggestions`,
-  `${LOCAL_STORAGE_PREFIX}investmentSuggestion`,
-] as const;
+const EXPECTED_STORAGE_KEYS = EXPORTABLE_KEYS;
 
 function isExpectedStorageKey(
   key: string,
@@ -101,7 +96,7 @@ export function ImportExportUserDataForm() {
       });
 
       normalizedEntries.forEach(([key, rawValue]) => {
-        localStorage.setItem(key, rawValue);
+        writeRaw(key, rawValue);
       });
 
       reloadFromStorage();

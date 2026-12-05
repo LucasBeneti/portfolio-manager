@@ -1,23 +1,16 @@
 import type { StockQuote } from '@/interfaces/stock-quotes';
-import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
+import { STORAGE_KEYS, readJson, writeJson } from '@/lib/storage';
 
 type CachedQuote = StockQuote & {
   cachedAt: number;
 };
 
-const STORAGE_KEY = `${LOCAL_STORAGE_PREFIX}quotesCache`;
-
 function readCache(): Record<string, CachedQuote> {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
+  return readJson<Record<string, CachedQuote>>(STORAGE_KEYS.quotesCache) ?? {};
 }
 
 function writeCache(cache: Record<string, CachedQuote>) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cache));
+  writeJson(STORAGE_KEYS.quotesCache, cache);
 }
 
 export function getCachedQuote(ticker: string): StockQuote | null {
