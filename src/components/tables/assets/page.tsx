@@ -22,7 +22,7 @@ import type { Category } from '@/interfaces/assets';
 export default function AssetsTable() {
   const { assets } = useUserInformation();
   const { handleEditAsset } = useAssetsActions();
-  const { handleOpenNewAssetDialog } = useDialogContext();
+  const { openDialog } = useDialogContext();
   const { t } = useTranslation();
   const categoryLabels = useCategoryLabels();
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -64,7 +64,7 @@ export default function AssetsTable() {
           {t('tables.clearFilter')}
         </Button>
       ) : (
-        <Button onClick={() => handleOpenNewAssetDialog()}>
+        <Button onClick={() => openDialog({ type: 'asset-edit' })}>
           {t('assetsContent.addAsset')}
         </Button>
       )}

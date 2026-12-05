@@ -52,11 +52,11 @@ export function ImportExportUserDataForm() {
   const [selectedFile, setSelectedFile] = React.useState<File | null>(null);
   const [isUploading, setIsUploading] = React.useState(false);
   const { t } = useTranslation();
-  const { closeExportUserDataDialog } = useDialogContext();
+  const { closeDialog } = useDialogContext();
   const { reloadFromStorage } = useUserInformation();
   function handleOpenExportDataDialog() {
     exportUserData();
-    closeExportUserDataDialog();
+    closeDialog();
   }
 
   const form = useForm<FileFormData>({
@@ -102,7 +102,7 @@ export function ImportExportUserDataForm() {
       reloadFromStorage();
       form.reset();
       setSelectedFile(null);
-      closeExportUserDataDialog();
+      closeDialog();
       toast.success(t('importExport.success'));
     } catch (error) {
       console.error('Falha ao importar o arquivo.', error);

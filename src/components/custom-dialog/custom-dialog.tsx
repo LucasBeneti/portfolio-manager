@@ -7,7 +7,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 
-interface CustomDialogProps {
+interface CustomDialogProps extends React.ComponentProps<'div'> {
   isOpen: boolean;
   onClose: () => void;
   title: string;
@@ -15,12 +15,15 @@ interface CustomDialogProps {
 }
 
 export function CustomDialog(
-  props: React.PropsWithChildren<CustomDialogProps>
+  props: React.PropsWithChildren<CustomDialogProps>,
 ) {
-  const { isOpen, onClose, title, description, children } = props;
+  const { isOpen, onClose, title, description, children, ...rest } = props;
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className='sm:max-w-md [&>button>svg]:text-foreground'>
+      <DialogContent
+        className='sm:max-w-md [&>button>svg]:text-foreground'
+        {...rest}
+      >
         <DialogHeader>
           {title && (
             <DialogTitle className='text-foreground'>{title}</DialogTitle>

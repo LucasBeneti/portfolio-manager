@@ -7,7 +7,7 @@ import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export function AssetsContent() {
-  const { handleOpenNewAssetDialog } = useDialogContext();
+  const { openDialog } = useDialogContext();
   const { assets } = useUserInformation();
   const { t } = useTranslation();
   const hasAssets = Boolean(assets?.length);
@@ -18,7 +18,7 @@ export function AssetsContent() {
           <p className='text-foreground text-2xl font-black'>
             {t('assetsContent.heading')}
           </p>
-          <Button onClick={() => handleOpenNewAssetDialog()}>
+          <Button onClick={() => openDialog({ type: 'asset-edit' })}>
             <Plus />
             {t('assetsContent.addAsset')}
           </Button>

@@ -25,7 +25,7 @@ const formSchema = z.object({
 });
 
 export function USDQuoteForm() {
-  const { closeDollarQuoteDialog } = useDialogContext();
+  const { closeDialog } = useDialogContext();
   const [displayValue, setDisplayValue] = useState('');
   const { t } = useTranslation();
   const { usdBrlQuote, handleSetUSDBRLQuote } = useUserInformation();
@@ -45,7 +45,7 @@ export function USDQuoteForm() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     handleSetUSDBRLQuote(values);
-    closeDollarQuoteDialog();
+    closeDialog();
   }
 
   const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {

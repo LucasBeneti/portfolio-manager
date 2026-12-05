@@ -1,21 +1,14 @@
 import { useDialogContext } from '@/context/dialog';
-import { useUserInformation } from '@/context/user-information';
 import type { Asset } from '@/interfaces/assets';
 
 export function useAssetsActions() {
-  const { handleOpenNewAssetDialog } = useDialogContext();
-  const { handleRemoveUserAsset } = useUserInformation();
-
-  function handleDeleteAsset(id: string) {
-    handleRemoveUserAsset(id);
-  }
+  const { openDialog } = useDialogContext();
 
   function handleEditAsset(data: Asset) {
-    handleOpenNewAssetDialog({ assetData: data, isEdit: true });
+    openDialog({ type: 'asset-edit', asset: data, isEdit: true });
   }
 
   return {
-    handleDeleteAsset,
     handleEditAsset,
   };
 }

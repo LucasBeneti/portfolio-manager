@@ -109,7 +109,7 @@ export function AssetsForm(props: AssetsFormProps) {
     defaultValues: getInitialValues(),
   });
   const { handleAddUserAsset, handleEditUserAsset } = useUserInformation();
-  const { closeAssetDialog } = useDialogContext();
+  const { closeDialog } = useDialogContext();
 
   function getInitialValues() {
     return initialData
@@ -138,7 +138,7 @@ export function AssetsForm(props: AssetsFormProps) {
         };
         handleAddUserAsset(newAssetData as Asset);
       }
-      closeAssetDialog();
+      closeDialog();
     } catch (error) {
       console.error(
         'Something wen wrong while tryign to submit the form.',

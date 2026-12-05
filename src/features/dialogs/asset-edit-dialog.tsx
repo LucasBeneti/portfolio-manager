@@ -3,14 +3,14 @@ import { CustomDialog } from '@/components/custom-dialog/custom-dialog';
 import type { Asset } from '@/interfaces/assets';
 import { useTranslation } from 'react-i18next';
 
-type AssetDialogProps = {
+type AssetEditDialogProps = {
   isEdit?: boolean;
   initialData?: Asset;
   isOpen: boolean;
   onClose: () => void;
 };
 
-export function AssetDialog(props: AssetDialogProps) {
+export function AssetEditDialog(props: AssetEditDialogProps) {
   const { isOpen, onClose, isEdit } = props;
   const { t } = useTranslation();
   return (

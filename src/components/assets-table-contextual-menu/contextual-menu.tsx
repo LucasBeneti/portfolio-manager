@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 export function AssetsTableContextualMenu({ asset }: { asset: Asset }) {
   const { handleEditAsset } = useAssetsActions();
-  const { handleOpenConfirmDeleteAssetDialog } = useDialogContext();
+  const { openDialog } = useDialogContext();
   const { t } = useTranslation();
 
   return (
@@ -34,7 +34,9 @@ export function AssetsTableContextualMenu({ asset }: { asset: Asset }) {
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          onClick={() => handleOpenConfirmDeleteAssetDialog(asset.id)}
+          onClick={() =>
+            openDialog({ type: 'confirm-delete', assetId: asset.id })
+          }
           className='dark:text-red-400'
         >
           {t('common.delete')}

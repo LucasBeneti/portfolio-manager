@@ -40,8 +40,7 @@ function NavLinks({ mobile }: { mobile?: boolean }) {
 export function AppNav() {
   const isMobile = useIsMobile();
   const { t } = useTranslation();
-  const { handleOpenDollarQuoteDialog, handleOpenExportUserDataDialog } =
-    useDialogContext();
+  const { openDialog } = useDialogContext();
 
   return (
     <header className='sticky top-0 z-40 w-full border-b-2 bg-background'>
@@ -61,7 +60,7 @@ export function AppNav() {
               <Button
                 variant='outline'
                 size='sm'
-                onClick={handleOpenDollarQuoteDialog}
+                onClick={() => openDialog({ type: 'dollar-quote' })}
               >
                 <DollarSign className='size-4' />
                 {t('nav.quote')}
@@ -69,7 +68,7 @@ export function AppNav() {
               <Button
                 variant='outline'
                 size='sm'
-                onClick={handleOpenExportUserDataDialog}
+                onClick={() => openDialog({ type: 'manage-data' })}
               >
                 <Database className='size-4' />
                 {t('nav.data')}
@@ -103,7 +102,7 @@ export function AppNav() {
                     <Button
                       variant='outline'
                       size='sm'
-                      onClick={handleOpenDollarQuoteDialog}
+                      onClick={() => openDialog({ type: 'dollar-quote' })}
                       className='justify-start'
                     >
                       <DollarSign className='size-4' />
@@ -112,7 +111,7 @@ export function AppNav() {
                     <Button
                       variant='outline'
                       size='sm'
-                      onClick={handleOpenExportUserDataDialog}
+                      onClick={() => openDialog({ type: 'manage-data' })}
                       className='justify-start'
                     >
                       <Database className='size-4' />

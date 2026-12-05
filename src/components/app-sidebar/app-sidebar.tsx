@@ -12,8 +12,7 @@ import { LanguageToggle } from '@/components/language-toggle/language-toggle';
 import { useTranslation } from 'react-i18next';
 
 export function AppSidebar() {
-  const { handleOpenExportUserDataDialog, handleOpenDollarQuoteDialog } =
-    useDialogContext();
+  const { openDialog } = useDialogContext();
   const { t } = useTranslation();
   return (
     <Sidebar className='dark'>
@@ -36,13 +35,13 @@ export function AppSidebar() {
       <SidebarFooter className='p-4 flex flex-col gap-2'>
         <LanguageToggle />
         <Button
-          onClick={handleOpenDollarQuoteDialog}
+          onClick={() => openDialog({ type: 'dollar-quote' })}
           className='dark dark:bg-green-600 dark:text-white font-bold'
         >
           {t('nav.dollarQuote')}
         </Button>
         <Button
-          onClick={handleOpenExportUserDataDialog}
+          onClick={() => openDialog({ type: 'manage-data' })}
           className='dark dark:bg-gray-600 dark:text-white font-bold'
         >
           {t('nav.manageData')}
