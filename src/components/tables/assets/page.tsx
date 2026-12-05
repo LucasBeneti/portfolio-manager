@@ -43,7 +43,10 @@ export default function AssetsTable() {
             );
           }}
         >
-          <SelectTrigger className='w-[200px]'>
+          <SelectTrigger
+            className='w-[200px]'
+            aria-label='Filtrar ativos por categoria'
+          >
             <SelectValue placeholder='Filtrar por categoria' />
           </SelectTrigger>
           <SelectContent>

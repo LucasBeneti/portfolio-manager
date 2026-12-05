@@ -57,6 +57,7 @@ export const columns: ColumnDef<Asset>[] = [
   },
   {
     id: 'actions',
+    header: () => <span className='sr-only'>Ações</span>,
     cell: ({ row }) => {
       const asset = row.original;
       return <AssetsTableContextualMenu asset={asset} />;
