@@ -1,6 +1,7 @@
 import { AssetsForm } from '@/components/forms/assets-form';
 import { CustomDialog } from '@/components/custom-dialog/custom-dialog';
 import type { Asset } from '@/interfaces/assets';
+import { useTranslation } from 'react-i18next';
 
 type AssetDialogProps = {
   isEdit?: boolean;
@@ -11,12 +12,13 @@ type AssetDialogProps = {
 
 export function AssetDialog(props: AssetDialogProps) {
   const { isOpen, onClose, isEdit } = props;
+  const { t } = useTranslation();
   return (
     <CustomDialog
       isOpen={isOpen}
       onClose={onClose}
-      title='Novo ativo'
-      description='Adicione aqui um novo ativo para a sua carteira. Se a nota for maior que zero, ele será considerado para um novo aporte.'
+      title={t('dialogs.newAsset.title')}
+      description={t('dialogs.newAsset.description')}
     >
       <AssetsForm initialData={props.initialData} isEdit={isEdit} />
     </CustomDialog>

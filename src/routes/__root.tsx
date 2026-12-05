@@ -8,6 +8,7 @@ import {
 import { AppProviders } from '@/providers/AppProviders';
 import { Toaster } from '@/components/ui/sonner';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
 
 function RootComponent() {
   const location = useLocation();
@@ -26,24 +27,26 @@ function RootComponent() {
 }
 
 function RootError({ error, reset }: ErrorComponentProps) {
+  const { t } = useTranslation();
   return (
     <main className='flex min-h-svh w-full flex-col items-center justify-center gap-4 bg-background px-6 py-12 text-center text-foreground'>
-      <h1 className='text-2xl font-black'>Algo deu errado</h1>
+      <h1 className='text-2xl font-black'>{t('errorPage.title')}</h1>
       <p className='max-w-prose text-muted-foreground'>
-        A página não conseguiu carregar. Seus dados continuam salvos no
-        navegador.
+        {t('errorPage.description')}
       </p>
       <div className='flex flex-wrap items-center justify-center gap-2'>
         <Button type='button' onClick={reset}>
-          Tentar de novo
+          {t('errorPage.tryAgain')}
         </Button>
         <Button asChild variant='secondary'>
-          <Link to='/'>Voltar para o início</Link>
+          <Link to='/'>{t('errorPage.backToHome')}</Link>
         </Button>
       </div>
       {error?.message ? (
         <details className='mt-2 max-w-prose text-left text-sm text-muted-foreground'>
-          <summary className='cursor-pointer'>Detalhes técnicos</summary>
+          <summary className='cursor-pointer'>
+            {t('errorPage.technicalDetails')}
+          </summary>
           <pre className='mt-2 overflow-x-auto whitespace-pre-wrap rounded-sm border p-3'>
             {error.message}
           </pre>
@@ -54,14 +57,15 @@ function RootError({ error, reset }: ErrorComponentProps) {
 }
 
 function RootNotFound() {
+  const { t } = useTranslation();
   return (
     <main className='flex min-h-svh w-full flex-col items-center justify-center gap-4 bg-background px-6 py-12 text-center text-foreground'>
-      <h1 className='text-2xl font-black'>Página não encontrada</h1>
+      <h1 className='text-2xl font-black'>{t('errorPage.notFoundTitle')}</h1>
       <p className='max-w-prose text-muted-foreground'>
-        O endereço que você tentou abrir não existe.
+        {t('errorPage.notFoundDescription')}
       </p>
       <Button asChild>
-        <Link to='/'>Voltar para o início</Link>
+        <Link to='/'>{t('errorPage.backToHome')}</Link>
       </Button>
     </main>
   );

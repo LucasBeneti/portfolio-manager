@@ -1,5 +1,63 @@
 {
+  "common": {
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar"
+  },
   "nav": {
-    "language": "Idioma"
+    "language": "Idioma",
+    "home": "Início",
+    "portfolio": "Carteira",
+    "about": "Sobre",
+    "quote": "Cotação",
+    "data": "Dados",
+    "dollarQuote": "Cotação do Dólar",
+    "manageData": "Gerenciar dados",
+    "openMenu": "Abrir menu"
+  },
+  "tabs": {
+    "assets": "Ativos",
+    "objectives": "Metas",
+    "newInvestment": "Novo aporte"
+  },
+  "theme": {
+    "toggle": "Alternar tema"
+  },
+  "assetsContent": {
+    "heading": "Seus ativos:",
+    "addAsset": "Adicionar ativo"
+  },
+  "dialogs": {
+    "newAsset": {
+      "title": "Novo ativo",
+      "description": "Adicione aqui um novo ativo para a sua carteira. Se a nota for maior que zero, ele será considerado para um novo aporte."
+    },
+    "manageData": {
+      "title": "Gerenciar dados",
+      "description": "Aqui você pode exportar todos os dados armazenados no seu navegador, ou importar um arquivo JSON com dados previamente exportados."
+    },
+    "dollarQuote": {
+      "title": "Cotação do dólar atual:",
+      "description": "Esse valor é utilizado para alguns cálculos aqui, como nas sugestões de investimento."
+    },
+    "confirmDelete": {
+      "title": "Confirmar exclusão",
+      "description": "Tem certeza que deseja excluir esse ativo? Essa ação não pode ser desfeita."
+    }
+  },
+  "pwa": {
+    "title": "Use como aplicativo",
+    "description": "Instale o Portfolio Manager na tela inicial do seu celular ou computador. Tudo funciona igual — seus dados continuam salvos só aqui no dispositivo.",
+    "install": "Instalar agora",
+    "dismiss": "Dispensar"
+  },
+  "errorPage": {
+    "title": "Algo deu errado",
+    "description": "A página não conseguiu carregar. Seus dados continuam salvos no navegador.",
+    "tryAgain": "Tentar de novo",
+    "backToHome": "Voltar para o início",
+    "technicalDetails": "Detalhes técnicos",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundDescription": "O endereço que você tentou abrir não existe."
   }
 }

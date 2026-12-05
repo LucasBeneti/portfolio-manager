@@ -9,10 +9,12 @@ import { Button } from '../ui/button';
 import { Link } from '@tanstack/react-router';
 import { useDialogContext } from '@/context/dialog';
 import { LanguageToggle } from '@/components/language-toggle/language-toggle';
+import { useTranslation } from 'react-i18next';
 
 export function AppSidebar() {
   const { handleOpenExportUserDataDialog, handleOpenDollarQuoteDialog } =
     useDialogContext();
+  const { t } = useTranslation();
   return (
     <Sidebar className='dark'>
       <SidebarHeader className='dark' />
@@ -20,13 +22,13 @@ export function AppSidebar() {
         <SidebarGroup>
           <div className='p-2 flex flex-col gap-4'>
             <Link to='/' className='[&.active]:font-bold'>
-              Home
+              {t('nav.home')}
             </Link>
             <Link to='/portfolio' className='[&.active]:font-bold'>
-              Carteira
+              {t('nav.portfolio')}
             </Link>
             <Link to='/about' className='[&.active]:font-bold'>
-              About
+              {t('nav.about')}
             </Link>
           </div>
         </SidebarGroup>
@@ -37,13 +39,13 @@ export function AppSidebar() {
           onClick={handleOpenDollarQuoteDialog}
           className='dark dark:bg-green-600 dark:text-white font-bold'
         >
-          Cotação do Dólar
+          {t('nav.dollarQuote')}
         </Button>
         <Button
           onClick={handleOpenExportUserDataDialog}
           className='dark dark:bg-gray-600 dark:text-white font-bold'
         >
-          Gerenciar dados
+          {t('nav.manageData')}
         </Button>
       </SidebarFooter>
     </Sidebar>

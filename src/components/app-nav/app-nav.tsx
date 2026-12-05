@@ -12,14 +12,16 @@ import {
 import { ThemeToggle } from '@/components/theme-toggle/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle/language-toggle';
 import { useIsMobile } from '@/hooks/use-mobile';
-
-const navLinks = [
-  { to: '/', label: 'Início' },
-  { to: '/portfolio', label: 'Carteira' },
-  { to: '/about', label: 'Sobre' },
-];
+import { useTranslation } from 'react-i18next';
 
 function NavLinks({ mobile }: { mobile?: boolean }) {
+  const { t } = useTranslation();
+  const navLinks = [
+    { to: '/', label: t('nav.home') },
+    { to: '/portfolio', label: t('nav.portfolio') },
+    { to: '/about', label: t('nav.about') },
+  ];
+
   return (
     <nav className={mobile ? 'flex flex-col gap-2' : 'flex items-center gap-6'}>
       {navLinks.map((link) => (
@@ -37,6 +39,7 @@ function NavLinks({ mobile }: { mobile?: boolean }) {
 
 export function AppNav() {
   const isMobile = useIsMobile();
+  const { t } = useTranslation();
   const { handleOpenDollarQuoteDialog, handleOpenExportUserDataDialog } =
     useDialogContext();
 
@@ -61,7 +64,7 @@ export function AppNav() {
                 onClick={handleOpenDollarQuoteDialog}
               >
                 <DollarSign className='size-4' />
-                Cotação
+                {t('nav.quote')}
               </Button>
               <Button
                 variant='outline'
@@ -69,7 +72,7 @@ export function AppNav() {
                 onClick={handleOpenExportUserDataDialog}
               >
                 <Database className='size-4' />
-                Dados
+                {t('nav.data')}
               </Button>
             </>
           )}
@@ -77,7 +80,11 @@ export function AppNav() {
           {isMobile && (
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant='ghost' size='icon' aria-label='Abrir menu'>
+                <Button
+                  variant='ghost'
+                  size='icon'
+                  aria-label={t('nav.openMenu')}
+                >
                   <Menu className='size-5' />
                 </Button>
               </SheetTrigger>
@@ -100,7 +107,7 @@ export function AppNav() {
                       className='justify-start'
                     >
                       <DollarSign className='size-4' />
-                      Cotação do Dólar
+                      {t('nav.dollarQuote')}
                     </Button>
                     <Button
                       variant='outline'
@@ -109,7 +116,7 @@ export function AppNav() {
                       className='justify-start'
                     >
                       <Database className='size-4' />
-                      Gerenciar dados
+                      {t('nav.manageData')}
                     </Button>
                   </div>
                 </div>

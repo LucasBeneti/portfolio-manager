@@ -1,5 +1,63 @@
 {
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit"
+  },
   "nav": {
-    "language": "Language"
+    "language": "Language",
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "about": "About",
+    "quote": "Quote",
+    "data": "Data",
+    "dollarQuote": "Dollar quote",
+    "manageData": "Manage data",
+    "openMenu": "Open menu"
+  },
+  "tabs": {
+    "assets": "Assets",
+    "objectives": "Goals",
+    "newInvestment": "New contribution"
+  },
+  "theme": {
+    "toggle": "Toggle theme"
+  },
+  "assetsContent": {
+    "heading": "Your assets:",
+    "addAsset": "Add asset"
+  },
+  "dialogs": {
+    "newAsset": {
+      "title": "New asset",
+      "description": "Add a new asset to your portfolio here. If its grade is above zero, it will be considered for a new contribution."
+    },
+    "manageData": {
+      "title": "Manage data",
+      "description": "Here you can export all the data stored in your browser, or import a JSON file with previously exported data."
+    },
+    "dollarQuote": {
+      "title": "Current dollar rate:",
+      "description": "This value is used in some calculations here, such as the investment suggestions."
+    },
+    "confirmDelete": {
+      "title": "Confirm deletion",
+      "description": "Are you sure you want to delete this asset? This action cannot be undone."
+    }
+  },
+  "pwa": {
+    "title": "Use as an app",
+    "description": "Install Portfolio Manager on your phone or computer's home screen. Everything works the same — your data stays saved on this device only.",
+    "install": "Install now",
+    "dismiss": "Dismiss"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "description": "The page failed to load. Your data remains saved in your browser.",
+    "tryAgain": "Try again",
+    "backToHome": "Back to the start",
+    "technicalDetails": "Technical details",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The address you tried to open does not exist."
   }
 }

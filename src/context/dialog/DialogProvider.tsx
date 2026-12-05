@@ -8,6 +8,7 @@ import { DialogContext } from './DialogContext';
 import { USDQuoteForm } from '@/components/USDQuotesForm/USDQuoteForm';
 import { useAssetsActions } from '@/hooks/use-assets-actions';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
 
 /**
  *
@@ -109,13 +110,14 @@ type CommonDialogProps = {
 
 function ExportImportUserDataDialog(props: CommonDialogProps) {
   const { isOpen, onClose } = props;
+  const { t } = useTranslation();
 
   return (
     <CustomDialog
       isOpen={isOpen}
       onClose={onClose}
-      title='Gerenciar dados'
-      description='Aqui você pode exportar todos os dados armazenados no seu navegador, ou importar um arquivo JSON com dados previamente exportados.'
+      title={t('dialogs.manageData.title')}
+      description={t('dialogs.manageData.description')}
     >
       <ImportExportUserDataForm />
     </CustomDialog>
@@ -124,12 +126,13 @@ function ExportImportUserDataDialog(props: CommonDialogProps) {
 
 function DollarQuoteDialog(props: CommonDialogProps) {
   const { isOpen, onClose } = props;
+  const { t } = useTranslation();
   return (
     <CustomDialog
       isOpen={isOpen}
       onClose={onClose}
-      title='Cotação do dólar atual:'
-      description='Esse valor é utilizado para alguns cálculos aqui, como nas sugestões de investimento.'
+      title={t('dialogs.dollarQuote.title')}
+      description={t('dialogs.dollarQuote.description')}
     >
       <USDQuoteForm />
     </CustomDialog>
@@ -143,6 +146,7 @@ type ConfirmDeleteAssetDialogProps = CommonDialogProps & {
 function ConfirmDeleteAssetDialog(props: ConfirmDeleteAssetDialogProps) {
   const { isOpen, onClose, deletingAssetId } = props;
   const { handleDeleteAsset } = useAssetsActions();
+  const { t } = useTranslation();
 
   function handleConfirmDelete() {
     handleDeleteAsset(deletingAssetId);
@@ -153,19 +157,19 @@ function ConfirmDeleteAssetDialog(props: ConfirmDeleteAssetDialogProps) {
     <CustomDialog
       isOpen={isOpen}
       onClose={onClose}
-      title='Confirmar exclusão'
-      description='Tem certeza que deseja excluir esse ativo? Essa ação não pode ser desfeita.'
+      title={t('dialogs.confirmDelete.title')}
+      description={t('dialogs.confirmDelete.description')}
     >
       <div className='flex gap-4 justify-end'>
         <Button type='button' variant='secondary' onClick={onClose}>
-          Cancelar
+          {t('common.cancel')}
         </Button>
         <Button
           type='button'
           variant='destructive'
           onClick={handleConfirmDelete}
         >
-          Excluir
+          {t('common.delete')}
         </Button>
       </div>
     </CustomDialog>
