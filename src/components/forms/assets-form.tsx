@@ -9,34 +9,35 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { DialogClose, DialogFooter } from '../ui/dialog';
 import { CategorySelect } from './category-select/category-select';
+import { TranslatedFormMessage } from './translated-form-message';
 import { useUserInformation } from '@/context/user-information';
 import type { Asset } from '@/interfaces/assets';
 import { useDialogContext } from '@/context/dialog';
 import { categorySchema } from '@/schema/assets';
 import type { Category } from '@/interfaces/assets';
+import { useTranslation } from 'react-i18next';
 
 const formSchema = z.object({
   id: z.string(),
   category: categorySchema,
   name: z
     .string()
-    .min(2, 'O nome deve ter pelo menos 2 caracteres.')
-    .max(40, 'O nome deve ter no máximo 40 caracteres.'),
+    .min(2, 'validation.nameMinLength')
+    .max(40, 'validation.nameMaxLength'),
   quantity: z
-    .number({ error: 'Informe uma quantidade válida.' })
-    .min(0, 'A quantidade não pode ser negativa.'),
+    .number({ error: 'validation.quantityRequired' })
+    .min(0, 'validation.quantityNonNegative'),
   currentValue: z
-    .number({ error: 'Informe um valor válido.' })
-    .min(0, 'O valor atual não pode ser negativo.'),
+    .number({ error: 'validation.valueRequired' })
+    .min(0, 'validation.valueNonNegative'),
   grade: z
-    .number({ error: 'Informe uma nota válida.' })
-    .min(0, 'A nota mínima é 0.')
-    .max(10, 'A nota máxima é 10.'),
+    .number({ error: 'validation.gradeRequired' })
+    .min(0, 'validation.gradeMin')
+    .max(10, 'validation.gradeMax'),
 });
 
 type FormType = z.infer<typeof formSchema>;
@@ -102,6 +103,7 @@ type AssetsFormProps = {
 
 export function AssetsForm(props: AssetsFormProps) {
   const { initialData, isEdit = false } = props;
+  const { t } = useTranslation();
   const form = useForm<FormType>({
     resolver: zodResolver(formSchema),
     defaultValues: getInitialValues(),
@@ -159,11 +161,13 @@ export function AssetsForm(props: AssetsFormProps) {
               name='category'
               render={({ field }) => (
                 <FormItem className=''>
-                  <FormLabel className='text-foreground'>Categoria</FormLabel>
+                  <FormLabel className='text-foreground'>
+                    {t('assetsForm.category')}
+                  </FormLabel>
                   <FormControl>
                     <CategorySelect field={field} {...field} />
                   </FormControl>
-                  <FormMessage />
+                  <TranslatedFormMessage />
                 </FormItem>
               )}
             />
@@ -172,15 +176,15 @@ export function AssetsForm(props: AssetsFormProps) {
               name='name'
               render={({ field }) => (
                 <FormItem className='text-foreground'>
-                  <FormLabel>Nome</FormLabel>
+                  <FormLabel>{t('assetsForm.name')}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder='CDB CDI% BTG Pactual'
+                      placeholder={t('assetsForm.namePlaceholder')}
                       maxLength={40}
                       {...field}
                     />
                   </FormControl>
-                  <FormMessage />
+                  <TranslatedFormMessage />
                 </FormItem>
               )}
             />
@@ -191,14 +195,14 @@ export function AssetsForm(props: AssetsFormProps) {
               name='currentValue'
               render={({ field }) => (
                 <FormItem className='text-foreground'>
-                  <FormLabel>Valor Atual</FormLabel>
+                  <FormLabel>{t('assetsForm.currentValue')}</FormLabel>
                   <FormControl>
                     <NumericInput
                       value={field.value}
                       onChange={field.onChange}
                     />
                   </FormControl>
-                  <FormMessage />
+                  <TranslatedFormMessage />
                 </FormItem>
               )}
             />
@@ -207,14 +211,14 @@ export function AssetsForm(props: AssetsFormProps) {
               name='grade'
               render={({ field }) => (
                 <FormItem className='text-foreground'>
-                  <FormLabel>Nota</FormLabel>
+                  <FormLabel>{t('assetsForm.grade')}</FormLabel>
                   <FormControl>
                     <NumericInput
                       value={field.value}
                       onChange={field.onChange}
                     />
                   </FormControl>
-                  <FormMessage />
+                  <TranslatedFormMessage />
                 </FormItem>
               )}
             />
@@ -223,7 +227,7 @@ export function AssetsForm(props: AssetsFormProps) {
               name='quantity'
               render={({ field }) => (
                 <FormItem className='text-foreground'>
-                  <FormLabel>Quantidade</FormLabel>
+                  <FormLabel>{t('assetsForm.quantity')}</FormLabel>
                   <FormControl>
                     <NumericInput
                       value={disableQuantityField ? 1 : field.value}
@@ -231,7 +235,7 @@ export function AssetsForm(props: AssetsFormProps) {
                       disabled={disableQuantityField}
                     />
                   </FormControl>
-                  <FormMessage />
+                  <TranslatedFormMessage />
                 </FormItem>
               )}
             />
@@ -240,10 +244,10 @@ export function AssetsForm(props: AssetsFormProps) {
         <DialogFooter className='sm:justify-between mt-4'>
           <DialogClose asChild>
             <Button type='button' variant='secondary'>
-              Cancelar
+              {t('common.cancel')}
             </Button>
           </DialogClose>
-          <Button type='submit'>Salvar</Button>
+          <Button type='submit'>{t('assetsForm.save')}</Button>
         </DialogFooter>
       </form>
     </Form>

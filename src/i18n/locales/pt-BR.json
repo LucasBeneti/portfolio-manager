@@ -23,9 +23,57 @@
   "theme": {
     "toggle": "Alternar tema"
   },
+  "category": {
+    "fixed-income-br": "Renda Fixa",
+    "fixed-income-us": "Renda Fixa (EUA)",
+    "stocks-br": "Ações Brasileiras",
+    "stocks-us": "Ações Americanas",
+    "fii": "Fundos Imobiliários",
+    "crypto": "Criptomoedas"
+  },
   "assetsContent": {
     "heading": "Seus ativos:",
     "addAsset": "Adicionar ativo"
+  },
+  "assetsForm": {
+    "category": "Categoria",
+    "categoryPlaceholder": "Categoria do investimento",
+    "name": "Nome",
+    "namePlaceholder": "CDB CDI% BTG Pactual",
+    "currentValue": "Valor Atual",
+    "grade": "Nota",
+    "quantity": "Quantidade",
+    "save": "Salvar"
+  },
+  "objectives": {
+    "heading": "Minhas metas",
+    "description": "O objetivo aqui é setar as % de quanto e do que ela será composta.",
+    "totalLabel": "Total alocado",
+    "mustBe100": "Alocação total deve ser de 100%, nem menos e nem mais.",
+    "remaining": "A alocação total deve ser 100%, você ainda pode alocar mais {{remaining}}%.",
+    "confirm": "Confirmar"
+  },
+  "newInvestment": {
+    "heading": "Sugestões para um novo aporte.",
+    "amountLabel": "Valor do aporte (R$)",
+    "amountPlaceholder": "R$ 0,00",
+    "calculate": "Calcular"
+  },
+  "quotes": {
+    "rateLabel": "Cotação (BRL por USD)",
+    "ratePlaceholder": "R$ 0,00",
+    "saveRate": "Salvar cotação"
+  },
+  "importExport": {
+    "chooseFile": "Escolher arquivo",
+    "clickToSelect": "Clique para selecionar um arquivo",
+    "maxSizeHint": "Máximo 5MB • apenas arquivos JSON",
+    "replacesData": "A importação substitui os dados atuais da carteira.",
+    "importing": "Importando...",
+    "import": "Importar",
+    "or": "Ou",
+    "export": "Exportar",
+    "success": "Dados importados com sucesso."
   },
   "dialogs": {
     "newAsset": {
@@ -59,5 +107,27 @@
     "technicalDetails": "Detalhes técnicos",
     "notFoundTitle": "Página não encontrada",
     "notFoundDescription": "O endereço que você tentou abrir não existe."
+  },
+  "validation": {
+    "selectValidCategory": "Selecione uma categoria válida.",
+    "nameMinLength": "O nome deve ter pelo menos 2 caracteres.",
+    "nameMaxLength": "O nome deve ter no máximo 40 caracteres.",
+    "quantityRequired": "Informe uma quantidade válida.",
+    "quantityNonNegative": "A quantidade não pode ser negativa.",
+    "valueRequired": "Informe um valor válido.",
+    "valueNonNegative": "O valor atual não pode ser negativo.",
+    "gradeRequired": "Informe uma nota válida.",
+    "gradeMin": "A nota mínima é 0.",
+    "gradeMax": "A nota máxima é 10.",
+    "amountPositive": "O aporte deve ser um número positivo.",
+    "quoteRequired": "Informe uma cotação válida.",
+    "quotePositive": "Informe uma cotação maior que zero.",
+    "selectFile": "Selecione um arquivo.",
+    "fileMaxSize": "O arquivo deve ter no máximo 5MB.",
+    "fileType": "Apenas arquivos JSON são permitidos.",
+    "fileNotJsonObject": "O arquivo não contém um objeto JSON válido.",
+    "fileNoPortfolioData": "O arquivo não contém dados da carteira.",
+    "fileInvalidJson": "O arquivo não é um JSON válido.",
+    "importFailed": "Não foi possível importar o arquivo."
   }
 }

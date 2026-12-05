@@ -9,6 +9,8 @@ import {
 } from '@/components/ui/select';
 import type { Category } from '@/interfaces/assets';
 import type { ControllerRenderProps } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { useCategoryLabels } from '@/i18n/category-labels';
 
 export function CategorySelect({
   field,
@@ -25,20 +27,23 @@ export function CategorySelect({
     'category'
   >;
 }) {
+  const { t } = useTranslation();
+  const categoryLabels = useCategoryLabels();
+  const categories = Object.keys(categoryLabels) as Category[];
+
   return (
     <Select onValueChange={field.onChange} value={field.value}>
       <SelectTrigger className='w-[180px] text-foreground'>
-        <SelectValue placeholder='Categoria do investimento' />
+        <SelectValue placeholder={t('assetsForm.categoryPlaceholder')} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Categoria</SelectLabel>
-          <SelectItem value='fixed-income-br'>Renda Fixa</SelectItem>
-          <SelectItem value='fixed-income-us'>Renda Fixa (EUA)</SelectItem>
-          <SelectItem value='stocks-br'>Ações Brasileiras</SelectItem>
-          <SelectItem value='stocks-us'>Ações Americanas</SelectItem>
-          <SelectItem value='fii'>Fundos Imobiliários</SelectItem>
-          <SelectItem value='crypto'>Criptomoedas</SelectItem>
+          <SelectLabel>{t('assetsForm.category')}</SelectLabel>
+          {categories.map((category) => (
+            <SelectItem key={category} value={category}>
+              {categoryLabels[category]}
+            </SelectItem>
+          ))}
         </SelectGroup>
       </SelectContent>
     </Select>

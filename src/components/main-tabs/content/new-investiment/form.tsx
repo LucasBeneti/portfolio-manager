@@ -8,21 +8,23 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useEffect, useState } from 'react';
 import { useUserInformation } from '@/context/user-information';
 import { formatCurrency } from '@/i18n/format';
 import { useLocale } from '@/i18n/useLocale';
+import { useTranslation } from 'react-i18next';
+import { TranslatedFormMessage } from '@/components/forms/translated-form-message';
 
 const formSchema = z.object({
-  amount: z.number().positive('Amount must be a positive number.'),
+  amount: z.number().positive('validation.amountPositive'),
 });
 
 export function NewInvestimentForm() {
   const [displayValue, setDisplayValue] = useState('');
   const { handleAddUserSuggestions } = useUserInformation();
+  const { t } = useTranslation();
   const locale = useLocale();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -60,23 +62,23 @@ export function NewInvestimentForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className='text-foreground font-bold'>
-                Valor do aporte (R$)
+                {t('newInvestment.amountLabel')}
               </FormLabel>
               <FormControl>
                 <Input
-                  placeholder='R$ 0,00'
+                  placeholder={t('newInvestment.amountPlaceholder')}
                   {...field}
                   onChange={handleValueChange}
                   value={displayValue}
                   className='text-foreground max-w-32'
                 />
               </FormControl>
-              <FormMessage />
+              <TranslatedFormMessage />
             </FormItem>
           )}
         />
         <Button type='submit' className='w-32'>
-          Calcular
+          {t('newInvestment.calculate')}
         </Button>
       </form>
     </Form>

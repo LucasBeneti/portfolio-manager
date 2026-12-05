@@ -10,7 +10,6 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Upload, Download, File, X } from 'lucide-react';
@@ -19,14 +18,16 @@ import { toast } from 'sonner';
 import { useDialogContext } from '@/context/dialog';
 import { useUserInformation } from '@/context/user-information';
 import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
+import { useTranslation } from 'react-i18next';
+import { TranslatedFormMessage } from './translated-form-message';
 
 const fileSchema = z.object({
   file: z
     .instanceof(FileList)
-    .refine((files) => files?.length > 0, 'Selecione um arquivo.')
+    .refine((files) => files?.length > 0, 'validation.selectFile')
     .refine(
       (files) => files?.[0]?.size <= 5 * 1024 * 1024, // 5MB limit
-      'O arquivo deve ter no máximo 5MB.',
+      'validation.fileMaxSize',
     )
     .refine((files) => {
       const file = files?.[0];
@@ -34,7 +35,7 @@ const fileSchema = z.object({
         file?.type === 'application/json' ||
         file?.name.toLowerCase().endsWith('.json')
       );
-    }, 'Apenas arquivos JSON são permitidos.'),
+    }, 'validation.fileType'),
 });
 
 type FileFormData = z.infer<typeof fileSchema>;
@@ -55,6 +56,7 @@ function isExpectedStorageKey(
 export function ImportExportUserDataForm() {
   const [selectedFile, setSelectedFile] = React.useState<File | null>(null);
   const [isUploading, setIsUploading] = React.useState(false);
+  const { t } = useTranslation();
   const { closeExportUserDataDialog } = useDialogContext();
   const { reloadFromStorage } = useUserInformation();
   function handleOpenExportDataDialog() {
@@ -76,7 +78,7 @@ export function ImportExportUserDataForm() {
       const parsed: unknown = JSON.parse(fileContent);
 
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        throw new Error('O arquivo não contém um objeto JSON válido.');
+        throw new Error(t('validation.fileNotJsonObject'));
       }
 
       const entries = Object.entries(parsed).filter(([key]) =>
@@ -84,7 +86,7 @@ export function ImportExportUserDataForm() {
       );
 
       if (entries.length === 0) {
-        throw new Error('O arquivo não contém dados da carteira.');
+        throw new Error(t('validation.fileNoPortfolioData'));
       }
 
       const normalizedEntries = entries.map(([key, value]) => {
@@ -106,15 +108,15 @@ export function ImportExportUserDataForm() {
       form.reset();
       setSelectedFile(null);
       closeExportUserDataDialog();
-      toast.success('Dados importados com sucesso.');
+      toast.success(t('importExport.success'));
     } catch (error) {
       console.error('Falha ao importar o arquivo.', error);
       toast.error(
         error instanceof SyntaxError
-          ? 'O arquivo não é um JSON válido.'
+          ? t('validation.fileInvalidJson')
           : error instanceof Error
             ? error.message
-            : 'Não foi possível importar o arquivo.',
+            : t('validation.importFailed'),
       );
     } finally {
       setIsUploading(false);
@@ -160,7 +162,7 @@ export function ImportExportUserDataForm() {
           render={() => (
             <FormItem>
               <FormLabel className='text-sm font-medium text-foreground'>
-                Escolher arquivo
+                {t('importExport.chooseFile')}
               </FormLabel>
               <FormControl>
                 <div className='space-y-4'>
@@ -182,10 +184,10 @@ export function ImportExportUserDataForm() {
                     >
                       <Upload className='w-8 h-8 text-muted-foreground mb-2' />
                       <span className='text-sm text-foreground'>
-                        Clique para selecionar um arquivo
+                        {t('importExport.clickToSelect')}
                       </span>
                       <span className='text-xs text-muted-foreground mt-1'>
-                        Máximo 5MB • apenas arquivos JSON
+                        {t('importExport.maxSizeHint')}
                       </span>
                     </label>
                   </div>
@@ -217,9 +219,9 @@ export function ImportExportUserDataForm() {
                 </div>
               </FormControl>
               <FormDescription className='text-xs text-muted-foreground'>
-                A importação substitui os dados atuais da carteira.
+                {t('importExport.replacesData')}
               </FormDescription>
-              <FormMessage className='text-sm text-destructive' />
+              <TranslatedFormMessage className='text-sm text-destructive' />
             </FormItem>
           )}
         />
@@ -233,16 +235,16 @@ export function ImportExportUserDataForm() {
             {isUploading ? (
               <>
                 <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground mr-2' />
-                Importando...
+                {t('importExport.importing')}
               </>
             ) : (
               <>
                 <Upload className='w-4 h-4 mr-2' />
-                Importar
+                {t('importExport.import')}
               </>
             )}
           </Button>
-          <p className='text-foreground text-center'>Ou</p>
+          <p className='text-foreground text-center'>{t('importExport.or')}</p>
           <Button
             type='button'
             variant='secondary'
@@ -250,7 +252,7 @@ export function ImportExportUserDataForm() {
             onClick={handleOpenExportDataDialog}
           >
             <Download className='w-4 h-4 mr-2' />
-            Exportar
+            {t('importExport.export')}
           </Button>
         </section>
       </form>

@@ -8,6 +8,8 @@ import { useEffect, useMemo } from 'react';
 import { useUserInformation } from '@/context/user-information';
 import { formatUserObjectivesToSlider } from '@/utils/data';
 import type { UserObjectives } from '@/interfaces/objectives';
+import { useTranslation } from 'react-i18next';
+import { useCategoryLabels } from '@/i18n/category-labels';
 
 type SubmitData = {
   'fixed-income-br': Array<number>;
@@ -20,6 +22,8 @@ type SubmitData = {
 
 export function ObjectivesForm() {
   const { handleAddUserObjectives, objectives } = useUserInformation();
+  const { t } = useTranslation();
+  const categoryLabels = useCategoryLabels();
   const { control, handleSubmit, watch, reset } = useForm({
     defaultValues: {
       'fixed-income-br': [0],
@@ -76,13 +80,15 @@ export function ObjectivesForm() {
 
   return (
     <section className='flex flex-col gap-4 mb-12'>
-      <h2 className='text-foreground text-2xl font-black'>Minhas metas</h2>
-      <p className='text-muted-foreground'>
-        O objetivo aqui é setar as % de quanto e do que ela será composta.
-      </p>
+      <h2 className='text-foreground text-2xl font-black'>
+        {t('objectives.heading')}
+      </h2>
+      <p className='text-muted-foreground'>{t('objectives.description')}</p>
 
       <section className='flex gap-6'>
-        <p className='text-xl font-bold text-foreground'>Total alocado</p>
+        <p className='text-xl font-bold text-foreground'>
+          {t('objectives.totalLabel')}
+        </p>
         <p
           className={`text-xl font-bold ${
             isTotalAllocationInvalid
@@ -94,13 +100,12 @@ export function ObjectivesForm() {
         </p>
         {isTotalAllocationInvalid && (
           <p className='text-destructive dark:text-red-400 font-bold'>
-            Alocação total deve ser de 100%, nem menos e nem mais.
+            {t('objectives.mustBe100')}
           </p>
         )}
         {isTotalAllocationLessThan100 && (
           <p className='text-amber-800 dark:text-amber-300 font-bold'>
-            A alocação total deve ser 100%, você ainda pode alocar mais{' '}
-            {100 - totalAllocation}%.
+            {t('objectives.remaining', { remaining: 100 - totalAllocation })}
           </p>
         )}
       </section>
@@ -110,14 +115,15 @@ export function ObjectivesForm() {
         className='flex flex-col gap-5 md:gap-4'
       >
         {Object.entries(CATEGORY_BADGE_COLOR).map((el, index) => {
-          const [key, value] = el;
+          const [key] = el;
+          const categoryLabel = categoryLabels[key as Category];
           return (
             <div
               className='text-foreground w-full flex flex-col gap-4 md:flex-row md:justify-between'
               key={`${key}_${index}`}
             >
               <Label htmlFor={key} className='font-bold text-lg md:text-md'>
-                {value.title}: {watchedValues[key as Category][0]}%
+                {categoryLabel}: {watchedValues[key as Category][0]}%
               </Label>
               <Controller
                 name={key as Category}
@@ -125,7 +131,7 @@ export function ObjectivesForm() {
                 render={({ field }) => (
                   <Slider
                     id={key}
-                    aria-label={value.title}
+                    aria-label={categoryLabel}
                     aria-valuetext={`${field.value[0]}%`}
                     min={0}
                     max={100}
@@ -142,13 +148,13 @@ export function ObjectivesForm() {
 
         <section className='flex gap-4 items-center w-full justify-between md:justify-end mt-6'>
           <Button onClick={handleResetObjectives} variant='secondary'>
-            Cancelar
+            {t('common.cancel')}
           </Button>
           <Button
             type='submit'
             disabled={isTotalAllocationInvalid || isTotalAllocationLessThan100}
           >
-            Confirmar
+            {t('objectives.confirm')}
           </Button>
         </section>
       </form>

@@ -9,5 +9,5 @@ export const categorySchema = z.enum(
     'fii',
     'crypto',
   ],
-  { message: 'Selecione uma categoria válida.' }
+  { message: 'validation.selectValidCategory' }
 );

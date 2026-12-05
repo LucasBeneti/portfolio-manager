@@ -8,7 +8,6 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useEffect, useState } from 'react';
@@ -16,16 +15,19 @@ import { useUserInformation } from '@/context/user-information';
 import { useDialogContext } from '@/context/dialog';
 import { formatCurrency } from '@/i18n/format';
 import { useLocale } from '@/i18n/useLocale';
+import { useTranslation } from 'react-i18next';
+import { TranslatedFormMessage } from '@/components/forms/translated-form-message';
 
 const formSchema = z.object({
   usdBrlQuote: z
-    .number({ error: 'Informe uma cotação válida.' })
-    .positive('Informe uma cotação maior que zero.'),
+    .number({ error: 'validation.quoteRequired' })
+    .positive('validation.quotePositive'),
 });
 
 export function USDQuoteForm() {
   const { closeDollarQuoteDialog } = useDialogContext();
   const [displayValue, setDisplayValue] = useState('');
+  const { t } = useTranslation();
   const { usdBrlQuote, handleSetUSDBRLQuote } = useUserInformation();
   const locale = useLocale();
   const form = useForm<z.infer<typeof formSchema>>({
@@ -67,23 +69,23 @@ export function USDQuoteForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className='text-foreground font-bold'>
-                Cotação (BRL por USD)
+                {t('quotes.rateLabel')}
               </FormLabel>
               <FormControl>
                 <Input
-                  placeholder='R$ 0,00'
+                  placeholder={t('quotes.ratePlaceholder')}
                   {...field}
                   onChange={handleValueChange}
                   value={displayValue}
                   className='text-foreground w-32 max-w-32'
                 />
               </FormControl>
-              <FormMessage />
+              <TranslatedFormMessage />
             </FormItem>
           )}
         />
         <Button type='submit' className='shrink-0'>
-          Salvar cotação
+          {t('quotes.saveRate')}
         </Button>
       </form>
     </Form>

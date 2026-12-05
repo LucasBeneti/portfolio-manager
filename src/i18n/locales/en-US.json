@@ -23,9 +23,57 @@
   "theme": {
     "toggle": "Toggle theme"
   },
+  "category": {
+    "fixed-income-br": "Fixed income (Brazil)",
+    "fixed-income-us": "Fixed income (US)",
+    "stocks-br": "Brazilian stocks",
+    "stocks-us": "US stocks",
+    "fii": "Real estate funds",
+    "crypto": "Crypto"
+  },
   "assetsContent": {
     "heading": "Your assets:",
     "addAsset": "Add asset"
+  },
+  "assetsForm": {
+    "category": "Category",
+    "categoryPlaceholder": "Investment category",
+    "name": "Name",
+    "namePlaceholder": "e.g. AAPL",
+    "currentValue": "Current value",
+    "grade": "Grade",
+    "quantity": "Quantity",
+    "save": "Save"
+  },
+  "objectives": {
+    "heading": "My goals",
+    "description": "Define the percentage each category should have in your portfolio.",
+    "totalLabel": "Total allocated",
+    "mustBe100": "Total allocation must be 100%, no less and no more.",
+    "remaining": "Total allocation must be 100%, you can still allocate {{remaining}}%.",
+    "confirm": "Confirm"
+  },
+  "newInvestment": {
+    "heading": "Suggestions for a new contribution.",
+    "amountLabel": "Contribution amount (R$)",
+    "amountPlaceholder": "R$ 0.00",
+    "calculate": "Calculate"
+  },
+  "quotes": {
+    "rateLabel": "Quote rate (BRL per USD)",
+    "ratePlaceholder": "R$ 0.00",
+    "saveRate": "Save rate"
+  },
+  "importExport": {
+    "chooseFile": "Choose file",
+    "clickToSelect": "Click to select a file",
+    "maxSizeHint": "Max 5MB • JSON files only",
+    "replacesData": "Importing replaces the current portfolio data.",
+    "importing": "Importing...",
+    "import": "Import",
+    "or": "Or",
+    "export": "Export",
+    "success": "Data imported successfully."
   },
   "dialogs": {
     "newAsset": {
@@ -59,5 +107,27 @@
     "technicalDetails": "Technical details",
     "notFoundTitle": "Page not found",
     "notFoundDescription": "The address you tried to open does not exist."
+  },
+  "validation": {
+    "selectValidCategory": "Select a valid category.",
+    "nameMinLength": "The name must have at least 2 characters.",
+    "nameMaxLength": "The name must have at most 40 characters.",
+    "quantityRequired": "Enter a valid quantity.",
+    "quantityNonNegative": "The quantity cannot be negative.",
+    "valueRequired": "Enter a valid value.",
+    "valueNonNegative": "The current value cannot be negative.",
+    "gradeRequired": "Enter a valid grade.",
+    "gradeMin": "The minimum grade is 0.",
+    "gradeMax": "The maximum grade is 10.",
+    "amountPositive": "Amount must be a positive number.",
+    "quoteRequired": "Enter a valid quote.",
+    "quotePositive": "The quote must be greater than zero.",
+    "selectFile": "Select a file.",
+    "fileMaxSize": "The file must be at most 5MB.",
+    "fileType": "Only JSON files are allowed.",
+    "fileNotJsonObject": "The file does not contain a valid JSON object.",
+    "fileNoPortfolioData": "The file does not contain portfolio data.",
+    "fileInvalidJson": "The file is not valid JSON.",
+    "importFailed": "Could not import the file."
   }
 }
