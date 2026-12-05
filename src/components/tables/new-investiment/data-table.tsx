@@ -15,8 +15,11 @@ import {
 } from '@/components/ui/table';
 import { columns } from './columns';
 import type { InvestmentData } from '@/interfaces';
+import { formatCurrency } from '@/i18n/format';
+import { useLocaleSync } from '@/i18n/useLocale';
 
 export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
+  useLocaleSync();
   const table = useReactTable({
     data: data || [],
     columns,
@@ -85,10 +88,7 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
             {table.getFilteredRowModel().rows.length > 0 && (
               <span>
                 Total investido:{' '}
-                {new Intl.NumberFormat('pt-BR', {
-                  style: 'currency',
-                  currency: 'BRL',
-                }).format(
+                {formatCurrency(
                   table
                     .getFilteredRowModel()
                     .rows.reduce(

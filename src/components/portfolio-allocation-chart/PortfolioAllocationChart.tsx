@@ -22,6 +22,8 @@ import {
 } from '@/utils/assets-computation';
 import type { Category } from '@/interfaces';
 import { CATEGORY_BADGE_COLOR } from '@/contants/category';
+import { formatCurrency } from '@/i18n/format';
+import { useLocaleSync } from '@/i18n/useLocale';
 
 export const description = 'A donut chart with text';
 
@@ -63,14 +65,9 @@ export function PortfolioAllocationChart() {
   const totalInvested = React.useMemo(() => {
     return formattedData.reduce((acc, curr) => acc + curr.amountInvested, 0);
   }, [formattedData]);
-  const formattedTotal = React.useMemo(
-    () =>
-      new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-      }).format(totalInvested),
-    [totalInvested],
-  );
+  // Re-formats the total when the active locale changes.
+  useLocaleSync();
+  const formattedTotal = formatCurrency(totalInvested);
 
   if (totalInvested === 0) {
     return (

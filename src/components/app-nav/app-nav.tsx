@@ -10,6 +10,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/theme-toggle/theme-toggle';
+import { LanguageToggle } from '@/components/language-toggle/language-toggle';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const navLinks = [
@@ -50,6 +51,7 @@ export function AppNav() {
         </div>
 
         <div className='flex items-center gap-2'>
+          <LanguageToggle />
           <ThemeToggle />
           {!isMobile && (
             <>
@@ -87,6 +89,9 @@ export function AppNav() {
                 </SheetHeader>
                 <div className='flex flex-col gap-6 mt-6'>
                   <NavLinks mobile />
+                  <div className='flex items-center gap-2'>
+                    <LanguageToggle />
+                  </div>
                   <div className='flex flex-col gap-2 pt-4 border-t-2'>
                     <Button
                       variant='outline'

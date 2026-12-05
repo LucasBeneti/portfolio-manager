@@ -14,6 +14,8 @@ import { Input } from '@/components/ui/input';
 import { useEffect, useState } from 'react';
 import { useUserInformation } from '@/context/user-information';
 import { useDialogContext } from '@/context/dialog';
+import { formatCurrency } from '@/i18n/format';
+import { useLocale } from '@/i18n/useLocale';
 
 const formSchema = z.object({
   usdBrlQuote: z
@@ -25,6 +27,7 @@ export function USDQuoteForm() {
   const { closeDollarQuoteDialog } = useDialogContext();
   const [displayValue, setDisplayValue] = useState('');
   const { usdBrlQuote, handleSetUSDBRLQuote } = useUserInformation();
+  const locale = useLocale();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -34,13 +37,9 @@ export function USDQuoteForm() {
 
   useEffect(() => {
     if (usdBrlQuote) {
-      const formattedValue = new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-      }).format(usdBrlQuote);
-      setDisplayValue(formattedValue);
+      setDisplayValue(formatCurrency(usdBrlQuote));
     }
-  }, [usdBrlQuote]);
+  }, [usdBrlQuote, locale]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     handleSetUSDBRLQuote(values);
@@ -53,12 +52,7 @@ export function USDQuoteForm() {
 
     form.setValue('usdBrlQuote', numericValue, { shouldValidate: true });
 
-    const formattedValue = new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-    }).format(numericValue);
-
-    setDisplayValue(formattedValue);
+    setDisplayValue(formatCurrency(numericValue));
   };
 
   return (

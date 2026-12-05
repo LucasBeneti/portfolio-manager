@@ -1,8 +1,8 @@
 {
   "short_name": "Portfolio",
   "name": "Portfolio Manager",
-  "description": "Organize sua carteira de investimentos, defina metas e simule novos aportes.",
-  "lang": "pt-BR",
+  "description": "Organize your investment portfolio, set allocation goals, and simulate new contributions.",
+  "lang": "en-US",
   "id": "/",
   "start_url": "/",
   "scope": "/",

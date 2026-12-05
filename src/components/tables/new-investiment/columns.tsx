@@ -1,6 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table';
 import { CategoryBadge } from '@/components/category-badge/category-badge';
 import type { Category, InvestmentData } from '@/interfaces';
+import { formatCurrency, formatUnits } from '@/i18n/format';
 
 export const columns: ColumnDef<InvestmentData>[] = [
   {
@@ -31,12 +32,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     cell: ({ row }) => {
       const amount = row.getValue('currentAmount') as number;
       return (
-        <div className='text-right'>
-          {new Intl.NumberFormat('pt-BR', {
-            style: 'currency',
-            currency: 'BRL',
-          }).format(amount)}
-        </div>
+        <div className='text-right'>{formatCurrency(amount)}</div>
       );
     },
   },
@@ -48,12 +44,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     cell: ({ row }) => {
       const price = row.getValue('currentPrice') as number;
       return (
-        <div className='text-right'>
-          {new Intl.NumberFormat('pt-BR', {
-            style: 'currency',
-            currency: 'BRL',
-          }).format(price)}
-        </div>
+        <div className='text-right'>{formatCurrency(price)}</div>
       );
     },
   },
@@ -89,12 +80,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     cell: ({ row }) => {
       const amount = row.getValue('suggestedInvestimentAmount') as number;
       return (
-        <div className='text-right'>
-          {new Intl.NumberFormat('pt-BR', {
-            style: 'currency',
-            currency: 'BRL',
-          }).format(amount)}
-        </div>
+        <div className='text-right'>{formatCurrency(amount)}</div>
       );
     },
   },
@@ -108,12 +94,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     cell: ({ row }) => {
       const units = row.getValue('suggestedUnitsAmount') as number;
       return (
-        <div className='text-right'>
-          {new Intl.NumberFormat('en-US', {
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 2,
-          }).format(units)}
-        </div>
+        <div className='text-right'>{formatUnits(units)}</div>
       );
     },
   },

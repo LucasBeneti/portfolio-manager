@@ -11,8 +11,10 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useUserInformation } from '@/context/user-information';
+import { formatCurrency } from '@/i18n/format';
+import { useLocale } from '@/i18n/useLocale';
 
 const formSchema = z.object({
   amount: z.number().positive('Amount must be a positive number.'),
@@ -21,6 +23,7 @@ const formSchema = z.object({
 export function NewInvestimentForm() {
   const [displayValue, setDisplayValue] = useState('');
   const { handleAddUserSuggestions } = useUserInformation();
+  const locale = useLocale();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -29,18 +32,20 @@ export function NewInvestimentForm() {
     },
   });
 
+  useEffect(() => {
+    const currentAmount = form.getValues('amount');
+    if (currentAmount > 0) {
+      setDisplayValue(formatCurrency(currentAmount));
+    }
+  }, [locale, form]);
+
   const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawValue = e.target.value.replace(/\D/g, ''); // Remove non-digit characters
     const numericValue = Number(rawValue) / 100;
 
     form.setValue('amount', numericValue, { shouldValidate: true });
 
-    const formattedValue = new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-    }).format(numericValue);
-
-    setDisplayValue(formattedValue);
+    setDisplayValue(formatCurrency(numericValue));
   };
 
   return (

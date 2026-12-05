@@ -3,6 +3,7 @@ import type { Asset } from '@/interfaces/assets';
 import { CategoryBadge } from '../../category-badge/category-badge';
 import type { Category } from '../../../interfaces/assets';
 import { AssetsTableContextualMenu } from '@/components/assets-table-contextual-menu/contextual-menu';
+import { formatCurrency } from '@/i18n/format';
 
 export const columns: ColumnDef<Asset>[] = [
   {
@@ -29,10 +30,7 @@ export const columns: ColumnDef<Asset>[] = [
     header: () => <div className='text-right'>Valor atual</div>,
     cell: ({ row }) => {
       const currentValue = parseFloat(row.getValue('currentValue'));
-      const formatted = new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-      }).format(currentValue);
+      const formatted = formatCurrency(currentValue);
 
       return <div className='text-right font-medium'>{formatted}</div>;
     },

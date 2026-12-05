@@ -9,13 +9,6 @@ const urlsToCache = [
 ];
 
 // Install event - cache resources
-/**
- * - ouve pelo evento de install, que é triggado quando o service worker é instalado
- * - usa o método waitUntil do evento para atrasar a instalação até que os assets especificados
- * sejam adicionados ao cache
- * - abre o cache com o nome definido em CACHE_NAME e adicioanr todos os assets da lista urlsToCache
- * - chama skipWaiting para ativar o service worker imediatamente após a instalação
- */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {

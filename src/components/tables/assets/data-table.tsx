@@ -19,15 +19,8 @@ import {
 import { CategoryBadge } from '@/components/category-badge/category-badge';
 import { AssetsTableContextualMenu } from '@/components/assets-table-contextual-menu/contextual-menu';
 import type { Asset } from '@/interfaces';
-
-const currencyFormatter = new Intl.NumberFormat('pt-BR', {
-  style: 'currency',
-  currency: 'BRL',
-});
-
-const quantityFormatter = new Intl.NumberFormat('pt-BR', {
-  maximumFractionDigits: 8,
-});
+import { formatCurrency, formatQuantity } from '@/i18n/format';
+import { useLocaleSync } from '@/i18n/useLocale';
 
 interface DataTableProps {
   columns: ColumnDef<Asset>[];
@@ -78,15 +71,11 @@ function AssetCard({
       <dl className='mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm'>
         <div className='col-span-2'>
           <dt className='text-xs text-muted-foreground'>Valor atual</dt>
-          <dd className='font-medium'>
-            {currencyFormatter.format(asset.currentValue)}
-          </dd>
+          <dd className='font-medium'>{formatCurrency(asset.currentValue)}</dd>
         </div>
         <div>
           <dt className='text-xs text-muted-foreground'>Quantidade</dt>
-          <dd className='font-medium'>
-            {quantityFormatter.format(asset.quantity)}
-          </dd>
+          <dd className='font-medium'>{formatQuantity(asset.quantity)}</dd>
         </div>
         <div>
           <dt className='text-xs text-muted-foreground'>Nota</dt>
@@ -105,6 +94,7 @@ export function DataTable({
   onRowDoubleClick,
   emptyState,
 }: DataTableProps) {
+  useLocaleSync();
   const table = useReactTable({
     data,
     columns,
