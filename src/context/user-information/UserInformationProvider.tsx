@@ -20,9 +20,7 @@ function readStoredSuggestions(): Array<Suggestion> {
 }
 
 function readStoredInvestmentSuggestions(): Array<InvestmentData> {
-  return (
-    readJsonArray<InvestmentData>(STORAGE_KEYS.investmentSuggestion) ?? []
-  );
+  return readJsonArray<InvestmentData>(STORAGE_KEYS.investmentSuggestion) ?? [];
 }
 
 function readStoredUsdBrlQuote(): number | undefined {
@@ -42,9 +40,9 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
     reload: reloadPortfolio,
   } = usePortfolioState();
 
-  const [userSuggestions, setUserSuggestions] = React.useState<Array<Suggestion>>(
-    readStoredSuggestions,
-  );
+  const [userSuggestions, setUserSuggestions] = React.useState<
+    Array<Suggestion>
+  >(readStoredSuggestions);
   const [investmentSuggestion, setInvestmentSuggestions] = React.useState<
     Array<InvestmentData>
   >(readStoredInvestmentSuggestions);
@@ -66,19 +64,17 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
 
   const quotes = useGetAssetsQuotes(quotableAssets);
 
-  // NOTE (P2 will fix): this overlay currently mutates the stored asset
-  // objects in place — kept as-is in P1 to stay behavior-preserving.
-  const updatedAssets = React.useMemo(() => {
+  const valuedAssets = React.useMemo(() => {
     return storedAssets.map((asset) => {
       const quote = quotes[asset.name];
-      if (quote) {
-        asset.currentValue =
+      if (!quote) return asset;
+      return {
+        ...asset,
+        currentValue:
           quote.currency === 'USD'
             ? quote.price * (usdBrlQuote ?? 1)
-            : quote.price;
-      }
-
-      return asset;
+            : quote.price,
+      };
     });
   }, [storedAssets, quotes, usdBrlQuote]);
 
@@ -93,13 +89,13 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
   const handleAddUserSuggestions = React.useCallback(
     (values: { amount: number }) => {
       const suggestions =
-        storedAssets && objectives
-          ? getSuggestions(values.amount, storedAssets, objectives)
+        valuedAssets && objectives
+          ? getSuggestions(values.amount, valuedAssets, objectives)
           : [];
 
       const mergedSuggestions = mergeAssetsAndSuggestions(
-        storedAssets,
-        suggestions
+        valuedAssets,
+        suggestions,
       );
 
       setUserSuggestions(suggestions);
@@ -107,7 +103,7 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
       setInvestmentSuggestions(mergedSuggestions);
       writeJson(STORAGE_KEYS.investmentSuggestion, mergedSuggestions);
     },
-    [storedAssets, objectives]
+    [valuedAssets, objectives],
   );
 
   const reloadFromStorage = React.useCallback(() => {
@@ -122,7 +118,7 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
   const value = React.useMemo(
     () => ({
       objectives,
-      assets: updatedAssets,
+      assets: valuedAssets,
       suggestions: userSuggestions,
       investmentSuggestion,
       usdBrlQuote,
@@ -136,7 +132,7 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
     }),
     [
       objectives,
-      updatedAssets,
+      valuedAssets,
       userSuggestions,
       investmentSuggestion,
       usdBrlQuote,

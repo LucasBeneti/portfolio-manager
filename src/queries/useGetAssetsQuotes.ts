@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { Asset } from '@/interfaces';
 import type { StockQuote } from '@/interfaces/stock-quotes';
@@ -42,6 +43,13 @@ async function fetchBatch(
   });
   if (!res.ok) throw new Error(`${market} batch failed`);
   const data: BffResponse = await res.json();
+
+  // Cache write happens here — inside the query function, only on success,
+  // never during render.
+  for (const quote of Object.values(data.quotes)) {
+    setCachedQuote(quote.ticker, quote);
+  }
+
   return data.quotes;
 }
 
@@ -68,16 +76,17 @@ export function useGetAssetsQuotes(
     enabled: us.length > 0,
   });
 
-  const quotes: Record<string, StockQuote> = {};
+  // Stable identity between renders — consumers memoize on this object.
+  return useMemo(() => {
+    const quotes: Record<string, StockQuote> = {};
 
-  for (const quote of Object.values(brQuery.data ?? {})) {
-    quotes[quote.ticker] = quote;
-    setCachedQuote(quote.ticker, quote);
-  }
-  for (const quote of Object.values(usQuery.data ?? {})) {
-    quotes[quote.ticker] = quote;
-    setCachedQuote(quote.ticker, quote);
-  }
+    for (const quote of Object.values(brQuery.data ?? {})) {
+      quotes[quote.ticker] = quote;
+    }
+    for (const quote of Object.values(usQuery.data ?? {})) {
+      quotes[quote.ticker] = quote;
+    }
 
-  return quotes;
+    return quotes;
+  }, [brQuery.data, usQuery.data]);
 }
