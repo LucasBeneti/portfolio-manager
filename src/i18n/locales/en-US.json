@@ -110,6 +110,37 @@
     "belowGoal": "Below the {{target}}% goal",
     "onGoal": "On the {{target}}% goal"
   },
+  "about": {
+    "faqTitle": "Frequently asked questions:",
+    "faq": {
+      "q1": {
+        "title": "What are \"Buy and Hold\" and \"Value investing\"?",
+        "answer": "These are investment strategies for investors who see themselves as more conservative, whose goal is to preserve their wealth and keep growing it with well-researched, trusted investments.",
+        "valueLink": "Value investing — Wikipedia",
+        "buyHoldLink": "Buy and hold — Wikipedia"
+      },
+      "q2": {
+        "title": "I have an asset in my portfolio — how do I stop it from being suggested?",
+        "answer1": "When adding or editing an asset in your portfolio, you can give it a grade from 0 to 10. That grade decides whether it is considered for a new contribution. If its grade is 0, it won't even enter the investment distribution for its category — so that's the way to stop getting suggestions for a specific asset: just leave it with a grade of 0.",
+        "answer2": "Keep in mind that the higher the grade, the greater that asset's weight within its category, and the larger the contributions it receives — always considering a weighted average across the assets in that category and their respective grades."
+      },
+      "q3": {
+        "title": "Should I blindly trust what the \"New contribution\" table tells me?",
+        "answer1": "No. As the table itself says, those are investment suggestions for a new contribution of the amount you provided. Investors are expected to review what was suggested and weigh whether it makes sense for that moment. For example, we may suggest several contributions to international stocks (which, of course, must already be registered and validated by you), but you may not want to invest in those stocks at first, preferring to buy fixed income assets only.",
+        "answer2": "And that's perfectly fine — the final word always belongs to the investor, after all, they are the one taking the risk and the money invested is theirs."
+      },
+      "q4": {
+        "title": "Is my data safe?",
+        "answer1": "Yes. All data you add here is stored only in your browser, in <0>localStorage</0>. To update stock and REIT quotes, the registered tickers are sent to the quotes service. Your values, grades and goals never leave your computer.",
+        "answer2": "If you want to back up your data or move it to another device, use the manage data option in the <0>Data</0> button, at the top of the app."
+      },
+      "q5": {
+        "title": "How do I take my data to another device?",
+        "answer1": "In the <0>Data</0> button, at the top of the app, there is the option to manage your data. There you can export a file with all the information in your portfolio and, on another device, import that same file.",
+        "answer2": "That file contains all your assets, goals and settings. It's a practical way to keep your data in sync across devices without relying on external servers."
+      }
+    }
+  },
   "dialogs": {
     "newAsset": {
       "title": "New asset",

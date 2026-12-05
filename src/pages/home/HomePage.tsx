@@ -2,9 +2,14 @@ import { ContentLayout } from '@/components/Layout/content/ContentLayout';
 import { PWAInstallBanner } from '@/components/pwa-install-banner';
 import Markdown from 'react-markdown';
 import { useConvertMarkDownToText } from '@/hooks/use-convert-markdown-to-text';
+import { useLocale } from '@/i18n/useLocale';
 
 export function HomePage() {
-  const filepath = '/home-page-content.md';
+  const locale = useLocale();
+  const filepath =
+    locale === 'pt-BR'
+      ? '/home-page-content.pt-BR.md'
+      : '/home-page-content.md';
   const { text } = useConvertMarkDownToText(filepath);
 
   return (

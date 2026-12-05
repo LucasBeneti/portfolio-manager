@@ -1,34 +1,30 @@
-# Organizador de Carteira
+# Portfolio Manager
 
-Organize seus investimentos, defina metas e receba sugestões de aporte alinhadas com a sua estratégia — seus ativos, notas, metas e valores ficam armazenados apenas no seu dispositivo. Para atualizar cotações de ações e FIIs, os tickers cadastrados são enviados ao serviço de cotações; nenhum outro dado sai do navegador.
+Organize your investments, set allocation goals, and get contribution suggestions aligned with your strategy — your assets, grades, goals and values are stored only on your device. To update stock and REIT quotes, the registered tickers are sent to the quotes service; no other data leaves your browser.
 
+### How to use
 
+**1. Register your assets**
 
-### Como usar
+In the "Assets" tab, add everything you already hold in your portfolio. For each asset, choose the category (Brazilian stocks, real estate funds, fixed income, etc.) and give it a grade from 0 to 10. Assets with grade 0 are not included in contribution suggestions.
 
-**1. Cadastre seus ativos**
+**2. Set your goals**
 
-Na aba "Ativos", adicione tudo que você já tem na carteira. Para cada ativo, escolha a categoria (ações brasileiras, FIIs, renda fixa, etc.) e dê uma nota de 0 a 10. Ativos com nota 0 não entram nas sugestões de aporte.
+In the "Goals" tab, distribute 100% of your ideal portfolio across the categories. For example:
 
-**2. Defina suas metas**
+- Fixed income: 45%
+- Brazilian stocks: 25%
+- International stocks: 15%
+- Real estate funds: 15%
 
-Na aba "Metas", distribua 100% da sua carteira ideal entre as categorias. Por exemplo:
+**3. Simulate a new contribution**
 
-- Renda fixa: 45%
-- Ações brasileiras: 25%
-- Ações internacionais: 15%
-- Fundos imobiliários: 15%
+In the "New contribution" tab, enter the amount you plan to invest. The app will compare your current portfolio with your goals and suggest how much to allocate to each asset, prioritizing whatever is furthest below its goal.
 
-**3. Simule um novo aporte**
+### What to expect
 
-Na aba "Novo aporte", informe o valor que pretende investir. O aplicativo vai comparar sua carteira atual com suas metas e sugerir quanto alocar em cada ativo, priorizando o que está mais abaixo da sua meta.
+Suggestions are calculated based on each category's **allocation deficit** and each asset's **grade**. The higher the grade, the greater that asset's weight within its category.
 
+The results are **suggestions**, not recommendations. The investor always has the final word — analyze, weigh and decide what makes sense for your moment.
 
-
-### O que esperar
-
-As sugestões são calculadas com base no **déficit de alocação** de cada categoria e na **nota** de cada ativo. Quanto maior a nota, maior o peso daquele ativo dentro da sua categoria.
-
-Os resultados são **sugestões**, não recomendações. O investidor sempre tem a palavra final — analise, pondere e decida o que faz sentido para o seu momento.
-
-Mais detalhes sobre o algoritmo na página **Sobre**.
+More details about the algorithm on the **About** page.

@@ -1,26 +1,26 @@
-# Sobre a aplicação
+# About the app
 
-**Portfolio Manager** é uma ferramenta pra quem prefere gerenciar a própria carteira de investimentos, sem depender de recomendações automáticas de plataformas terceiras. O objetivo é te ajudar a organizar seus ativos, definir metas de alocação por categoria e manter a disciplina nos aportes — sempre com base nos seus próprios critérios e sem abrir mão do controle.
+**Portfolio Manager** is a tool for those who prefer to manage their own investment portfolio without depending on automatic recommendations from third-party platforms. The goal is to help you organize your assets, set allocation goals per category, and keep discipline in your contributions — always based on your own criteria, without giving up control.
 
-Diferente de outras ferramentas por aí, aqui você tem total controle sobre seus dados: seus ativos, notas, metas e valores ficam armazenados no seu navegador. Para atualizar cotações de ações e FIIs, os tickers cadastrados são enviados ao serviço de cotações — seus valores, notas e metas não são enviados. É uma alternativa gratuita e de código aberto para quem segue estratégias como **buy and hold** e **value investing** e quer uma visão clara de onde está e para onde quer ir com a carteira.
+Unlike other tools out there, here you have full control over your data: your assets, grades, goals and values are stored in your browser. To update stock and REIT quotes, the registered tickers are sent to the quotes service — your values, grades and goals are not sent. It's a free and open-source alternative for anyone following strategies like **buy and hold** and **value investing** who wants a clear view of where the portfolio is and where it's headed.
 
-### Como funciona
+### How it works
 
-Todos os dados adicionados aqui no aplicativo ficam armazenados localmente no `localStorage` (armazenamento do navegador). Os únicos dados que saem do seu dispositivo são os tickers de ações e FIIs, usados exclusivamente para buscar cotações atualizadas. Seus valores, notas e metas não são enviados a nenhum servidor.
+All data added in the app is stored locally in `localStorage` (browser storage). The only data that leaves your device are the stock and REIT tickers, used exclusively to fetch updated quotes. Your values, grades and goals are never sent to any server.
 
-Para facilitar o compartilhamento ou backup dos seus dados, no botão **Dados**, no topo da aplicação, há a opção de exportar ou importar um arquivo com os dados da sua carteira.
+To make sharing or backing up your data easier, the **Data** button, at the top of the app, has the option to export or import a file with your portfolio data.
 
-#### Como as sugestões funcionam?
+#### How do suggestions work?
 
-O cálculo das sugestões segue uma sequência de passos:
+The suggestion calculation follows a sequence of steps:
 
-1. É verificado o estado atual da carteira: quais categorias estão com menos ou mais alocação que o desejado;
-2. São identificados os maiores déficits de alocação — ou seja, onde a "falta" de investimento é maior — e essas categorias são priorizadas na distribuição do novo aporte;
-3. Com as metas já definidas (a porcentagem ideal para cada categoria), os ativos são ordenados pela nota que você deu a cada um dentro da sua categoria, gerando um "peso" que determina quanto alocar para cada ativo;
-4. A tabela de sugestões é montada na ordem do déficit de investimento.
+1. The current portfolio state is checked: which categories are under- or over-allocated relative to the target;
+2. The largest allocation deficits are identified — that is, where the investment "shortfall" is greatest — and those categories are prioritized when distributing the new contribution;
+3. With the goals already set (the ideal percentage per category), assets are ordered by the grade you gave each one within its category, generating a "weight" that determines how much to allocate to each asset;
+4. The suggestions table is assembled in order of investment deficit.
 
-**Nota:** na hora de investir, pode não haver um produto adequado disponível ou o investimento mínimo pode ser maior que o valor sugerido. Nesse caso, é melhor não forçar a compra naquela categoria e focar em outras.
+**Note:** when investing, there may be no suitable product available, or the minimum investment may be higher than the suggested amount. In that case, it's better not to force the purchase in that category and focus on others.
 
-### Melhorias em estudo
+### Improvements being studied
 
-Estou estudando maneiras de evitar que a carteira fique muito concentrada em uma única empresa ou setor. Uma ideia é limitar o peso máximo de um ativo (algo entre 10% e 15%, ou 20% para investidores mais corajosos). A longo prazo, isso tende a deixar a carteira mais resiliente.
+I'm studying ways to prevent the portfolio from becoming too concentrated in a single company or sector. One idea is to cap the maximum weight of an asset (something between 10% and 15%, or 20% for the boldest). In the long run, this tends to make the portfolio more resilient.
