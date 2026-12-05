@@ -1,10 +1,10 @@
 import * as React from 'react';
-import type { Suggestion, InvestmentData } from '@/interfaces';
+import type { InvestmentData } from '@/interfaces';
 import { UserInformationContext } from './UserInformationContext';
 import {
   getSuggestions,
   mergeAssetsAndSuggestions,
-} from '@/utils/suggestions/current-state';
+} from '@/utils/suggestions/algorithm';
 import { useGetAssetsQuotes } from '@/queries/useGetAssetsQuotes';
 import { usePortfolioState } from '@/features/portfolio/state/portfolio-store';
 import {
@@ -14,10 +14,6 @@ import {
   readJsonArray,
   writeJson,
 } from '@/lib/storage';
-
-function readStoredSuggestions(): Array<Suggestion> {
-  return readJsonArray<Suggestion>(STORAGE_KEYS.userSuggestions) ?? [];
-}
 
 function readStoredInvestmentSuggestions(): Array<InvestmentData> {
   return readJsonArray<InvestmentData>(STORAGE_KEYS.investmentSuggestion) ?? [];
@@ -40,9 +36,6 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
     reload: reloadPortfolio,
   } = usePortfolioState();
 
-  const [userSuggestions, setUserSuggestions] = React.useState<
-    Array<Suggestion>
-  >(readStoredSuggestions);
   const [investmentSuggestion, setInvestmentSuggestions] = React.useState<
     Array<InvestmentData>
   >(readStoredInvestmentSuggestions);
@@ -98,8 +91,6 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
         suggestions,
       );
 
-      setUserSuggestions(suggestions);
-      writeJson(STORAGE_KEYS.userSuggestions, suggestions);
       setInvestmentSuggestions(mergedSuggestions);
       writeJson(STORAGE_KEYS.investmentSuggestion, mergedSuggestions);
     },
@@ -108,7 +99,6 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
 
   const reloadFromStorage = React.useCallback(() => {
     reloadPortfolio();
-    setUserSuggestions(readStoredSuggestions());
     setInvestmentSuggestions(readStoredInvestmentSuggestions());
     setUsdBrlQuote(readStoredUsdBrlQuote());
   }, [reloadPortfolio]);
@@ -119,7 +109,6 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
     () => ({
       objectives,
       assets: valuedAssets,
-      suggestions: userSuggestions,
       investmentSuggestion,
       usdBrlQuote,
       handleSetUSDBRLQuote,
@@ -133,7 +122,6 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
     [
       objectives,
       valuedAssets,
-      userSuggestions,
       investmentSuggestion,
       usdBrlQuote,
       handleSetUSDBRLQuote,

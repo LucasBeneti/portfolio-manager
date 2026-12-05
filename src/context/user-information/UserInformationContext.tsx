@@ -1,15 +1,9 @@
 import { createContext } from 'react';
-import type {
-  Asset,
-  InvestmentData,
-  Suggestion,
-  UserObjectives,
-} from '@/interfaces';
+import type { Asset, InvestmentData, UserObjectives } from '@/interfaces';
 
 type UserInformationContextValue = {
   objectives?: UserObjectives;
   assets?: Array<Asset>;
-  suggestions?: Array<Suggestion>;
   investmentSuggestion?: Array<InvestmentData>;
   usdBrlQuote?: number;
   handleSetUSDBRLQuote: (v: { usdBrlQuote: number }) => void;
