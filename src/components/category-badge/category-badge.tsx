@@ -5,11 +5,16 @@ import { type Category } from '../../interfaces/assets';
 type CategoryBadgeProps = {
   name: Category;
   color?: string;
+  className?: string;
 };
 export function CategoryBadge(props: CategoryBadgeProps) {
-  const { name } = props;
+  const { name, className } = props;
   const mappedAsset = CATEGORY_BADGE_COLOR[name];
   const assetTitle = mappedAsset?.title || name;
   const styling = mappedAsset?.styling || '';
-  return <Badge className={[styling, 'mx-3'].join(' ')}>{assetTitle}</Badge>;
+  return (
+    <Badge className={[styling, className].filter(Boolean).join(' ')}>
+      {assetTitle}
+    </Badge>
+  );
 }

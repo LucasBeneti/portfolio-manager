@@ -2,14 +2,13 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { CategoryBadge } from '@/components/category-badge/category-badge';
 import type { Category, InvestmentData } from '@/interfaces';
 
-// Configuração das colunas
 export const columns: ColumnDef<InvestmentData>[] = [
   {
     accessorKey: 'category',
     header: () => <div className='mx-3 text-left'>Categoria</div>,
     cell: ({ row }) => {
       const category = row.getValue('category') as string;
-      return <CategoryBadge name={category as Category} />;
+      return <CategoryBadge name={category as Category} className='mx-3' />;
     },
   },
   {

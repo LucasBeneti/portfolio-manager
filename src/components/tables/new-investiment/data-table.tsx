@@ -36,7 +36,7 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
                       ? null
                       : flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                   </TableHead>
                 ))}
@@ -49,13 +49,13 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}
-                   className='hover:bg-muted/50 text-foreground'
+                  className='hover:bg-muted/50 text-foreground'
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -65,7 +65,7 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                   className='h-24 text-center text-foreground'
+                  className='h-24 text-center text-foreground'
                 >
                   Nenhum resultado encontrado.
                 </TableCell>
@@ -75,32 +75,34 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
         </Table>
       </div>
 
-      <div className='flex flex-col items-end md:flex-row md:items-center md:justify-between text-sm text-muted-foreground'>
-        <div>
-          {table.getFilteredRowModel().rows.length} de{' '}
-          {table.getCoreRowModel().rows.length} linha(s)
+      {table.getCoreRowModel().rows.length > 0 && (
+        <div className='flex flex-col items-end md:flex-row md:items-center md:justify-between text-sm text-muted-foreground'>
+          <div>
+            {table.getFilteredRowModel().rows.length} de{' '}
+            {table.getCoreRowModel().rows.length} linha(s)
+          </div>
+          <div>
+            {table.getFilteredRowModel().rows.length > 0 && (
+              <span>
+                Total investido:{' '}
+                {new Intl.NumberFormat('pt-BR', {
+                  style: 'currency',
+                  currency: 'BRL',
+                }).format(
+                  table
+                    .getFilteredRowModel()
+                    .rows.reduce(
+                      (sum, row) =>
+                        sum +
+                        (row.getValue('suggestedInvestimentAmount') as number),
+                      0,
+                    ),
+                )}
+              </span>
+            )}
+          </div>
         </div>
-        <div>
-          {table.getFilteredRowModel().rows.length > 0 && (
-            <span>
-              Total investido:{' '}
-              {new Intl.NumberFormat('pt-BR', {
-                style: 'currency',
-                currency: 'BRL',
-              }).format(
-                table
-                  .getFilteredRowModel()
-                  .rows.reduce(
-                    (sum, row) =>
-                      sum +
-                      (row.getValue('suggestedInvestimentAmount') as number),
-                    0
-                  )
-              )}
-            </span>
-          )}
-        </div>
-      </div>
+      )}
     </div>
   );
 }

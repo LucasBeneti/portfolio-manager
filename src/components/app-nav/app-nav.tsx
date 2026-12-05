@@ -75,7 +75,7 @@ export function AppNav() {
           {isMobile && (
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant='ghost' size='icon'>
+                <Button variant='ghost' size='icon' aria-label='Abrir menu'>
                   <Menu className='size-5' />
                 </Button>
               </SheetTrigger>

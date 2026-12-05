@@ -71,8 +71,26 @@ export function PortfolioAllocationChart() {
       }).format(totalInvested),
     [totalInvested]
   );
+
+  if (totalInvested === 0) {
+    return (
+      <Card className='flex w-full flex-col xl:w-auto xl:min-w-[300px]'>
+        <CardHeader className='items-center pb-0'>
+          <CardTitle className='text-2xl text-center'>
+            Total investido da carteira
+          </CardTitle>
+        </CardHeader>
+        <CardContent className='flex flex-1 items-center justify-center pb-6'>
+          <p className='max-w-[220px] text-center text-sm text-muted-foreground'>
+            Nenhum valor investido cadastrado ainda.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
-    <Card className='flex flex-col md:min-w-[300px]'>
+    <Card className='flex w-full flex-col xl:w-auto xl:min-w-[300px]'>
       <CardHeader className='items-center pb-0'>
         <CardTitle className='text-2xl text-center'>
           Total investido da carteira
@@ -94,7 +112,8 @@ export function PortfolioAllocationChart() {
               data={formattedData}
               dataKey='amountInvested'
               nameKey='investment'
-              innerRadius={75}
+              innerRadius='60%'
+              outerRadius='80%'
               strokeWidth={8}
               rootTabIndex={-1}
             >
