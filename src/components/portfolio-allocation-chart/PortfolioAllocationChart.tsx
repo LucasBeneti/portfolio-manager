@@ -69,7 +69,7 @@ export function PortfolioAllocationChart() {
         style: 'currency',
         currency: 'BRL',
       }).format(totalInvested),
-    [totalInvested]
+    [totalInvested],
   );
 
   if (totalInvested === 0) {
@@ -115,6 +115,7 @@ export function PortfolioAllocationChart() {
               innerRadius='60%'
               outerRadius='80%'
               strokeWidth={8}
+              isAnimationActive={false}
               rootTabIndex={-1}
             >
               <Label

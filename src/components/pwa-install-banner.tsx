@@ -7,7 +7,6 @@ export function PWAInstallBanner() {
   const { canInstall, isStandalone, installApp } = usePWAInstall();
   const { isDismissed, dismiss } = usePWAAlertDismiss();
 
-  console.log('PWAInstallBanner', { canInstall, isStandalone, isDismissed });
   if (isStandalone || !canInstall || isDismissed) {
     return null;
   }
@@ -15,8 +14,6 @@ export function PWAInstallBanner() {
   const handleInstall = async () => {
     await installApp();
   };
-
-  console.log('estamos mostrando ese cara');
 
   return (
     <div className='rounded-sm border bg-card text-card-foreground p-4 md:p-5 mb-6'>
@@ -26,9 +23,9 @@ export function PWAInstallBanner() {
           <div className='min-w-0'>
             <p className='font-medium text-sm'>Use como aplicativo</p>
             <p className='text-sm text-muted-foreground mt-1'>
-              Instale o Portfolio Manager na tela inicial do seu celular
-              ou computador. Tudo funciona igual — seus dados continuam salvos
-              só aqui no dispositivo.
+              Instale o Portfolio Manager na tela inicial do seu celular ou
+              computador. Tudo funciona igual — seus dados continuam salvos só
+              aqui no dispositivo.
             </p>
           </div>
         </div>

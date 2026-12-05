@@ -14,7 +14,10 @@ function RootComponent() {
 
   return (
     <AppProviders>
-      <div key={location.pathname} className='animate-in fade-in duration-300'>
+      <div
+        key={location.pathname}
+        className='animate-in fade-in duration-300 motion-reduce:animate-none'
+      >
         <Outlet />
       </div>
       <Toaster position='top-right' />

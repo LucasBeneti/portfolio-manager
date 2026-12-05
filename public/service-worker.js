@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-v2';
+const CACHE_NAME = 'portfolio-v3';
 
 // lista de arquivos que serão pre-cached, garantindo que estão disponíveis offline
 const urlsToCache = [
@@ -19,9 +19,8 @@ const urlsToCache = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('Opened cache');
       return cache.addAll(urlsToCache);
-    })
+    }),
   );
   self.skipWaiting();
 });
@@ -36,12 +35,11 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
           if (cacheName !== CACHE_NAME) {
-            console.log('Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
-        })
+        }),
       );
-    })
+    }),
   );
   self.clients.claim(); // método para controlar imeditamente todas as páginas dentro do scope do service worker
 });
@@ -63,7 +61,7 @@ self.addEventListener('fetch', (event) => {
       fetch(request).catch(() => {
         // If network fails, serve the cached index.html for navigation
         return caches.match('/');
-      })
+      }),
     );
     return;
   }
@@ -114,6 +112,6 @@ self.addEventListener('fetch', (event) => {
           // For now, just let it fail gracefully
           return new Response('Offline', { status: 503 });
         });
-    })
+    }),
   );
 });

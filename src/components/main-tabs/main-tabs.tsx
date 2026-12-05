@@ -19,17 +19,26 @@ export function MainTabs() {
         <TabsTrigger value='new-investment'>Novo aporte</TabsTrigger>
       </TabsList>
       <TabsContent value='assets'>
-        <div key={`assets-${activeTab}`} className="animate-in fade-in zoom-in-95 duration-300">
+        <div
+          key={`assets-${activeTab}`}
+          className='animate-in fade-in zoom-in-95 duration-300 motion-reduce:animate-none'
+        >
           <AssetsContent />
         </div>
       </TabsContent>
       <TabsContent value='objectives'>
-        <div key={`objectives-${activeTab}`} className="animate-in fade-in zoom-in-95 duration-300">
+        <div
+          key={`objectives-${activeTab}`}
+          className='animate-in fade-in zoom-in-95 duration-300 motion-reduce:animate-none'
+        >
           <ObjectivesContent />
         </div>
       </TabsContent>
       <TabsContent value='new-investment'>
-        <div key={`new-investment-${activeTab}`} className="animate-in fade-in zoom-in-95 duration-300">
+        <div
+          key={`new-investment-${activeTab}`}
+          className='animate-in fade-in zoom-in-95 duration-300 motion-reduce:animate-none'
+        >
           <NewInvestimentContent />
         </div>
       </TabsContent>
