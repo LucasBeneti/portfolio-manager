@@ -17,14 +17,16 @@ import { Upload, Download, File, X } from 'lucide-react';
 import { exportUserData } from '@/utils/export-data/export-user-data';
 import { toast } from 'sonner';
 import { useDialogContext } from '@/context/dialog';
+import { useUserInformation } from '@/context/user-information';
+import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
 
 const fileSchema = z.object({
   file: z
     .instanceof(FileList)
-    .refine((files) => files?.length > 0, 'Please select a file')
+    .refine((files) => files?.length > 0, 'Selecione um arquivo.')
     .refine(
       (files) => files?.[0]?.size <= 5 * 1024 * 1024, // 5MB limit
-      'File size must be less than 5MB',
+      'O arquivo deve ter no máximo 5MB.',
     )
     .refine((files) => {
       const file = files?.[0];
@@ -32,15 +34,29 @@ const fileSchema = z.object({
         file?.type === 'application/json' ||
         file?.name.toLowerCase().endsWith('.json')
       );
-    }, 'Only JSON files are allowed'),
+    }, 'Apenas arquivos JSON são permitidos.'),
 });
 
 type FileFormData = z.infer<typeof fileSchema>;
+
+const EXPECTED_STORAGE_KEYS = [
+  `${LOCAL_STORAGE_PREFIX}userAssets`,
+  `${LOCAL_STORAGE_PREFIX}userObjectives`,
+  `${LOCAL_STORAGE_PREFIX}userSuggestions`,
+  `${LOCAL_STORAGE_PREFIX}investmentSuggestion`,
+] as const;
+
+function isExpectedStorageKey(
+  key: string,
+): key is (typeof EXPECTED_STORAGE_KEYS)[number] {
+  return (EXPECTED_STORAGE_KEYS as readonly string[]).includes(key);
+}
 
 export function ImportExportUserDataForm() {
   const [selectedFile, setSelectedFile] = React.useState<File | null>(null);
   const [isUploading, setIsUploading] = React.useState(false);
   const { closeExportUserDataDialog } = useDialogContext();
+  const { reloadFromStorage } = useUserInformation();
   function handleOpenExportDataDialog() {
     exportUserData();
     closeExportUserDataDialog();
@@ -56,33 +72,52 @@ export function ImportExportUserDataForm() {
 
     try {
       const file = data.file[0];
-
       const fileContent = await file.text();
+      const parsed: unknown = JSON.parse(fileContent);
 
-      const jsonData = JSON.parse(fileContent);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('O arquivo não contém um objeto JSON válido.');
+      }
 
-      Object.entries(jsonData).forEach(([key, value]) => {
-        const stringValue =
+      const entries = Object.entries(parsed).filter(([key]) =>
+        isExpectedStorageKey(key),
+      );
+
+      if (entries.length === 0) {
+        throw new Error('O arquivo não contém dados da carteira.');
+      }
+
+      const normalizedEntries = entries.map(([key, value]) => {
+        const rawValue =
           typeof value === 'string' ? value : JSON.stringify(value);
-        localStorage.setItem(key, stringValue);
+
+        if (rawValue !== '') {
+          JSON.parse(rawValue);
+        }
+
+        return [key, rawValue] as const;
       });
 
+      normalizedEntries.forEach(([key, rawValue]) => {
+        localStorage.setItem(key, rawValue);
+      });
+
+      reloadFromStorage();
       form.reset();
       setSelectedFile(null);
       closeExportUserDataDialog();
+      toast.success('Dados importados com sucesso.');
     } catch (error) {
-      console.error('Failed to process file:', error);
-      toast.error('Falha ao importar o arquivo! :(');
-      if (error instanceof SyntaxError) {
-        console.error('Invalid JSON format in the file');
-        toast.error('JSON com formato inválido');
-      } else {
-        console.error('Failed to read or process the file');
-        toast.error('Falha no processo de leitura do arquivo.');
-      }
+      console.error('Falha ao importar o arquivo.', error);
+      toast.error(
+        error instanceof SyntaxError
+          ? 'O arquivo não é um JSON válido.'
+          : error instanceof Error
+            ? error.message
+            : 'Não foi possível importar o arquivo.',
+      );
     } finally {
       setIsUploading(false);
-      toast.success('Arquivo importado com sucesso!');
     }
   };
 
@@ -118,13 +153,13 @@ export function ImportExportUserDataForm() {
 
   return (
     <Form {...form}>
-      <div onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
+      <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
         <FormField
           control={form.control}
           name='file'
           render={() => (
             <FormItem>
-              <FormLabel className='text-sm font-medium text-gray-700'>
+              <FormLabel className='text-sm font-medium text-foreground'>
                 Escolher arquivo
               </FormLabel>
               <FormControl>
@@ -143,27 +178,27 @@ export function ImportExportUserDataForm() {
                     />
                     <label
                       htmlFor='file-upload'
-                      className='flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-gray-400 hover:bg-gray-50 transition-colors'
+                      className='flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-border rounded-lg cursor-pointer hover:border-foreground/40 hover:bg-accent/50 transition-colors'
                     >
-                      <Upload className='w-8 h-8 text-gray-400 mb-2' />
-                      <span className='text-sm text-gray-500'>
+                      <Upload className='w-8 h-8 text-muted-foreground mb-2' />
+                      <span className='text-sm text-foreground'>
                         Clique para selecionar um arquivo
                       </span>
-                      <span className='text-xs text-gray-400 mt-1'>
+                      <span className='text-xs text-muted-foreground mt-1'>
                         Máximo 5MB • apenas arquivos JSON
                       </span>
                     </label>
                   </div>
 
                   {selectedFile && (
-                    <div className='flex items-center justify-between p-3 bg-gray-50 rounded-lg border'>
+                    <div className='flex items-center justify-between p-3 bg-muted/50 rounded-lg border border-border'>
                       <div className='flex items-center space-x-3'>
-                        <File className='w-5 h-5 text-blue-500' />
+                        <File className='w-5 h-5 text-primary' />
                         <div className='flex-1 min-w-0'>
-                          <p className='text-sm font-medium text-gray-900 truncate'>
+                          <p className='text-sm font-medium text-foreground truncate'>
                             {selectedFile.name}
                           </p>
-                          <p className='text-xs text-gray-500'>
+                          <p className='text-xs text-muted-foreground'>
                             {formatFileSize(selectedFile.size)}
                           </p>
                         </div>
@@ -173,7 +208,7 @@ export function ImportExportUserDataForm() {
                         variant='ghost'
                         size='sm'
                         onClick={removeFile}
-                        className='text-gray-400 hover:text-red-500'
+                        className='text-muted-foreground hover:text-destructive'
                       >
                         <X className='w-4 h-4' />
                       </Button>
@@ -181,25 +216,24 @@ export function ImportExportUserDataForm() {
                   )}
                 </div>
               </FormControl>
-              <FormDescription className='text-xs text-gray-600'>
-                Selecione um arquivo para importar
+              <FormDescription className='text-xs text-muted-foreground'>
+                A importação substitui os dados atuais da carteira.
               </FormDescription>
-              <FormMessage className='text-sm text-red-600' />
+              <FormMessage className='text-sm text-destructive' />
             </FormItem>
           )}
         />
 
         <section className='flex flex-col gap-4'>
           <Button
-            type='button'
-            onClick={form.handleSubmit(onSubmit)}
+            type='submit'
             disabled={!form.formState.isValid || isUploading || !selectedFile}
             className='w-full'
           >
             {isUploading ? (
               <>
-                <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2' />
-                Uploading...
+                <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground mr-2' />
+                Importando...
               </>
             ) : (
               <>
@@ -219,7 +253,7 @@ export function ImportExportUserDataForm() {
             Exportar
           </Button>
         </section>
-      </div>
+      </form>
     </Form>
   );
 }

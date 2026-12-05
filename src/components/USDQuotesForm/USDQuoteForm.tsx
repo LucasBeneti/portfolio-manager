@@ -16,7 +16,9 @@ import { useUserInformation } from '@/context/user-information';
 import { useDialogContext } from '@/context/dialog';
 
 const formSchema = z.object({
-  usdBrlQuote: z.number().positive('Amount must be a positive number.'),
+  usdBrlQuote: z
+    .number({ error: 'Informe uma cotação válida.' })
+    .positive('Informe uma cotação maior que zero.'),
 });
 
 export function USDQuoteForm() {
@@ -26,7 +28,7 @@ export function USDQuoteForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      usdBrlQuote: usdBrlQuote,
+      usdBrlQuote: usdBrlQuote ?? 0,
     },
   });
 
@@ -39,6 +41,11 @@ export function USDQuoteForm() {
       setDisplayValue(formattedValue);
     }
   }, [usdBrlQuote]);
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    handleSetUSDBRLQuote(values);
+    closeDollarQuoteDialog();
+  }
 
   const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawValue = e.target.value.replace(/\D/g, '');
@@ -57,7 +64,7 @@ export function USDQuoteForm() {
   return (
     <Form {...form}>
       <form
-        onSubmit={form.handleSubmit(handleSetUSDBRLQuote)}
+        onSubmit={form.handleSubmit(onSubmit)}
         className='flex items-end justify-between mt-4'
       >
         <FormField
@@ -66,7 +73,7 @@ export function USDQuoteForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className='text-foreground font-bold'>
-                Valor (BRL)
+                Cotação (BRL por USD)
               </FormLabel>
               <FormControl>
                 <Input
@@ -81,12 +88,8 @@ export function USDQuoteForm() {
             </FormItem>
           )}
         />
-        <Button
-          type='submit'
-          onClick={() => closeDollarQuoteDialog()}
-          className='w-32 max-w-32'
-        >
-          Submeter
+        <Button type='submit' className='shrink-0'>
+          Salvar cotação
         </Button>
       </form>
     </Form>

@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -22,10 +23,20 @@ import type { Category } from '@/interfaces/assets';
 const formSchema = z.object({
   id: z.string(),
   category: categorySchema,
-  name: z.string().min(2).max(40),
-  quantity: z.number(),
-  currentValue: z.number(),
-  grade: z.number().max(11, 'Nota máxima é 11.'),
+  name: z
+    .string()
+    .min(2, 'O nome deve ter pelo menos 2 caracteres.')
+    .max(40, 'O nome deve ter no máximo 40 caracteres.'),
+  quantity: z
+    .number({ error: 'Informe uma quantidade válida.' })
+    .min(0, 'A quantidade não pode ser negativa.'),
+  currentValue: z
+    .number({ error: 'Informe um valor válido.' })
+    .min(0, 'O valor atual não pode ser negativo.'),
+  grade: z
+    .number({ error: 'Informe uma nota válida.' })
+    .min(0, 'A nota mínima é 0.')
+    .max(10, 'A nota máxima é 10.'),
 });
 
 type FormType = z.infer<typeof formSchema>;
@@ -34,6 +45,55 @@ const FIXED_INCOME_CATEGORIES: Category[] = [
   'fixed-income-br',
   'fixed-income-us',
 ];
+
+type NumericInputProps = {
+  value: number | undefined;
+  onChange: (value: number | undefined) => void;
+} & Omit<React.ComponentProps<typeof Input>, 'type' | 'value' | 'onChange'>;
+
+function NumericInput({ value, onChange, ...props }: NumericInputProps) {
+  const [text, setText] = React.useState(
+    value === undefined ? '' : String(value),
+  );
+  const isFocused = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!isFocused.current) {
+      setText(value === undefined ? '' : String(value));
+    }
+  }, [value]);
+
+  return (
+    <Input
+      {...props}
+      type='text'
+      inputMode='decimal'
+      value={text}
+      onFocus={(event) => {
+        isFocused.current = true;
+        event.currentTarget.select();
+        props.onFocus?.(event);
+      }}
+      onBlur={(event) => {
+        isFocused.current = false;
+        setText(value === undefined ? '' : String(value));
+        props.onBlur?.(event);
+      }}
+      onChange={(event) => {
+        const next = event.target.value;
+        setText(next);
+
+        if (next.trim() === '') {
+          onChange(undefined);
+          return;
+        }
+
+        const parsed = Number(next.replace(',', '.'));
+        onChange(Number.isNaN(parsed) ? undefined : parsed);
+      }}
+    />
+  );
+}
 
 type AssetsFormProps = {
   initialData?: FormType;
@@ -114,7 +174,11 @@ export function AssetsForm(props: AssetsFormProps) {
                 <FormItem className='text-foreground'>
                   <FormLabel>Nome</FormLabel>
                   <FormControl>
-                    <Input placeholder='CDB CDI% BTG Pactual' {...field} />
+                    <Input
+                      placeholder='CDB CDI% BTG Pactual'
+                      maxLength={40}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -129,12 +193,9 @@ export function AssetsForm(props: AssetsFormProps) {
                 <FormItem className='text-foreground'>
                   <FormLabel>Valor Atual</FormLabel>
                   <FormControl>
-                    <Input
-                      type='number'
-                      {...field}
-                      {...form.register('currentValue', {
-                        valueAsNumber: true,
-                      })}
+                    <NumericInput
+                      value={field.value}
+                      onChange={field.onChange}
                     />
                   </FormControl>
                   <FormMessage />
@@ -148,11 +209,9 @@ export function AssetsForm(props: AssetsFormProps) {
                 <FormItem className='text-foreground'>
                   <FormLabel>Nota</FormLabel>
                   <FormControl>
-                    <Input
-                      type='number'
-                      {...field}
-                      {...form.register('grade', { valueAsNumber: true })}
-                      max={11}
+                    <NumericInput
+                      value={field.value}
+                      onChange={field.onChange}
                     />
                   </FormControl>
                   <FormMessage />
@@ -166,11 +225,9 @@ export function AssetsForm(props: AssetsFormProps) {
                 <FormItem className='text-foreground'>
                   <FormLabel>Quantidade</FormLabel>
                   <FormControl>
-                    <Input
-                      type='number'
-                      {...field}
-                      {...form.register('quantity', { valueAsNumber: true })}
+                    <NumericInput
                       value={disableQuantityField ? 1 : field.value}
+                      onChange={field.onChange}
                       disabled={disableQuantityField}
                     />
                   </FormControl>

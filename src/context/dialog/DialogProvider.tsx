@@ -7,6 +7,7 @@ import type { HandleOpenNewAssetDialogParams } from './DialogContext';
 import { DialogContext } from './DialogContext';
 import { USDQuoteForm } from '@/components/USDQuotesForm/USDQuoteForm';
 import { useAssetsActions } from '@/hooks/use-assets-actions';
+import { Button } from '@/components/ui/button';
 
 /**
  *
@@ -156,18 +157,16 @@ function ConfirmDeleteAssetDialog(props: ConfirmDeleteAssetDialogProps) {
       description='Tem certeza que deseja excluir esse ativo? Essa ação não pode ser desfeita.'
     >
       <div className='flex gap-4 justify-end'>
-        <button
-          className='px-4 py-2 bg-gray-200 rounded hover:bg-gray-300'
-          onClick={onClose}
-        >
+        <Button type='button' variant='secondary' onClick={onClose}>
           Cancelar
-        </button>
-        <button
-          className='px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700'
+        </Button>
+        <Button
+          type='button'
+          variant='destructive'
           onClick={handleConfirmDelete}
         >
           Excluir
-        </button>
+        </Button>
       </div>
     </CustomDialog>
   );
