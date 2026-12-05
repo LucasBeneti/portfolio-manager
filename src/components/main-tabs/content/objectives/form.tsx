@@ -85,18 +85,20 @@ export function ObjectivesForm() {
         <p className='text-xl font-bold text-foreground'>Total alocado</p>
         <p
           className={`text-xl font-bold ${
-            isTotalAllocationInvalid ? 'text-red-400' : 'text-white'
+            isTotalAllocationInvalid
+              ? 'text-destructive dark:text-red-400'
+              : 'text-foreground'
           }`}
         >
           {totalAllocation}%
         </p>
         {isTotalAllocationInvalid && (
-          <p className='text-red-400 font-bold'>
+          <p className='text-destructive dark:text-red-400 font-bold'>
             Alocação total deve ser de 100%, nem menos e nem mais.
           </p>
         )}
         {isTotalAllocationLessThan100 && (
-          <p className='text-yellow-400 font-bold'>
+          <p className='text-amber-800 dark:text-amber-300 font-bold'>
             A alocação total deve ser 100%, você ainda pode alocar mais{' '}
             {100 - totalAllocation}%.
           </p>
@@ -123,6 +125,8 @@ export function ObjectivesForm() {
                 render={({ field }) => (
                   <Slider
                     id={key}
+                    aria-label={value.title}
+                    aria-valuetext={`${field.value[0]}%`}
                     min={0}
                     max={100}
                     step={1}
