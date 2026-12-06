@@ -42,7 +42,7 @@ export function AboutPage() {
             <AccordionTrigger className='font-bold text-foreground'>
               {t('about.faq.q1.title')}
             </AccordionTrigger>
-            <AccordionContent className='flex flex-col gap-4 text-balance text-foreground'>
+            <AccordionContent className='flex flex-col gap-4 text-balance text-base'>
               <p>{t('about.faq.q1.answer')}</p>
               <ul className='list-disc pl-5 flex flex-col gap-2'>
                 <li>
@@ -92,21 +92,12 @@ export function AboutPage() {
             </AccordionTrigger>
             <AccordionContent className='flex flex-col gap-4 text-balance text-base'>
               <p>
-                <Trans i18nKey='about.faq.q4.answer1'>
-                  Sim. Todos os dados que você adiciona aqui ficam armazenados
-                  apenas no seu navegador, no <code>localStorage</code>. Para
-                  atualizar cotações de ações e FIIs, os tickers cadastrados são
-                  enviados ao serviço de cotações. Seus valores, notas e metas
-                  não saem do seu computador.
-                </Trans>
+                <Trans
+                  i18nKey='about.faq.q4.answer1'
+                  components={[<code key='0'>localStorage</code>]}
+                />
               </p>
-              <p>
-                <Trans i18nKey='about.faq.q4.answer2'>
-                  Se quiser fazer um backup ou migrar para outro dispositivo,
-                  use a opção de gerenciar dados no botão <strong>Dados</strong>
-                  , no topo da aplicação.
-                </Trans>
-              </p>
+              <p>{t('about.faq.q4.answer2')}</p>
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value='item-5'>
@@ -115,12 +106,13 @@ export function AboutPage() {
             </AccordionTrigger>
             <AccordionContent className='flex flex-col gap-4 text-balance text-base'>
               <p>
-                <Trans i18nKey='about.faq.q5.answer1'>
-                  No botão <strong>Dados</strong>, no topo da aplicação, há a
-                  opção de gerenciar seus dados. Por lá você pode exportar um
-                  arquivo com todas as informações da sua carteira e, em outro
-                  dispositivo, importar esse mesmo arquivo.
-                </Trans>
+                <Trans
+                  i18nKey='about.faq.q5.answer1'
+                  components={[
+                    <strong key='0'>Data</strong>,
+                    <strong key='1'>Manage data</strong>,
+                  ]}
+                />
               </p>
               <p>{t('about.faq.q5.answer2')}</p>
             </AccordionContent>

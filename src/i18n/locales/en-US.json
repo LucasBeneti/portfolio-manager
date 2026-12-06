@@ -130,13 +130,13 @@
       },
       "q4": {
         "title": "Is my data safe?",
-        "answer1": "Yes. All data you add here is stored only in your browser, in <0>localStorage</0>. To update stock and REIT quotes, the registered tickers are sent to the quotes service. Your values, grades and goals never leave your computer.",
-        "answer2": "If you want to back up your data or move it to another device, use the manage data option in the <0>Data</0> button, at the top of the app."
+        "answer1": "Yes. Everything you add here lives only in your browser, in <0>localStorage</0>. To refresh quotes, only the asset tickers are sent to the quotes service — your values, grades and goals never leave your device.",
+        "answer2": "Need a backup, or want to move your data to another device? You can export and import it yourself — see the next question."
       },
       "q5": {
         "title": "How do I take my data to another device?",
-        "answer1": "In the <0>Data</0> button, at the top of the app, there is the option to manage your data. There you can export a file with all the information in your portfolio and, on another device, import that same file.",
-        "answer2": "That file contains all your assets, goals and settings. It's a practical way to keep your data in sync across devices without relying on external servers."
+        "answer1": "Use the <0>Data</0> button at the top of the app (on mobile, in the side menu) and choose <1>Manage data</1>. There you can export a file with everything in your portfolio and, later, import that same file on another device.",
+        "answer2": "The file includes all your assets, grades, goals and settings, so it's an easy way to keep devices in sync — no accounts or external servers involved."
       }
     }
   },
