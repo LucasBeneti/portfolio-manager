@@ -1,4 +1,4 @@
-import { LOCAL_STORAGE_PREFIX } from '@/contants/user-data';
+import { LOCAL_STORAGE_PREFIX } from '@/constants/user-data';
 
 /**
  * Every localStorage key owned by the app, in one place.

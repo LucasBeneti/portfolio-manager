@@ -11,6 +11,6 @@ export type InvestmentData = {
   currentAmount: number;
   currentPrice: number;
   grade: number;
-  suggestedInvestimentAmount: number;
+  suggestedInvestmentAmount: number;
   suggestedUnitsAmount: number;
 };

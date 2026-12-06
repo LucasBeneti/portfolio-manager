@@ -1,5 +1,5 @@
 import { Badge } from '../ui/badge';
-import { CATEGORY_BADGE_COLOR } from '@/contants/category';
+import { CATEGORY_BADGE_COLOR } from '@/constants/category';
 import { type Category } from '../../interfaces/assets';
 import { CATEGORY_LABEL_KEYS } from '@/i18n/category-labels';
 import { useTranslation } from 'react-i18next';

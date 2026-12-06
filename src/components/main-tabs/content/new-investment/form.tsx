@@ -10,10 +10,9 @@ import {
   FormLabel,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { useEffect, useState } from 'react';
 import { useUserInformation } from '@/context/user-information';
 import { formatCurrency } from '@/i18n/format';
-import { useLocale } from '@/i18n/useLocale';
+import { useLocaleSync } from '@/i18n/useLocale';
 import { useTranslation } from 'react-i18next';
 import { TranslatedFormMessage } from '@/components/forms/translated-form-message';
 
@@ -21,11 +20,12 @@ const formSchema = z.object({
   amount: z.number().positive('validation.amountPositive'),
 });
 
-export function NewInvestimentForm() {
-  const [displayValue, setDisplayValue] = useState('');
+export function NewInvestmentForm() {
   const { handleAddUserSuggestions } = useUserInformation();
   const { t } = useTranslation();
-  const locale = useLocale();
+  // Re-renders on locale change so the mask re-formats — the display value
+  // is derived from the form state, no local state or effects needed.
+  useLocaleSync();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -33,21 +33,11 @@ export function NewInvestimentForm() {
       amount: 0,
     },
   });
-
-  useEffect(() => {
-    const currentAmount = form.getValues('amount');
-    if (currentAmount > 0) {
-      setDisplayValue(formatCurrency(currentAmount));
-    }
-  }, [locale, form]);
+  const amount = form.watch('amount');
 
   const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawValue = e.target.value.replace(/\D/g, ''); // Remove non-digit characters
-    const numericValue = Number(rawValue) / 100;
-
-    form.setValue('amount', numericValue, { shouldValidate: true });
-
-    setDisplayValue(formatCurrency(numericValue));
+    form.setValue('amount', Number(rawValue) / 100, { shouldValidate: true });
   };
 
   return (
@@ -69,7 +59,7 @@ export function NewInvestimentForm() {
                   placeholder={t('newInvestment.amountPlaceholder')}
                   {...field}
                   onChange={handleValueChange}
-                  value={displayValue}
+                  value={amount > 0 ? formatCurrency(amount) : ''}
                   className='text-foreground max-w-32'
                 />
               </FormControl>

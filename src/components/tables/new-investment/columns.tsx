@@ -80,14 +80,14 @@ export const columns: ColumnDef<InvestmentData>[] = [
     },
   },
   {
-    accessorKey: 'suggestedInvestimentAmount',
+    accessorKey: 'suggestedInvestmentAmount',
     header: () => (
       <div className='max-w-24 text-wrap text-right'>
         {i18n.t('tables.colSuggestedAmount')}
       </div>
     ),
     cell: ({ row }) => {
-      const amount = row.getValue('suggestedInvestimentAmount') as number;
+      const amount = row.getValue('suggestedInvestmentAmount') as number;
       return (
         <div className='text-right'>{formatCurrency(amount)}</div>
       );

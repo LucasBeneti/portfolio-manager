@@ -2,9 +2,9 @@ import { useForm, Controller } from 'react-hook-form';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { CATEGORY_BADGE_COLOR } from '@/contants/category';
+import { CATEGORY_BADGE_COLOR } from '@/constants/category';
 import type { Category } from '@/interfaces/assets';
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useUserInformation } from '@/context/user-information';
 import { formatUserObjectivesToSlider } from '@/utils/data';
 import type { UserObjectives } from '@/interfaces/objectives';
@@ -59,14 +59,12 @@ export function ObjectivesForm() {
 
   const watchedValues = watch();
 
-  const totalAllocation = useMemo(() => {
-    const sum = Object.values(watchedValues).reduce((acc, curr) => {
-      const currentValue = curr[0];
-      return acc + currentValue;
-    }, 0);
-
-    return sum;
-  }, [watchedValues]);
+  // Cheap derived value — recomputed per render on purpose: memoizing on
+  // `watchedValues` (a new object every render) would never hit.
+  const totalAllocation = Object.values(watchedValues).reduce(
+    (acc, curr) => acc + curr[0],
+    0,
+  );
 
   const isTotalAllocationInvalid = totalAllocation > 100;
   const isTotalAllocationLessThan100 = totalAllocation < 100;

@@ -16,7 +16,26 @@ import {
 } from '@/lib/storage';
 
 function readStoredInvestmentSuggestions(): Array<InvestmentData> {
-  return readJsonArray<InvestmentData>(STORAGE_KEYS.investmentSuggestion) ?? [];
+  const stored = readJsonArray<InvestmentData>(STORAGE_KEYS.investmentSuggestion);
+
+  // Legacy-field shim: rows persisted before the
+  // suggestedInvestimentAmount → suggestedInvestmentAmount rename still
+  // carry the old key. Safe to remove after a few release cycles.
+  return (stored ?? []).map((row) => {
+    const legacy = row as InvestmentData & {
+      suggestedInvestimentAmount?: number;
+    };
+    if (
+      legacy.suggestedInvestmentAmount === undefined &&
+      legacy.suggestedInvestimentAmount !== undefined
+    ) {
+      return {
+        ...legacy,
+        suggestedInvestmentAmount: legacy.suggestedInvestimentAmount,
+      };
+    }
+    return row;
+  });
 }
 
 function readStoredUsdBrlQuote(): number | undefined {

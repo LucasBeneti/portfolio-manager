@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { PortfolioPage } from '@/pages/portifolio';
+import { PortfolioPage } from '@/pages/portfolio';
 
 export const Route = createFileRoute('/portfolio')({
   component: Portfolio,

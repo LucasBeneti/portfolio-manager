@@ -52,6 +52,13 @@ type NumericInputProps = {
   onChange: (value: number | undefined) => void;
 } & Omit<React.ComponentProps<typeof Input>, 'type' | 'value' | 'onChange'>;
 
+/**
+ * Deliberate controlled-mask exception (P6): the local text state is required
+ * to hold in-progress input like "3," or "38." that cannot be derived from a
+ * number. Unlike the aporte/rate masks (digit-stripping parsers), this input
+ * accepts comma decimals, so the raw text cannot be reconstructed from the
+ * parsed value.
+ */
 function NumericInput({ value, onChange, ...props }: NumericInputProps) {
   const [text, setText] = React.useState(
     value === undefined ? '' : String(value),

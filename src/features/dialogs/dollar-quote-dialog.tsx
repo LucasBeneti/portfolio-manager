@@ -1,5 +1,5 @@
 import { CustomDialog } from '@/components/custom-dialog/custom-dialog';
-import { USDQuoteForm } from '@/components/USDQuotesForm/USDQuoteForm';
+import { USDQuoteForm } from '@/components/usd-quote-form/USDQuoteForm';
 import { useTranslation } from 'react-i18next';
 
 type DollarQuoteDialogProps = {

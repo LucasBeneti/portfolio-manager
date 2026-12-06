@@ -10,11 +10,10 @@ import {
   FormLabel,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { useEffect, useState } from 'react';
 import { useUserInformation } from '@/context/user-information';
 import { useDialogContext } from '@/context/dialog';
 import { formatCurrency } from '@/i18n/format';
-import { useLocale } from '@/i18n/useLocale';
+import { useLocaleSync } from '@/i18n/useLocale';
 import { useTranslation } from 'react-i18next';
 import { TranslatedFormMessage } from '@/components/forms/translated-form-message';
 
@@ -26,22 +25,18 @@ const formSchema = z.object({
 
 export function USDQuoteForm() {
   const { closeDialog } = useDialogContext();
-  const [displayValue, setDisplayValue] = useState('');
   const { t } = useTranslation();
   const { usdBrlQuote, handleSetUSDBRLQuote } = useUserInformation();
-  const locale = useLocale();
+  // Re-renders on locale change so the mask re-formats — the display value
+  // is derived from the form state, no local state or effects needed.
+  useLocaleSync();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       usdBrlQuote: usdBrlQuote ?? 0,
     },
   });
-
-  useEffect(() => {
-    if (usdBrlQuote) {
-      setDisplayValue(formatCurrency(usdBrlQuote));
-    }
-  }, [usdBrlQuote, locale]);
+  const quote = form.watch('usdBrlQuote');
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     handleSetUSDBRLQuote(values);
@@ -50,11 +45,9 @@ export function USDQuoteForm() {
 
   const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawValue = e.target.value.replace(/\D/g, '');
-    const numericValue = Number(rawValue) / 100;
-
-    form.setValue('usdBrlQuote', numericValue, { shouldValidate: true });
-
-    setDisplayValue(formatCurrency(numericValue));
+    form.setValue('usdBrlQuote', Number(rawValue) / 100, {
+      shouldValidate: true,
+    });
   };
 
   return (
@@ -76,7 +69,7 @@ export function USDQuoteForm() {
                   placeholder={t('quotes.ratePlaceholder')}
                   {...field}
                   onChange={handleValueChange}
-                  value={displayValue}
+                  value={quote > 0 ? formatCurrency(quote) : ''}
                   className='text-foreground w-32 max-w-32'
                 />
               </FormControl>

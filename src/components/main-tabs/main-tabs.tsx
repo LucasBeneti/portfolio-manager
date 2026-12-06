@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AssetsContent } from './content/assets/assets-content';
 import { ObjectivesContent } from './content/objectives/content';
-import { NewInvestimentContent } from './content/new-investiment/content';
+import { NewInvestmentContent } from './content/new-investment/content';
 import { useTranslation } from 'react-i18next';
 
 export function MainTabs() {
@@ -43,7 +43,7 @@ export function MainTabs() {
           key={`new-investment-${activeTab}`}
           className='animate-in fade-in zoom-in-95 duration-300 motion-reduce:animate-none'
         >
-          <NewInvestimentContent />
+          <NewInvestmentContent />
         </div>
       </TabsContent>
     </Tabs>

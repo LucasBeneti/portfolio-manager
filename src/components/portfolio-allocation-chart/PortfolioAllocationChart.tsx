@@ -77,9 +77,10 @@ export function PortfolioAllocationChart() {
     [t],
   );
 
-  const totalInvested = React.useMemo(() => {
-    return formattedData.reduce((acc, curr) => acc + curr.amountInvested, 0);
-  }, [formattedData]);
+  const totalInvested = formattedData.reduce(
+    (acc, curr) => acc + curr.amountInvested,
+    0,
+  );
   // Re-formats the total when the active locale changes.
   useLocaleSync();
   const formattedTotal = formatCurrency(totalInvested);

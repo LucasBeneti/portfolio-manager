@@ -98,7 +98,7 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
                     .rows.reduce(
                       (sum, row) =>
                         sum +
-                        (row.getValue('suggestedInvestimentAmount') as number),
+                        (row.getValue('suggestedInvestmentAmount') as number),
                       0,
                     ),
                 )}

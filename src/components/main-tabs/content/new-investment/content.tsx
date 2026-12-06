@@ -1,9 +1,9 @@
 import { useUserInformation } from '@/context/user-information';
-import { InvestmentTable } from '@/components/tables/new-investiment/data-table';
-import { NewInvestimentForm } from './form';
+import { InvestmentTable } from '@/components/tables/new-investment/data-table';
+import { NewInvestmentForm } from './form';
 import { useTranslation } from 'react-i18next';
 
-export function NewInvestimentContent() {
+export function NewInvestmentContent() {
   const { investmentSuggestion } = useUserInformation();
   const { t } = useTranslation();
 
@@ -14,7 +14,7 @@ export function NewInvestimentContent() {
       </h3>
 
       <section className='flex flex-col gap-4'>
-        <NewInvestimentForm />
+        <NewInvestmentForm />
         <InvestmentTable data={investmentSuggestion} />
       </section>
     </section>

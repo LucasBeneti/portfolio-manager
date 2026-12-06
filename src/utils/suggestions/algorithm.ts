@@ -169,7 +169,7 @@ export function mergeAssetsAndSuggestions(
         currentAmount: getAssetTotalValue(currAsset),
         currentPrice: currAsset.currentValue,
         grade: currAsset.grade,
-        suggestedInvestimentAmount: suggestion.suggestedAmount.amountToInvest,
+        suggestedInvestmentAmount: suggestion.suggestedAmount.amountToInvest,
         suggestedUnitsAmount: suggestion.suggestedAmount.quantity,
       };
 
