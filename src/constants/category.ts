@@ -1,18 +1,27 @@
+/**
+ * Category chrome (option B, monochrome treatment): the badge hue is the
+ * chart series color — the badge tint points at the same `--chart-*` var the
+ * donut uses, so a row and its slice agree. The tonal background/text/border
+ * math lives in the `.category-badge` rule in index.css; only the hue is set
+ * per category here. No hardcoded Tailwind palette colors.
+ */
 export const CATEGORY_BADGE_COLOR = {
   'fixed-income-br': {
-    styling: 'bg-amber-700 text-amber-100 font-bold',
+    chartColor: 'var(--chart-fixed-income-br)',
   },
   'fixed-income-us': {
-    styling: 'bg-teal-700 text-teal-100 font-bold',
+    chartColor: 'var(--chart-fixed-income-us)',
   },
   'stocks-br': {
-    styling: 'bg-slate-600 text-slate-100 font-bold',
+    chartColor: 'var(--chart-stocks-br)',
   },
   'stocks-us': {
-    styling: 'bg-stone-600 text-stone-100 font-bold',
+    chartColor: 'var(--chart-stocks-us)',
   },
-  fii: { styling: 'bg-emerald-700 text-emerald-100 font-bold' },
+  fii: {
+    chartColor: 'var(--chart-fii)',
+  },
   crypto: {
-    styling: 'bg-orange-800 text-orange-100 font-bold',
+    chartColor: 'var(--chart-crypto)',
   },
 };

@@ -84,7 +84,7 @@
   --chart-fixed-income-br: oklch(0.58 0.1 80);
   --chart-fixed-income-us: oklch(0.55 0.06 195);
   --chart-stocks-br: oklch(0.48 0.06 260);
-  --chart-stocks-us: oklch(0.52 0.05 230);
+  --chart-stocks-us: oklch(0.68 0.06 230);
   --chart-fii: oklch(0.48 0.08 150);
   --chart-crypto: oklch(0.52 0.1 40);
 }
@@ -163,7 +163,34 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    font-variant-numeric: tabular-nums;
   }
+
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+.category-badge {
+  background-color: color-mix(
+    in oklab,
+    var(--badge-color, var(--muted)) 16%,
+    var(--card)
+  );
+  color: color-mix(
+    in oklab,
+    var(--badge-color, var(--muted-foreground)) 60%,
+    var(--foreground)
+  );
+  border-color: color-mix(
+    in oklab,
+    var(--badge-color, transparent) 35%,
+    transparent
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

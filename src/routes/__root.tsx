@@ -30,7 +30,7 @@ function RootError({ error, reset }: ErrorComponentProps) {
   const { t } = useTranslation();
   return (
     <main className='flex min-h-svh w-full flex-col items-center justify-center gap-4 bg-background px-6 py-12 text-center text-foreground'>
-      <h1 className='text-2xl font-black'>{t('errorPage.title')}</h1>
+      <h1 className='text-2xl font-semibold'>{t('errorPage.title')}</h1>
       <p className='max-w-prose text-muted-foreground'>
         {t('errorPage.description')}
       </p>
@@ -60,7 +60,7 @@ function RootNotFound() {
   const { t } = useTranslation();
   return (
     <main className='flex min-h-svh w-full flex-col items-center justify-center gap-4 bg-background px-6 py-12 text-center text-foreground'>
-      <h1 className='text-2xl font-black'>{t('errorPage.notFoundTitle')}</h1>
+      <h1 className='text-2xl font-semibold'>{t('errorPage.notFoundTitle')}</h1>
       <p className='max-w-prose text-muted-foreground'>
         {t('errorPage.notFoundDescription')}
       </p>

@@ -15,7 +15,7 @@ export function AssetsContent() {
     <section className='flex flex-col xl:flex-row gap-4'>
       <section className='flex-1 min-w-0'>
         <section className='flex justify-between items-center gap-3'>
-          <p className='text-foreground text-2xl font-black'>
+          <p className='text-foreground text-2xl font-semibold'>
             {t('assetsContent.heading')}
           </p>
           <Button onClick={() => openDialog({ type: 'asset-edit' })}>

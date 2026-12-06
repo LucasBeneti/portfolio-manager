@@ -9,7 +9,7 @@ export function NewInvestmentContent() {
 
   return (
     <section className='mb-6 max-w-5xl mx-auto'>
-      <h3 className='text-2xl text-foreground font-extrabold'>
+      <h3 className='text-2xl text-foreground font-semibold'>
         {t('newInvestment.heading')}
       </h3>
 

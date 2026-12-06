@@ -31,8 +31,7 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
   return (
     <div className='space-y-4'>
       <div className='rounded-sm border-2 overflow-x-auto'>
-        <Table>
-          <TableHeader>
+        <Table>          <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -81,13 +80,7 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
       </div>
 
       {table.getCoreRowModel().rows.length > 0 && (
-        <div className='flex flex-col items-end md:flex-row md:items-center md:justify-between text-sm text-muted-foreground'>
-          <div>
-            {t('tables.rowsCount', {
-              filtered: table.getFilteredRowModel().rows.length,
-              total: table.getCoreRowModel().rows.length,
-            })}
-          </div>
+        <div className='flex flex-col items-end text-sm text-muted-foreground'>
           <div>
             {table.getFilteredRowModel().rows.length > 0 && (
               <span>

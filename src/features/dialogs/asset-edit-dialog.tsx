@@ -13,12 +13,16 @@ type AssetEditDialogProps = {
 export function AssetEditDialog(props: AssetEditDialogProps) {
   const { isOpen, onClose, isEdit } = props;
   const { t } = useTranslation();
+  const titleKey = isEdit ? 'dialogs.editAsset.title' : 'dialogs.newAsset.title';
+  const descriptionKey = isEdit
+    ? 'dialogs.editAsset.description'
+    : 'dialogs.newAsset.description';
   return (
     <CustomDialog
       isOpen={isOpen}
       onClose={onClose}
-      title={t('dialogs.newAsset.title')}
-      description={t('dialogs.newAsset.description')}
+      title={t(titleKey)}
+      description={t(descriptionKey)}
     >
       <AssetsForm initialData={props.initialData} isEdit={isEdit} />
     </CustomDialog>

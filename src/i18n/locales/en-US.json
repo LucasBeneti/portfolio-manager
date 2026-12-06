@@ -54,7 +54,7 @@
     "confirm": "Confirm"
   },
   "newInvestment": {
-    "heading": "Suggestions for a new contribution.",
+    "heading": "Suggestions for a new contribution",
     "amountLabel": "Contribution amount (R$)",
     "amountPlaceholder": "R$ 0.00",
     "calculate": "Calculate"
@@ -88,7 +88,7 @@
     "colSuggestedUnits": "Suggested contribution (units)",
     "noResults": "No results found.",
     "rowsCount": "{{filtered}} of {{total}} row(s)",
-    "totalInvested": "Total invested:",
+    "totalInvested": "Total suggested:",
     "filterAria": "Filter assets by category",
     "filterPlaceholder": "Filter by category",
     "allCategories": "All categories",
@@ -145,6 +145,10 @@
     "newAsset": {
       "title": "New asset",
       "description": "Add a new asset to your portfolio here. If its grade is above zero, it will be considered for a new contribution."
+    },
+    "editAsset": {
+      "title": "Edit asset",
+      "description": "Edit this asset's data. If its grade is above zero, it will be considered for a new contribution."
     },
     "manageData": {
       "title": "Manage data",

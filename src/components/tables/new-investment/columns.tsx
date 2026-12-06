@@ -17,14 +17,10 @@ export const columns: ColumnDef<InvestmentData>[] = [
   },
   {
     accessorKey: 'ticker',
-    header: 'Ticker',
+    header: () => i18n.t('tables.colName'),
     cell: ({ row }) => {
       const ticker = row.getValue('ticker') as string;
-      return (
-        <div className='font-mono uppercase max-w-24 overflow-hidden text-ellipsis'>
-          {ticker}
-        </div>
-      );
+      return <div className='break-words'>{ticker}</div>;
     },
   },
   {
@@ -36,9 +32,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const amount = row.getValue('currentAmount') as number;
-      return (
-        <div className='text-right'>{formatCurrency(amount)}</div>
-      );
+      return <div className='text-right'>{formatCurrency(amount)}</div>;
     },
   },
   {
@@ -50,33 +44,17 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const price = row.getValue('currentPrice') as number;
-      return (
-        <div className='text-right'>{formatCurrency(price)}</div>
-      );
+      return <div className='text-right'>{formatCurrency(price)}</div>;
     },
   },
   {
     accessorKey: 'grade',
     header: () => (
-      <div className='text-wrap text-center'>{i18n.t('tables.colGrade')}</div>
+      <div className='text-wrap text-right'>{i18n.t('tables.colGrade')}</div>
     ),
     cell: ({ row }) => {
       const grade = row.getValue('grade') as number;
-      return (
-        <div className='text-center'>
-          <span
-            className={`px-2 py-1 rounded text-sm font-medium ${
-              grade >= 8
-                ? 'bg-green-100 text-green-800'
-                : grade >= 6
-                  ? 'bg-yellow-100 text-yellow-800'
-                  : 'bg-red-100 text-red-800'
-            }`}
-          >
-            {grade.toFixed(1)}
-          </span>
-        </div>
-      );
+      return <div className='text-right tabular-nums'>{grade.toFixed(1)}</div>;
     },
   },
   {
@@ -88,9 +66,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const amount = row.getValue('suggestedInvestmentAmount') as number;
-      return (
-        <div className='text-right'>{formatCurrency(amount)}</div>
-      );
+      return <div className='text-right'>{formatCurrency(amount)}</div>;
     },
   },
   {
@@ -102,9 +78,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const units = row.getValue('suggestedUnitsAmount') as number;
-      return (
-        <div className='text-right'>{formatUnits(units)}</div>
-      );
+      return <div className='text-right'>{formatUnits(units)}</div>;
     },
   },
 ];

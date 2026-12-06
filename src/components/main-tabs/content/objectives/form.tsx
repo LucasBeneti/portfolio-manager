@@ -78,7 +78,7 @@ export function ObjectivesForm() {
 
   return (
     <section className='flex flex-col gap-4 mb-12'>
-      <h2 className='text-foreground text-2xl font-black'>
+      <h2 className='text-foreground text-2xl font-semibold'>
         {t('objectives.heading')}
       </h2>
       <p className='text-muted-foreground'>{t('objectives.description')}</p>

@@ -54,7 +54,7 @@
     "confirm": "Confirmar"
   },
   "newInvestment": {
-    "heading": "Sugestões para um novo aporte.",
+    "heading": "Sugestões para um novo aporte",
     "amountLabel": "Valor do aporte (R$)",
     "amountPlaceholder": "R$ 0,00",
     "calculate": "Calcular"
@@ -88,7 +88,7 @@
     "colSuggestedUnits": "Sugestão de aporte (un.)",
     "noResults": "Nenhum resultado encontrado.",
     "rowsCount": "{{filtered}} de {{total}} linha(s)",
-    "totalInvested": "Total investido:",
+    "totalInvested": "Total sugerido:",
     "filterAria": "Filtrar ativos por categoria",
     "filterPlaceholder": "Filtrar por categoria",
     "allCategories": "Todas categorias",
@@ -145,6 +145,10 @@
     "newAsset": {
       "title": "Novo ativo",
       "description": "Adicione aqui um novo ativo para a sua carteira. Se a nota for maior que zero, ele será considerado para um novo aporte."
+    },
+    "editAsset": {
+      "title": "Editar ativo",
+      "description": "Edite os dados deste ativo. Se a nota for maior que zero, ele será considerado para um novo aporte."
     },
     "manageData": {
       "title": "Gerenciar dados",
