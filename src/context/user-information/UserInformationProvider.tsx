@@ -6,6 +6,7 @@ import {
   mergeAssetsAndSuggestions,
 } from '@/utils/suggestions/algorithm';
 import { useGetAssetsQuotes } from '@/queries/useGetAssetsQuotes';
+import { useUsdBrlQuote, type UsdBrlQuoteInfo } from '@/queries/useUsdBrlQuote';
 import { usePortfolioState } from '@/features/portfolio/state/portfolio-store';
 import {
   STORAGE_KEYS,
@@ -16,7 +17,9 @@ import {
 } from '@/lib/storage';
 
 function readStoredInvestmentSuggestions(): Array<InvestmentData> {
-  const stored = readJsonArray<InvestmentData>(STORAGE_KEYS.investmentSuggestion);
+  const stored = readJsonArray<InvestmentData>(
+    STORAGE_KEYS.investmentSuggestion,
+  );
 
   // Legacy-field shim: rows persisted before the
   // suggestedInvestimentAmount → suggestedInvestmentAmount rename still
@@ -38,10 +41,29 @@ function readStoredInvestmentSuggestions(): Array<InvestmentData> {
   });
 }
 
-function readStoredUsdBrlQuote(): number | undefined {
-  const stored = readJson<number | string>(STORAGE_KEYS.usdBrlQuote);
-  const quote = Number(stored);
-  return stored !== undefined && Number.isFinite(quote) ? quote : undefined;
+function readStoredUsdBrlQuote(): UsdBrlQuoteInfo | undefined {
+  const stored = readJson<UsdBrlQuoteInfo | number | string>(
+    STORAGE_KEYS.usdBrlQuote,
+  );
+  if (stored === undefined) {
+    return undefined;
+  }
+  // Legacy shim: entries saved before the auto-fetch stored a bare number
+  // (always a manual save from the old form).
+  if (typeof stored === 'number' || typeof stored === 'string') {
+    const value = Number(stored);
+    return Number.isFinite(value) && value > 0
+      ? { value, source: 'manual' }
+      : undefined;
+  }
+  if (
+    typeof stored === 'object' &&
+    Number.isFinite(stored.value) &&
+    stored.value > 0
+  ) {
+    return stored;
+  }
+  return undefined;
 }
 
 export function UserInformationProvider(props: React.PropsWithChildren) {
@@ -58,8 +80,17 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
   const [investmentSuggestion, setInvestmentSuggestions] = React.useState<
     Array<InvestmentData>
   >(readStoredInvestmentSuggestions);
-  const [usdBrlQuote, setUsdBrlQuote] = React.useState<number | undefined>(
-    readStoredUsdBrlQuote,
+  const [storedQuote, setStoredQuote] = React.useState<
+    UsdBrlQuoteInfo | undefined
+  >(readStoredUsdBrlQuote);
+  const { data: autoQuote } = useUsdBrlQuote();
+
+  // Rule A: the automatic quote wins whenever it is available (fresh or
+  // cached); the stored manual value only surfaces offline or while the
+  // fetch is pending.
+  const usdBrlQuote = React.useMemo(
+    () => autoQuote ?? storedQuote,
+    [autoQuote, storedQuote],
   );
 
   // One-time migration of data written by older versions of the app.
@@ -84,19 +115,16 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
         ...asset,
         currentValue:
           quote.currency === 'USD'
-            ? quote.price * (usdBrlQuote ?? 1)
+            ? quote.price * (usdBrlQuote?.value ?? 1)
             : quote.price,
       };
     });
   }, [storedAssets, quotes, usdBrlQuote]);
 
-  const handleSetUSDBRLQuote = React.useCallback(
-    (value: { usdBrlQuote: number }) => {
-      setUsdBrlQuote(value.usdBrlQuote);
-      writeJson(STORAGE_KEYS.usdBrlQuote, value.usdBrlQuote);
-    },
-    [],
-  );
+  const handleSetUSDBRLQuote = React.useCallback((info: UsdBrlQuoteInfo) => {
+    setStoredQuote(info);
+    writeJson(STORAGE_KEYS.usdBrlQuote, info);
+  }, []);
 
   const handleAddUserSuggestions = React.useCallback(
     (values: { amount: number }) => {
@@ -119,7 +147,7 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
   const reloadFromStorage = React.useCallback(() => {
     reloadPortfolio();
     setInvestmentSuggestions(readStoredInvestmentSuggestions());
-    setUsdBrlQuote(readStoredUsdBrlQuote());
+    setStoredQuote(readStoredUsdBrlQuote());
   }, [reloadPortfolio]);
 
   const { children } = props;

@@ -62,7 +62,12 @@
   "quotes": {
     "rateLabel": "Quote rate (BRL per USD)",
     "ratePlaceholder": "R$ 0.00",
-    "saveRate": "Save rate"
+    "saveRate": "Save rate",
+    "sourceLabel": "Source",
+    "sourceFrankfurter": "Frankfurter (automatic)",
+    "sourceAwesomeapi": "AwesomeAPI (automatic)",
+    "sourceManual": "Manual",
+    "updatedAt": "Updated {{when}}"
   },
   "importExport": {
     "chooseFile": "Choose file",

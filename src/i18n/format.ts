@@ -37,3 +37,22 @@ export function formatQuantity(value: number): string {
 export function formatUnits(value: number): string {
   return getFormatter(currentLocale(), UNITS_OPTIONS).format(value);
 }
+
+/**
+ * "2 hours ago" / "há 2 horas" — relative age of a timestamp, in the
+ * active locale. Used for data provenance (quotes, cache info).
+ */
+export function formatRelativeAge(timestamp: number): string {
+  const formatter = new Intl.RelativeTimeFormat(currentLocale(), {
+    numeric: 'auto',
+  });
+  const deltaSeconds = Math.round((Date.now() - timestamp) / 1000);
+  if (deltaSeconds < 60) return formatter.format(-deltaSeconds, 'second');
+  if (deltaSeconds < 60 * 60) {
+    return formatter.format(-Math.round(deltaSeconds / 60), 'minute');
+  }
+  if (deltaSeconds < 24 * 60 * 60) {
+    return formatter.format(-Math.round(deltaSeconds / 3600), 'hour');
+  }
+  return formatter.format(-Math.round(deltaSeconds / 86400), 'day');
+}

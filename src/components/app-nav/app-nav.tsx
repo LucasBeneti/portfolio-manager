@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { Link } from '@tanstack/react-router';
 import { Menu, DollarSign, Database } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -14,7 +15,13 @@ import { LanguageToggle } from '@/components/language-toggle/language-toggle';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useTranslation } from 'react-i18next';
 
-function NavLinks({ mobile }: { mobile?: boolean }) {
+function NavLinks({
+  mobile,
+  onNavigate,
+}: {
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
   const { t } = useTranslation();
   const navLinks = [
     { to: '/', label: t('nav.home') },
@@ -28,6 +35,7 @@ function NavLinks({ mobile }: { mobile?: boolean }) {
         <Link
           key={link.to}
           to={link.to}
+          onClick={() => onNavigate?.()}
           className='text-sm font-medium text-foreground/70 hover:text-foreground transition-colors [&.active]:text-foreground [&.active]:font-bold'
         >
           {link.label}
@@ -41,6 +49,8 @@ export function AppNav() {
   const isMobile = useIsMobile();
   const { t } = useTranslation();
   const { openDialog } = useDialogContext();
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const closeMobileMenu = React.useCallback(() => setMobileMenuOpen(false), []);
 
   return (
     <header className='sticky top-0 z-40 w-full border-b-2 bg-background'>
@@ -77,7 +87,7 @@ export function AppNav() {
           )}
 
           {isMobile && (
-            <Sheet>
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button
                   variant='ghost'
@@ -94,7 +104,7 @@ export function AppNav() {
                   </SheetTitle>
                 </SheetHeader>
                 <div className='flex flex-1 flex-col'>
-                  <NavLinks mobile />
+                  <NavLinks mobile onNavigate={closeMobileMenu} />
                   <div className='flex items-center gap-2 pt-4'>
                     <LanguageToggle />
                   </div>

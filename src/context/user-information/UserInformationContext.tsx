@@ -1,12 +1,13 @@
 import { createContext } from 'react';
 import type { Asset, InvestmentData, UserObjectives } from '@/interfaces';
+import type { UsdBrlQuoteInfo } from '@/queries/useUsdBrlQuote';
 
 type UserInformationContextValue = {
   objectives?: UserObjectives;
   assets?: Array<Asset>;
   investmentSuggestion?: Array<InvestmentData>;
-  usdBrlQuote?: number;
-  handleSetUSDBRLQuote: (v: { usdBrlQuote: number }) => void;
+  usdBrlQuote?: UsdBrlQuoteInfo;
+  handleSetUSDBRLQuote: (v: UsdBrlQuoteInfo) => void;
   handleAddUserObjectives: (d: UserObjectives) => void;
   handleAddUserAsset: (d: Asset) => void;
   handleEditUserAsset: (d: Asset) => void;
