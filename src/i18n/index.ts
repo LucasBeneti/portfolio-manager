@@ -1,3 +1,4 @@
+import { startTransition } from 'react';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { STORAGE_KEYS, readRaw, writeRaw } from '@/lib/storage';
@@ -46,7 +47,9 @@ i18n.use(initReactI18next).init({
 export { i18n };
 
 export function changeLocale(locale: SupportedLocale) {
-  i18n.changeLanguage(locale);
+  startTransition(() => {
+    i18n.changeLanguage(locale);
+  });
   writeRaw(LOCALE_STORAGE_KEY, locale);
   document.documentElement.lang = locale;
 }

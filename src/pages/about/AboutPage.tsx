@@ -1,7 +1,10 @@
+import { Suspense } from 'react';
 import { ContentLayout } from '@/components/Layout/content/ContentLayout';
-import { useConvertMarkDownToText } from '@/hooks/use-convert-markdown-to-text';
-import Markdown from 'react-markdown';
 import { useLocale } from '@/i18n/useLocale';
+import {
+  MarkdownContent,
+  MarkdownSkeleton,
+} from '@/features/content/markdown-content';
 import {
   Accordion,
   AccordionContent,
@@ -17,11 +20,12 @@ export function AboutPage() {
     locale === 'pt-BR'
       ? '/about-page-content.pt-BR.md'
       : '/about-page-content.md';
-  const { text } = useConvertMarkDownToText(filepath);
   return (
     <ContentLayout>
       <section className='max-w-prose self-center story-markdown-content'>
-        {text ? <Markdown>{text}</Markdown> : null}
+        <Suspense fallback={<MarkdownSkeleton />}>
+          <MarkdownContent filepath={filepath} />
+        </Suspense>
       </section>
 
       <section className='w-full max-w-prose mt-12'>

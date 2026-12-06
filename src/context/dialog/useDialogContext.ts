@@ -1,8 +1,8 @@
-import { useContext } from 'react';
+import { use } from 'react';
 import { DialogContext } from './DialogContext';
 
 export function useDialogContext() {
-  const context = useContext(DialogContext);
+  const context = use(DialogContext);
   if (!context)
     throw new Error(
       'To use this hook, the component should be children of the DialogProvider.'
