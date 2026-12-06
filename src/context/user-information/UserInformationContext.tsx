@@ -7,7 +7,7 @@ type UserInformationContextValue = {
   assets?: Array<Asset>;
   investmentSuggestion?: Array<InvestmentData>;
   usdBrlQuote?: UsdBrlQuoteInfo;
-  handleSetUSDBRLQuote: (v: UsdBrlQuoteInfo) => void;
+  fxMissing?: boolean;
   handleAddUserObjectives: (d: UserObjectives) => void;
   handleAddUserAsset: (d: Asset) => void;
   handleEditUserAsset: (d: Asset) => void;

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Link } from '@tanstack/react-router';
-import { Menu, DollarSign, Database } from 'lucide-react';
+import { Menu, Database } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDialogContext } from '@/context/dialog';
 import {
@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/theme-toggle/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle/language-toggle';
+import { FxReadout } from '@/components/fx-readout/fx-readout';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useTranslation } from 'react-i18next';
 
@@ -63,27 +64,18 @@ export function AppNav() {
         </div>
 
         <div className='flex items-center gap-2'>
+          {!isMobile && <FxReadout />}
           <LanguageToggle />
           <ThemeToggle />
           {!isMobile && (
-            <>
-              <Button
-                variant='outline'
-                size='sm'
-                onClick={() => openDialog({ type: 'dollar-quote' })}
-              >
-                <DollarSign className='size-4' />
-                {t('nav.quote')}
-              </Button>
-              <Button
-                variant='outline'
-                size='sm'
-                onClick={() => openDialog({ type: 'manage-data' })}
-              >
-                <Database className='size-4' />
-                {t('nav.data')}
-              </Button>
-            </>
+            <Button
+              variant='outline'
+              size='sm'
+              onClick={() => openDialog({ type: 'manage-data' })}
+            >
+              <Database className='size-4' />
+              {t('nav.data')}
+            </Button>
           )}
 
           {isMobile && (
@@ -105,28 +97,21 @@ export function AppNav() {
                 </SheetHeader>
                 <div className='flex flex-1 flex-col'>
                   <NavLinks mobile onNavigate={closeMobileMenu} />
-                  <div className='flex items-center gap-2 pt-4'>
-                    <LanguageToggle />
-                  </div>
-                  <div className='mt-auto flex flex-col gap-2 border-t-2 pt-4'>
-                    <Button
-                      variant='outline'
-                      size='sm'
-                      onClick={() => openDialog({ type: 'dollar-quote' })}
-                      className='justify-start'
-                    >
-                      <DollarSign className='size-4' />
-                      {t('nav.dollarQuote')}
-                    </Button>
-                    <Button
-                      variant='outline'
-                      size='sm'
-                      onClick={() => openDialog({ type: 'manage-data' })}
-                      className='justify-start'
-                    >
-                      <Database className='size-4' />
-                      {t('nav.manageData')}
-                    </Button>
+                  <div className='mt-auto flex flex-col'>
+                    <div className='pb-2'>
+                      <LanguageToggle />
+                    </div>
+                    <div className='flex flex-col gap-2 border-t-2 pt-4'>
+                      <Button
+                        variant='outline'
+                        size='sm'
+                        onClick={() => openDialog({ type: 'manage-data' })}
+                        className='justify-start'
+                      >
+                        <Database className='size-4' />
+                        {t('nav.manageData')}
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </SheetContent>

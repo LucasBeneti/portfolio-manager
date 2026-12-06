@@ -21,9 +21,6 @@ function readStoredInvestmentSuggestions(): Array<InvestmentData> {
     STORAGE_KEYS.investmentSuggestion,
   );
 
-  // Legacy-field shim: rows persisted before the
-  // suggestedInvestimentAmount → suggestedInvestmentAmount rename still
-  // carry the old key. Safe to remove after a few release cycles.
   return (stored ?? []).map((row) => {
     const legacy = row as InvestmentData & {
       suggestedInvestimentAmount?: number;
@@ -48,14 +45,14 @@ function readStoredUsdBrlQuote(): UsdBrlQuoteInfo | undefined {
   if (stored === undefined) {
     return undefined;
   }
-  // Legacy shim: entries saved before the auto-fetch stored a bare number
-  // (always a manual save from the old form).
+
   if (typeof stored === 'number' || typeof stored === 'string') {
     const value = Number(stored);
     return Number.isFinite(value) && value > 0
       ? { value, source: 'manual' }
       : undefined;
   }
+
   if (
     typeof stored === 'object' &&
     Number.isFinite(stored.value) &&
@@ -85,9 +82,6 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
   >(readStoredUsdBrlQuote);
   const { data: autoQuote } = useUsdBrlQuote();
 
-  // Rule A: the automatic quote wins whenever it is available (fresh or
-  // cached); the stored manual value only surfaces offline or while the
-  // fetch is pending.
   const usdBrlQuote = React.useMemo(
     () => autoQuote ?? storedQuote,
     [autoQuote, storedQuote],
@@ -107,6 +101,11 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
 
   const quotes = useGetAssetsQuotes(quotableAssets);
 
+  const fxMissing = React.useMemo(() => {
+    if (usdBrlQuote) return false;
+    return storedAssets.some((asset) => quotes[asset.name]?.currency === 'USD');
+  }, [usdBrlQuote, storedAssets, quotes]);
+
   const valuedAssets = React.useMemo(() => {
     return storedAssets.map((asset) => {
       const quote = quotes[asset.name];
@@ -120,11 +119,6 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
       };
     });
   }, [storedAssets, quotes, usdBrlQuote]);
-
-  const handleSetUSDBRLQuote = React.useCallback((info: UsdBrlQuoteInfo) => {
-    setStoredQuote(info);
-    writeJson(STORAGE_KEYS.usdBrlQuote, info);
-  }, []);
 
   const handleAddUserSuggestions = React.useCallback(
     (values: { amount: number }) => {
@@ -158,7 +152,7 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
       assets: valuedAssets,
       investmentSuggestion,
       usdBrlQuote,
-      handleSetUSDBRLQuote,
+      fxMissing,
       handleAddUserObjectives: setObjectives,
       handleAddUserAsset: addAsset,
       handleEditUserAsset: editAsset,
@@ -171,7 +165,7 @@ export function UserInformationProvider(props: React.PropsWithChildren) {
       valuedAssets,
       investmentSuggestion,
       usdBrlQuote,
-      handleSetUSDBRLQuote,
+      fxMissing,
       setObjectives,
       addAsset,
       editAsset,

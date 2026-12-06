@@ -3,12 +3,13 @@ import AssetsTable from '@/components/tables/assets/page';
 import { Button } from '@/components/ui/button';
 import { useDialogContext } from '@/context/dialog';
 import { useUserInformation } from '@/context/user-information';
+import { TriangleAlert } from 'lucide-react';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export function AssetsContent() {
   const { openDialog } = useDialogContext();
-  const { assets } = useUserInformation();
+  const { assets, fxMissing } = useUserInformation();
   const { t } = useTranslation();
   const hasAssets = Boolean(assets?.length);
   return (
@@ -23,6 +24,12 @@ export function AssetsContent() {
             {t('assetsContent.addAsset')}
           </Button>
         </section>
+        {fxMissing && (
+          <p className='text-amber-800 dark:text-amber-300 text-sm flex items-center gap-2 mt-2'>
+            <TriangleAlert className='size-4 shrink-0' aria-hidden='true' />
+            {t('fx.unavailable')}
+          </p>
+        )}
         <AssetsTable />
       </section>
       {hasAssets && (

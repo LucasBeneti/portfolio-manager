@@ -38,10 +38,15 @@ export function formatUnits(value: number): string {
   return getFormatter(currentLocale(), UNITS_OPTIONS).format(value);
 }
 
-/**
- * "2 hours ago" / "há 2 horas" — relative age of a timestamp, in the
- * active locale. Used for data provenance (quotes, cache info).
- */
+const RATE_OPTIONS = {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 4,
+} as const;
+
+export function formatRate(value: number): string {
+  return getFormatter(currentLocale(), RATE_OPTIONS).format(value);
+}
+
 export function formatRelativeAge(timestamp: number): string {
   const formatter = new Intl.RelativeTimeFormat(currentLocale(), {
     numeric: 'auto',

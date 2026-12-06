@@ -3,7 +3,6 @@ import type { PropsWithChildren } from 'react';
 import { DialogContext } from './DialogContext';
 import { AssetEditDialog } from '@/features/dialogs/asset-edit-dialog';
 import { ManageDataDialog } from '@/features/dialogs/manage-data-dialog';
-import { DollarQuoteDialog } from '@/features/dialogs/dollar-quote-dialog';
 import { ConfirmDeleteAssetDialog } from '@/features/dialogs/confirm-delete-asset-dialog';
 import type { ActiveDialog } from '@/features/dialogs/active-dialog';
 
@@ -42,10 +41,6 @@ export function DialogProvider({ children }: PropsWithChildren) {
       />
       <ManageDataDialog
         isOpen={activeDialog?.type === 'manage-data'}
-        onClose={closeDialog}
-      />
-      <DollarQuoteDialog
-        isOpen={activeDialog?.type === 'dollar-quote'}
         onClose={closeDialog}
       />
       <ConfirmDeleteAssetDialog

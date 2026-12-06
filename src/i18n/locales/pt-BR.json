@@ -9,9 +9,7 @@
     "home": "Início",
     "portfolio": "Carteira",
     "about": "Sobre",
-    "quote": "Cotação",
     "data": "Dados",
-    "dollarQuote": "Cotação do Dólar",
     "manageData": "Gerenciar dados",
     "openMenu": "Abrir menu"
   },
@@ -60,9 +58,6 @@
     "calculate": "Calcular"
   },
   "quotes": {
-    "rateLabel": "Cotação (BRL por USD)",
-    "ratePlaceholder": "R$ 0,00",
-    "saveRate": "Salvar cotação",
     "sourceLabel": "Fonte",
     "sourceFrankfurter": "Frankfurter (automática)",
     "sourceAwesomeapi": "AwesomeAPI (automática)",
@@ -92,7 +87,6 @@
     "colSuggestedAmount": "Sugestão de aporte (R$)",
     "colSuggestedUnits": "Sugestão de aporte (un.)",
     "noResults": "Nenhum resultado encontrado.",
-    "rowsCount": "{{filtered}} de {{total}} linha(s)",
     "totalInvested": "Total sugerido:",
     "filterAria": "Filtrar ativos por categoria",
     "filterPlaceholder": "Filtrar por categoria",
@@ -159,10 +153,6 @@
       "title": "Gerenciar dados",
       "description": "Aqui você pode exportar todos os dados armazenados no seu navegador, ou importar um arquivo JSON com dados previamente exportados."
     },
-    "dollarQuote": {
-      "title": "Cotação do dólar atual:",
-      "description": "Esse valor é utilizado para alguns cálculos aqui, como nas sugestões de investimento."
-    },
     "confirmDelete": {
       "title": "Confirmar exclusão",
       "description": "Tem certeza que deseja excluir esse ativo? Essa ação não pode ser desfeita."
@@ -195,8 +185,6 @@
     "gradeMin": "A nota mínima é 0.",
     "gradeMax": "A nota máxima é 10.",
     "amountPositive": "O aporte deve ser um número positivo.",
-    "quoteRequired": "Informe uma cotação válida.",
-    "quotePositive": "Informe uma cotação maior que zero.",
     "selectFile": "Selecione um arquivo.",
     "fileMaxSize": "O arquivo deve ter no máximo 5MB.",
     "fileType": "Apenas arquivos JSON são permitidos.",
@@ -204,5 +192,9 @@
     "fileNoPortfolioData": "O arquivo não contém dados da carteira.",
     "fileInvalidJson": "O arquivo não é um JSON válido.",
     "importFailed": "Não foi possível importar o arquivo."
+  },
+  "fx": {
+    "readout": "USD/BRL {{value}}",
+    "unavailable": "USD/BRL indisponível — valores exibidos sem conversão"
   }
 }

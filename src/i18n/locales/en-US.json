@@ -9,9 +9,7 @@
     "home": "Home",
     "portfolio": "Portfolio",
     "about": "About",
-    "quote": "Quote",
     "data": "Data",
-    "dollarQuote": "Dollar quote",
     "manageData": "Manage data",
     "openMenu": "Open menu"
   },
@@ -60,9 +58,6 @@
     "calculate": "Calculate"
   },
   "quotes": {
-    "rateLabel": "Quote rate (BRL per USD)",
-    "ratePlaceholder": "R$ 0.00",
-    "saveRate": "Save rate",
     "sourceLabel": "Source",
     "sourceFrankfurter": "Frankfurter (automatic)",
     "sourceAwesomeapi": "AwesomeAPI (automatic)",
@@ -92,7 +87,6 @@
     "colSuggestedAmount": "Suggested contribution (R$)",
     "colSuggestedUnits": "Suggested contribution (units)",
     "noResults": "No results found.",
-    "rowsCount": "{{filtered}} of {{total}} row(s)",
     "totalInvested": "Total suggested:",
     "filterAria": "Filter assets by category",
     "filterPlaceholder": "Filter by category",
@@ -159,10 +153,6 @@
       "title": "Manage data",
       "description": "Here you can export all the data stored in your browser, or import a JSON file with previously exported data."
     },
-    "dollarQuote": {
-      "title": "Current dollar rate:",
-      "description": "This value is used in some calculations here, such as the investment suggestions."
-    },
     "confirmDelete": {
       "title": "Confirm deletion",
       "description": "Are you sure you want to delete this asset? This action cannot be undone."
@@ -195,8 +185,6 @@
     "gradeMin": "The minimum grade is 0.",
     "gradeMax": "The maximum grade is 10.",
     "amountPositive": "Amount must be a positive number.",
-    "quoteRequired": "Enter a valid quote.",
-    "quotePositive": "The quote must be greater than zero.",
     "selectFile": "Select a file.",
     "fileMaxSize": "The file must be at most 5MB.",
     "fileType": "Only JSON files are allowed.",
@@ -204,5 +192,9 @@
     "fileNoPortfolioData": "The file does not contain portfolio data.",
     "fileInvalidJson": "The file is not valid JSON.",
     "importFailed": "Could not import the file."
+  },
+  "fx": {
+    "readout": "USD/BRL {{value}}",
+    "unavailable": "USD/BRL unavailable — values shown unconverted"
   }
 }

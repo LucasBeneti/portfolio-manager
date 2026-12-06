@@ -7,5 +7,4 @@ import type { Asset } from '@/interfaces/assets';
 export type ActiveDialog =
   | { type: 'asset-edit'; asset?: Asset; isEdit?: boolean }
   | { type: 'confirm-delete'; assetId: string }
-  | { type: 'manage-data' }
-  | { type: 'dollar-quote' };
+  | { type: 'manage-data' };
