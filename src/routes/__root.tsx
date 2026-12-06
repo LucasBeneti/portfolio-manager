@@ -28,6 +28,7 @@ function RootComponent() {
 
 function RootError({ error, reset }: ErrorComponentProps) {
   const { t } = useTranslation();
+  const errorMessage = error instanceof Error ? error.message : undefined;
   return (
     <main className='flex min-h-svh w-full flex-col items-center justify-center gap-4 bg-background px-6 py-12 text-center text-foreground'>
       <h1 className='text-2xl font-semibold'>{t('errorPage.title')}</h1>
@@ -42,13 +43,13 @@ function RootError({ error, reset }: ErrorComponentProps) {
           <Link to='/'>{t('errorPage.backToHome')}</Link>
         </Button>
       </div>
-      {error?.message ? (
+      {errorMessage ? (
         <details className='mt-2 max-w-prose text-left text-sm text-muted-foreground'>
           <summary className='cursor-pointer'>
             {t('errorPage.technicalDetails')}
           </summary>
           <pre className='mt-2 overflow-x-auto whitespace-pre-wrap rounded-sm border p-3'>
-            {error.message}
+            {errorMessage}
           </pre>
         </details>
       ) : null}
