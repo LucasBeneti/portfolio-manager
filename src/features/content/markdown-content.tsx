@@ -10,7 +10,7 @@ export function MarkdownContent({ filepath }: { filepath: string }) {
 
 export function MarkdownSkeleton() {
   return (
-    <div className='flex flex-col gap-3' aria-hidden='true'>
+    <div className='flex min-h-64 flex-col gap-3' aria-hidden='true'>
       <Skeleton className='h-8 w-2/3' />
       <Skeleton className='h-4 w-full' />
       <Skeleton className='h-4 w-full' />

@@ -202,7 +202,9 @@ export function AssetsForm(props: AssetsFormProps) {
               name='currentValue'
               render={({ field }) => (
                 <FormItem className='text-foreground'>
-                  <FormLabel>{t('assetsForm.currentValue')}</FormLabel>
+                  <FormLabel className='whitespace-nowrap'>
+                    {t('assetsForm.currentValue')}
+                  </FormLabel>
                   <FormControl>
                     <NumericInput
                       value={field.value}
@@ -218,7 +220,9 @@ export function AssetsForm(props: AssetsFormProps) {
               name='grade'
               render={({ field }) => (
                 <FormItem className='text-foreground'>
-                  <FormLabel>{t('assetsForm.grade')}</FormLabel>
+                  <FormLabel className='whitespace-nowrap'>
+                    {t('assetsForm.grade')}
+                  </FormLabel>
                   <FormControl>
                     <NumericInput
                       value={field.value}
@@ -234,7 +238,9 @@ export function AssetsForm(props: AssetsFormProps) {
               name='quantity'
               render={({ field }) => (
                 <FormItem className='text-foreground'>
-                  <FormLabel>{t('assetsForm.quantity')}</FormLabel>
+                  <FormLabel className='whitespace-nowrap'>
+                    {t('assetsForm.quantity')}
+                  </FormLabel>
                   <FormControl>
                     <NumericInput
                       value={disableQuantityField ? 1 : field.value}

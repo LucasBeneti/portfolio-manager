@@ -22,7 +22,7 @@ export function AboutPage() {
       : '/about-page-content.md';
   return (
     <ContentLayout>
-      <section className='max-w-prose self-center story-markdown-content'>
+      <section className='w-full max-w-prose self-center story-markdown-content'>
         <Suspense fallback={<MarkdownSkeleton />}>
           <MarkdownContent filepath={filepath} />
         </Suspense>

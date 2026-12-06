@@ -87,18 +87,18 @@ export function AppNav() {
                   <Menu className='size-5' />
                 </Button>
               </SheetTrigger>
-              <SheetContent side='left' className='w-64'>
+              <SheetContent side='left' className='w-64 px-4 pb-6'>
                 <SheetHeader>
                   <SheetTitle className='text-left'>
                     Portfolio Manager
                   </SheetTitle>
                 </SheetHeader>
-                <div className='flex flex-col gap-6 mt-6'>
+                <div className='flex flex-1 flex-col'>
                   <NavLinks mobile />
-                  <div className='flex items-center gap-2'>
+                  <div className='flex items-center gap-2 pt-4'>
                     <LanguageToggle />
                   </div>
-                  <div className='flex flex-col gap-2 pt-4 border-t-2'>
+                  <div className='mt-auto flex flex-col gap-2 border-t-2 pt-4'>
                     <Button
                       variant='outline'
                       size='sm'
