@@ -69,3 +69,14 @@ Pushes to main build and deploy to Cloudflare Workers via GitHub Actions.
 npm run deploy does the same locally (needs CLOUDFLARE_API_TOKEN and
 CLOUDFLARE_ACCOUNT_ID).
 ```
+
+### Features I want to implement
+
+- [ ] improve app UI, now it's too simple, I need some liquid glass and shadows
+  - choose better fonts (or any that has a personality)
+- [ ] make the top menu bar, in desktop, be considerably smaller
+- [ ] enable currency choosing by user, just like language
+  - this way all the assets and investment will follow the same currency
+  - should start with USD
+- [ ] implement a way to add and mantain multiple portfolios
+  - the user should be able to choose to balance a specific one
