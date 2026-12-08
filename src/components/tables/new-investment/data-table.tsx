@@ -30,8 +30,9 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
 
   return (
     <div className='space-y-4'>
-      <div className='rounded-sm border-2 overflow-x-auto'>
-        <Table>          <TableHeader>
+      <div className='rounded-sm border-2'>
+        <Table>
+          <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
