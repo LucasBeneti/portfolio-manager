@@ -21,7 +21,7 @@ with grade 0 don't enter the suggestions.
 portfolio across the categories. For example: 45% fixed income (BRL), 25%
 Brazilian stocks, 15% US stocks, 15% FIIs.
 
-<img src="./docs/assets/goals-form-tab.png" alt="Portfolio goals tab" width="400px">
+<img src="./docs/assets/goals-form-tabs.png" alt="Portfolio goals tab" width="400px">
 
 **3. Simulate a new contribution.** In the **New contribution** tab, enter the
 amount you plan to invest. The app compares your current allocation with your
