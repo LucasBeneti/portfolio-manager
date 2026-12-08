@@ -57,7 +57,7 @@ function AssetCard({
 
   return (
     <div
-      className='rounded-lg border bg-card p-3 text-foreground shadow-1'
+      className='relative rounded-lg border bg-card px-3 py-2.5 text-foreground shadow-1'
       onTouchStart={(event) => {
         if (!onEdit) return;
         if ((event.target as HTMLElement).closest('button')) return;
@@ -72,35 +72,54 @@ function AssetCard({
         }
       }}
     >
-      <div className='flex items-start justify-between gap-2'>
-        <div className='min-w-0'>
-          <p className='break-words text-base font-semibold'>{asset.name}</p>
-          <CategoryBadge name={asset.category} className='mt-1' />
-        </div>
+      <div className='flex items-center gap-2 pr-7'>
+        <p
+          className='min-w-0 truncate whitespace-nowrap text-sm font-semibold leading-5'
+          title={asset.name}
+        >
+          {asset.name.length > 20 ? `${asset.name.slice(0, 20)}…` : asset.name}
+        </p>
+        <CategoryBadge
+          name={asset.category}
+          className='shrink-0 px-2 py-1 text-[10px] leading-none'
+        />
+      </div>
+      <div className='absolute right-1.5 top-1.5 [&_button]:size-7'>
         <AssetsTableContextualMenu asset={asset} />
       </div>
-      <dl className='mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm'>
-        <div className='col-span-2'>
-          <dt className='text-xs text-muted-foreground'>
+      <dl className='mt-2 grid grid-cols-3 gap-2'>
+        <div className='min-w-0'>
+          <dt className='text-[10px] uppercase tracking-wide text-muted-foreground'>
             {t('tables.colCurrentValue')}
           </dt>
-          <dd className='font-mono font-medium'>
+          <dd
+            className='truncate font-mono text-[13px] font-medium tabular-nums'
+            title={formatCurrency(asset.currentValue)}
+          >
             {formatCurrency(asset.currentValue)}
           </dd>
         </div>
-        <div>
-          <dt className='text-xs text-muted-foreground'>
+        <div className='min-w-0'>
+          <dt className='text-[10px] uppercase tracking-wide text-muted-foreground'>
             {t('tables.colQuantity')}
           </dt>
-          <dd className='font-mono font-medium'>
+          <dd
+            className='truncate font-mono text-[13px] font-medium tabular-nums'
+            title={formatQuantity(asset.quantity)}
+          >
             {formatQuantity(asset.quantity)}
           </dd>
         </div>
-        <div>
-          <dt className='text-xs text-muted-foreground'>
+        <div className='min-w-0'>
+          <dt className='text-[10px] uppercase tracking-wide text-muted-foreground'>
             {t('tables.colGrade')}
           </dt>
-          <dd className='font-mono font-medium'>{asset.grade}</dd>
+          <dd
+            className='truncate font-mono text-[13px] font-medium tabular-nums'
+            title={String(asset.grade)}
+          >
+            {asset.grade}
+          </dd>
         </div>
       </dl>
     </div>
