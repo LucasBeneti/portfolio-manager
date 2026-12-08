@@ -1,8 +1,6 @@
-# Organizador de Carteira
-
 Organize seus investimentos, defina metas e receba sugestões de aporte alinhadas com a sua estratégia — seus ativos, notas, metas e valores ficam armazenados apenas no seu dispositivo. Para atualizar cotações de ações e FIIs, os tickers cadastrados são enviados ao serviço de cotações; nenhum outro dado sai do navegador.
 
-### Como usar
+## Como usar
 
 **1. Cadastre seus ativos**
 
@@ -21,10 +19,10 @@ Na aba "Metas", distribua 100% da sua carteira ideal entre as categorias. Por ex
 
 Na aba "Novo aporte", informe o valor que pretende investir. O aplicativo vai comparar sua carteira atual com suas metas e sugerir quanto alocar em cada ativo, priorizando o que está mais abaixo da sua meta.
 
-### O que esperar
+## O que esperar
 
 As sugestões são calculadas com base no **déficit de alocação** de cada categoria e na **nota** de cada ativo. Quanto maior a nota, maior o peso daquele ativo dentro da sua categoria.
 
 Os resultados são **sugestões**, não recomendações. O investidor sempre tem a palavra final — analise, pondere e decida o que faz sentido para o seu momento.
 
-Mais detalhes sobre o algoritmo na página **Sobre**.
+Mais detalhes sobre o algoritmo na página [Sobre](/about).

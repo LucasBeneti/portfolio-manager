@@ -125,6 +125,7 @@ function ChartTooltipContent({
   labelFormatter,
   labelClassName,
   formatter,
+  valueFormatter,
   color,
   nameKey,
   labelKey,
@@ -135,6 +136,7 @@ function ChartTooltipContent({
     indicator?: 'line' | 'dot' | 'dashed';
     nameKey?: string;
     labelKey?: string;
+    valueFormatter?: (value: number) => string;
   } & Omit<
     RechartsPrimitive.DefaultTooltipContentProps<
       TooltipValueType,
@@ -238,12 +240,7 @@ function ChartTooltipContent({
                         />
                       )
                     )}
-                    <div
-                      className={cn(
-                        'flex flex-1 justify-between leading-none',
-                        nestLabel ? 'items-end' : 'items-center',
-                      )}
-                    >
+                    <div className='flex min-w-0 flex-1 flex-col gap-1 leading-none'>
                       <div className='grid gap-1.5'>
                         {nestLabel ? tooltipLabel : null}
                         <span className='text-muted-foreground'>
@@ -251,9 +248,11 @@ function ChartTooltipContent({
                         </span>
                       </div>
                       {item.value != null && (
-                        <span className='font-mono font-medium text-foreground tabular-nums'>
+                        <span className='font-mono text-sm font-semibold text-foreground tabular-nums'>
                           {typeof item.value === 'number'
-                            ? item.value.toLocaleString()
+                            ? valueFormatter
+                              ? valueFormatter(item.value)
+                              : item.value.toLocaleString()
                             : String(item.value)}
                         </span>
                       )}

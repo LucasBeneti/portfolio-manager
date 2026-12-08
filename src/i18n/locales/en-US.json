@@ -1,4 +1,12 @@
 {
+  "homeHero": {
+    "eyebrow": "PORTFOLIO MANAGER · ALLOCATION PLANNER",
+    "titleBefore": "Invest with a ",
+    "titleHighlight": "plan",
+    "titleAfter": ", not a guess.",
+    "subtitle": "Turn your goals into a clear suggestion for every new contribution.",
+    "cta": "Start balancing"
+  },
   "common": {
     "cancel": "Cancel",
     "delete": "Delete",

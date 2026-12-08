@@ -1,11 +1,34 @@
 import { use } from 'react';
-import Markdown from 'react-markdown';
+import { Link } from '@tanstack/react-router';
+import Markdown, { type Components } from 'react-markdown';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getMarkdown } from '@/lib/content';
 
+const markdownComponents: Components = {
+  a: ({ node, ...props }) => {
+    // react-markdown's extra `node` prop must not reach the DOM element.
+    void node;
+    const { href, children, ...rest } = props;
+    if (href === '/about') {
+      return (
+        <Link to='/about' {...rest}>
+          {children}
+        </Link>
+      );
+    }
+    return (
+      <a href={href} {...rest}>
+        {children}
+      </a>
+    );
+  },
+};
+
 export function MarkdownContent({ filepath }: { filepath: string }) {
   const text = use(getMarkdown(filepath));
-  return text ? <Markdown>{text}</Markdown> : null;
+  return text ? (
+    <Markdown components={markdownComponents}>{text}</Markdown>
+  ) : null;
 }
 
 export function MarkdownSkeleton() {

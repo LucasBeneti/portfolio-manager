@@ -124,7 +124,7 @@ export function PortfolioAllocationChart() {
           <PieChart>
             <ChartTooltip
               cursor={false}
-              content={<ChartTooltipContent hideLabel />}
+              content={<ChartTooltipContent hideLabel valueFormatter={formatCurrency} />}
             />
             <Pie
               data={formattedData}

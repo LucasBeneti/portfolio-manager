@@ -1,4 +1,12 @@
 {
+  "homeHero": {
+    "eyebrow": "GESTOR DE CARTEIRA · ALOCAÇÃO",
+    "titleBefore": "Invista com ",
+    "titleHighlight": "plano",
+    "titleAfter": ", não com palpite.",
+    "subtitle": "Transforme suas metas em uma sugestão clara para cada novo aporte.",
+    "cta": "Começar a balancear"
+  },
   "common": {
     "cancel": "Cancelar",
     "delete": "Excluir",
