@@ -1,13 +1,11 @@
 # Portfolio Manager
 
-## A personal project inspired by other portfolio-tracking tools, with the same
-
-goal: organize your assets and keep your investment allocation balanced.
+## Organize your assets and keep your investment allocation balanced.
 
 Nothing the app suggests is investment advice — you're the one making the
 decisions and taking the risks.
 
-The app can be seen [here](https://portfolio-manager.<your-subdomain>.workers.dev).
+The app can be seen [here](https://portfolio-manager.lbeneti.workers.dev/).
 
 <img src="./docs/assets/home-screen.png" alt="Portfolio Manager Home screen" width="400px">
 
