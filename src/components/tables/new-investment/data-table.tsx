@@ -30,7 +30,7 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
 
   return (
     <div className='space-y-4'>
-      <div className='rounded-sm border-2'>
+      <div className='overflow-hidden rounded-lg border bg-card shadow-1'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -86,16 +86,18 @@ export function InvestmentTable({ data }: { data?: Array<InvestmentData> }) {
             {table.getFilteredRowModel().rows.length > 0 && (
               <span>
                 {t('tables.totalInvested')}{' '}
-                {formatCurrency(
-                  table
-                    .getFilteredRowModel()
-                    .rows.reduce(
-                      (sum, row) =>
-                        sum +
-                        (row.getValue('suggestedInvestmentAmount') as number),
-                      0,
-                    ),
-                )}
+                <span className='font-mono'>
+                  {formatCurrency(
+                    table
+                      .getFilteredRowModel()
+                      .rows.reduce(
+                        (sum, row) =>
+                          sum +
+                          (row.getValue('suggestedInvestmentAmount') as number),
+                        0,
+                      ),
+                  )}
+                </span>
               </span>
             )}
           </div>

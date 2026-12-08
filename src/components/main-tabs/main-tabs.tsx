@@ -13,7 +13,7 @@ export function MainTabs() {
     <Tabs
       value={activeTab}
       onValueChange={setActiveTab}
-      className='w-full md:w-[80%] mx-auto max-w-5xl flex flex-col gap-4 mt-4'
+      className='mx-auto mt-4 flex w-full max-w-[var(--content-max)] flex-col gap-4'
     >
       <TabsList className='w-full md:max-w-[400px]'>
         <TabsTrigger value='assets'>{t('tabs.assets')}</TabsTrigger>

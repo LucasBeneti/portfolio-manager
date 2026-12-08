@@ -21,10 +21,14 @@ export function CategoryBadge(props: CategoryBadgeProps) {
     <span
       data-slot='category-badge'
       className={cn(
-        'category-badge inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-semibold',
+        'category-badge inline-flex items-center rounded-pill border px-2.5 py-0.5 text-xs font-medium',
         className,
       )}
-      style={chartColor ? ({ '--badge-color': chartColor } as React.CSSProperties) : undefined}
+      style={
+        chartColor
+          ? ({ '--badge-color': chartColor } as React.CSSProperties)
+          : undefined
+      }
     >
       {assetTitle}
     </span>

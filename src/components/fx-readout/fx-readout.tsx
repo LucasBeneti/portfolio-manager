@@ -22,18 +22,16 @@ export function FxReadout() {
   const age = updatedAt
     ? ` · ${t('quotes.updatedAt', { when: formatRelativeAge(updatedAt) })}`
     : '';
+  const rate = formatRate(usdBrlQuote.value);
+  const fullContext = `${t('fx.readout', { value: rate })} · ${t('quotes.sourceLabel')}: ${sourceLabel}${age}`;
 
   return (
     <span
-      className='hidden text-xs text-muted-foreground lg:inline'
-      title={`${t('quotes.sourceLabel')}: ${sourceLabel}${age}`}
+      className='hidden font-mono text-xs tabular-nums text-muted-foreground lg:inline'
+      title={fullContext}
+      aria-label={fullContext}
     >
-      {t('fx.readout', { value: formatRate(usdBrlQuote.value) })}
-      <span className='hidden xl:inline'>
-        {' '}
-        · {sourceLabel}
-        {age}
-      </span>
+      {rate}
     </span>
   );
 }

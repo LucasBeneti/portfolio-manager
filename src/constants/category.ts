@@ -1,5 +1,5 @@
 /**
- * Category chrome (option B, monochrome treatment): the badge hue is the
+ * Category chrome (option B): the badge hue is the
  * chart series color — the badge tint points at the same `--chart-*` var the
  * donut uses, so a row and its slice agree. The tonal background/text/border
  * math lives in the `.category-badge` rule in index.css; only the hue is set

@@ -48,7 +48,7 @@ function RootError({ error, reset }: ErrorComponentProps) {
           <summary className='cursor-pointer'>
             {t('errorPage.technicalDetails')}
           </summary>
-          <pre className='mt-2 overflow-x-auto whitespace-pre-wrap rounded-sm border p-3'>
+          <pre className='mt-2 overflow-x-auto whitespace-pre-wrap rounded-md border p-3'>
             {errorMessage}
           </pre>
         </details>

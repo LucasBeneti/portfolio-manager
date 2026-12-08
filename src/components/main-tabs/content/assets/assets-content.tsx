@@ -13,8 +13,8 @@ export function AssetsContent() {
   const { t } = useTranslation();
   const hasAssets = Boolean(assets?.length);
   return (
-    <section className='flex flex-col xl:flex-row gap-4'>
-      <section className='flex-1 min-w-0'>
+    <section className='flex flex-col gap-4 xl:flex-row'>
+      <section className='min-w-0 flex-1'>
         <section className='flex justify-between items-center gap-3'>
           <p className='text-foreground text-2xl font-semibold'>
             {t('assetsContent.heading')}
@@ -33,7 +33,7 @@ export function AssetsContent() {
         <AssetsTable />
       </section>
       {hasAssets && (
-        <section className='flex justify-between items-center self-stretch xl:self-baseline'>
+        <section className='order-first flex items-center justify-center self-stretch xl:order-last xl:w-[320px] xl:shrink-0 xl:self-start'>
           <PortfolioAllocationChart />
         </section>
       )}

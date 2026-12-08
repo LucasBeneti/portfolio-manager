@@ -18,7 +18,7 @@ export function PWAInstallBanner() {
   };
 
   return (
-    <div className='rounded-sm border bg-card text-card-foreground p-4 md:p-5 mb-6'>
+    <div className='mb-6 rounded-lg border bg-card p-4 text-card-foreground shadow-1 md:p-5'>
       <div className='flex flex-col gap-3'>
         <div className='flex items-start gap-3'>
           <Smartphone className='size-5 shrink-0 mt-0.5' />

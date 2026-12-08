@@ -32,7 +32,9 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const amount = row.getValue('currentAmount') as number;
-      return <div className='text-right'>{formatCurrency(amount)}</div>;
+      return (
+        <div className='text-right font-mono'>{formatCurrency(amount)}</div>
+      );
     },
   },
   {
@@ -44,7 +46,9 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const price = row.getValue('currentPrice') as number;
-      return <div className='text-right'>{formatCurrency(price)}</div>;
+      return (
+        <div className='text-right font-mono'>{formatCurrency(price)}</div>
+      );
     },
   },
   {
@@ -54,7 +58,11 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const grade = row.getValue('grade') as number;
-      return <div className='text-right tabular-nums'>{grade.toFixed(1)}</div>;
+      return (
+        <div className='text-right font-mono tabular-nums'>
+          {grade.toFixed(1)}
+        </div>
+      );
     },
   },
   {
@@ -66,7 +74,9 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const amount = row.getValue('suggestedInvestmentAmount') as number;
-      return <div className='text-right'>{formatCurrency(amount)}</div>;
+      return (
+        <div className='text-right font-mono'>{formatCurrency(amount)}</div>
+      );
     },
   },
   {
@@ -78,7 +88,7 @@ export const columns: ColumnDef<InvestmentData>[] = [
     ),
     cell: ({ row }) => {
       const units = row.getValue('suggestedUnitsAmount') as number;
-      return <div className='text-right'>{formatUnits(units)}</div>;
+      return <div className='text-right font-mono'>{formatUnits(units)}</div>;
     },
   },
 ];

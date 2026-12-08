@@ -183,7 +183,7 @@ export function ImportExportUserDataForm() {
             />
             <label
               htmlFor='file-upload'
-              className='flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-border rounded-lg cursor-pointer hover:border-foreground/40 hover:bg-accent/50 transition-colors'
+              className='flex flex-col items-center justify-center w-full h-32 rounded-lg border border-dashed border-border cursor-pointer hover:border-foreground/40 hover:bg-accent/50 transition-colors'
             >
               <Upload className='w-8 h-8 text-muted-foreground mb-2' />
               <span className='text-sm text-foreground'>

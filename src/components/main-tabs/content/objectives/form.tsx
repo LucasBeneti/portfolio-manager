@@ -84,11 +84,11 @@ export function ObjectivesForm() {
       <p className='text-muted-foreground'>{t('objectives.description')}</p>
 
       <section className='flex gap-6'>
-        <p className='text-xl font-bold text-foreground'>
+        <p className='self-center font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground'>
           {t('objectives.totalLabel')}
         </p>
         <p
-          className={`text-xl font-bold ${
+          className={`font-mono text-xl font-semibold ${
             isTotalAllocationInvalid
               ? 'text-destructive dark:text-red-400'
               : 'text-foreground'
@@ -97,12 +97,12 @@ export function ObjectivesForm() {
           {totalAllocation}%
         </p>
         {isTotalAllocationInvalid && (
-          <p className='text-destructive dark:text-red-400 font-bold'>
+          <p className='font-medium text-destructive dark:text-red-400'>
             {t('objectives.mustBe100')}
           </p>
         )}
         {isTotalAllocationLessThan100 && (
-          <p className='text-amber-800 dark:text-amber-300 font-bold'>
+          <p className='font-medium text-amber-800 dark:text-amber-300'>
             {t('objectives.remaining', { remaining: 100 - totalAllocation })}
           </p>
         )}
@@ -120,7 +120,7 @@ export function ObjectivesForm() {
               className='text-foreground w-full flex flex-col gap-4 md:flex-row md:justify-between'
               key={`${key}_${index}`}
             >
-              <Label htmlFor={key} className='font-bold text-lg md:text-md'>
+              <Label htmlFor={key} className='text-lg font-semibold'>
                 {categoryLabel}: {watchedValues[key as Category][0]}%
               </Label>
               <Controller

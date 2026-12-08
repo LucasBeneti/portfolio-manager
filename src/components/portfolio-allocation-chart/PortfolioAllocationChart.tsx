@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { ArrowUp, ArrowDown, Check } from 'lucide-react';
-import { Label, Pie, PieChart } from 'recharts';
+import { Pie, PieChart } from 'recharts';
 
 import {
   Card,
@@ -87,7 +87,7 @@ export function PortfolioAllocationChart() {
 
   if (totalInvested === 0) {
     return (
-      <Card className='flex w-full flex-col xl:w-auto xl:min-w-[300px]'>
+      <Card className='glass-surface flex w-full flex-col rounded-xl xl:w-auto xl:min-w-[300px]'>
         <CardHeader className='items-center pb-0'>
           <CardTitle className='text-2xl text-center'>
             {t('chart.title')}
@@ -103,12 +103,17 @@ export function PortfolioAllocationChart() {
   }
 
   return (
-    <Card className='flex w-full flex-col xl:w-auto xl:min-w-[300px]'>
+    <Card className='glass-surface flex w-full flex-col rounded-xl xl:w-auto xl:min-w-[300px]'>
       <CardHeader className='items-center pb-0'>
-        <CardTitle className='text-2xl text-center'>
+        <CardTitle className='text-center font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground'>
           {t('chart.title')}
         </CardTitle>
-        <p className='sr-only'>{t('chart.totalSr', { total: formattedTotal })}</p>
+        <p className='text-center font-mono text-3xl font-semibold tracking-tight tabular-nums'>
+          {formattedTotal}
+        </p>
+        <p className='sr-only'>
+          {t('chart.totalSr', { total: formattedTotal })}
+        </p>
       </CardHeader>
       <CardContent className='flex-1 pb-0'>
         <ChartContainer
@@ -130,37 +135,7 @@ export function PortfolioAllocationChart() {
               strokeWidth={8}
               isAnimationActive={false}
               rootTabIndex={-1}
-            >
-              <Label
-                content={({ viewBox }) => {
-                  if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
-                    return (
-                      <text
-                        x={viewBox.cx}
-                        y={viewBox.cy}
-                        textAnchor='middle'
-                        dominantBaseline='middle'
-                      >
-                        <tspan
-                          x={viewBox.cx}
-                          y={viewBox.cy}
-                          className='fill-foreground text-lg font-bold'
-                        >
-                          {formattedTotal}
-                        </tspan>
-                        <tspan
-                          x={viewBox.cx}
-                          y={(viewBox.cy || 0) + 24}
-                          className='fill-muted-foreground'
-                        >
-                          {t('chart.centerLabel')}
-                        </tspan>
-                      </text>
-                    );
-                  }
-                }}
-              />
-            </Pie>
+            />
           </PieChart>
         </ChartContainer>
       </CardContent>
@@ -234,13 +209,13 @@ function ChartFooterCategoryData(props: ChartFooterCategoryDataProps) {
             <div className='flex items-center gap-2'>
               <span
                 aria-hidden='true'
-                className='h-3 w-3 shrink-0 rounded-xs'
+                className='size-2.5 shrink-0 rounded-full'
                 style={{ backgroundColor: i.fill }}
               />
               <span className='flex-1'>
                 {labelKey ? t(labelKey) : i.investment}
               </span>
-              <span className='font-bold tabular-nums'>
+              <span className='font-mono font-medium tabular-nums'>
                 {percentInvested.toFixed(2)}%
               </span>
             </div>

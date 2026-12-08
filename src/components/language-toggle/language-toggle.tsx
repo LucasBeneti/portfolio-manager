@@ -36,7 +36,11 @@ export function LanguageToggle() {
         {LOCALE_OPTIONS.map((option) => (
           <DropdownMenuItem
             key={option.value}
-            className={option.value === activeLocale ? 'font-bold' : ''}
+            className={
+              option.value === activeLocale
+                ? 'bg-accent font-medium text-accent-foreground'
+                : ''
+            }
             onClick={() => changeLocale(option.value)}
           >
             {option.label}

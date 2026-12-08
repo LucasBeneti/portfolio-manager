@@ -57,7 +57,7 @@ function AssetCard({
 
   return (
     <div
-      className='rounded-sm border-2 p-3 text-foreground'
+      className='rounded-lg border bg-card p-3 text-foreground shadow-1'
       onTouchStart={(event) => {
         if (!onEdit) return;
         if ((event.target as HTMLElement).closest('button')) return;
@@ -74,7 +74,7 @@ function AssetCard({
     >
       <div className='flex items-start justify-between gap-2'>
         <div className='min-w-0'>
-          <p className='break-words text-base font-bold'>{asset.name}</p>
+          <p className='break-words text-base font-semibold'>{asset.name}</p>
           <CategoryBadge name={asset.category} className='mt-1' />
         </div>
         <AssetsTableContextualMenu asset={asset} />
@@ -84,19 +84,23 @@ function AssetCard({
           <dt className='text-xs text-muted-foreground'>
             {t('tables.colCurrentValue')}
           </dt>
-          <dd className='font-medium'>{formatCurrency(asset.currentValue)}</dd>
+          <dd className='font-mono font-medium'>
+            {formatCurrency(asset.currentValue)}
+          </dd>
         </div>
         <div>
           <dt className='text-xs text-muted-foreground'>
             {t('tables.colQuantity')}
           </dt>
-          <dd className='font-medium'>{formatQuantity(asset.quantity)}</dd>
+          <dd className='font-mono font-medium'>
+            {formatQuantity(asset.quantity)}
+          </dd>
         </div>
         <div>
           <dt className='text-xs text-muted-foreground'>
             {t('tables.colGrade')}
           </dt>
-          <dd className='font-medium'>{asset.grade}</dd>
+          <dd className='font-mono font-medium'>{asset.grade}</dd>
         </div>
       </dl>
     </div>
@@ -132,17 +136,15 @@ export function DataTable({
 
   if (!rows.length) {
     return (
-      <div className='rounded-sm border-2'>
-        {emptyState ?? (
-          <NoResultsMessage />
-        )}
+      <div className='rounded-lg border bg-card'>
+        {emptyState ?? <NoResultsMessage />}
       </div>
     );
   }
 
   return (
     <>
-      <div className='hidden rounded-sm border-2 lg:block'>
+      <div className='hidden overflow-hidden rounded-lg border bg-card shadow-1 lg:block'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

@@ -51,7 +51,7 @@ export function NewInvestmentForm() {
           name='amount'
           render={({ field }) => (
             <FormItem>
-              <FormLabel className='text-foreground font-bold'>
+              <FormLabel className='text-foreground font-semibold'>
                 {t('newInvestment.amountLabel')}
               </FormLabel>
               <FormControl>
@@ -60,7 +60,7 @@ export function NewInvestmentForm() {
                   {...field}
                   onChange={handleValueChange}
                   value={amount > 0 ? formatCurrency(amount) : ''}
-                  className='text-foreground max-w-32'
+                  className='max-w-40 font-mono text-foreground'
                 />
               </FormControl>
               <TranslatedFormMessage />

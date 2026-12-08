@@ -16,6 +16,9 @@ import { FxReadout } from '@/components/fx-readout/fx-readout';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useTranslation } from 'react-i18next';
 
+const navLinkClass =
+  'rounded-pill px-3 py-1.5 text-sm font-medium text-foreground/70 transition-colors hover:bg-accent/70 hover:text-foreground [&.active]:bg-accent [&.active]:text-accent-foreground';
+
 function NavLinks({
   mobile,
   onNavigate,
@@ -31,13 +34,13 @@ function NavLinks({
   ];
 
   return (
-    <nav className={mobile ? 'flex flex-col gap-2' : 'flex items-center gap-6'}>
+    <nav className={mobile ? 'flex flex-col gap-1' : 'flex items-center gap-1'}>
       {navLinks.map((link) => (
         <Link
           key={link.to}
           to={link.to}
           onClick={() => onNavigate?.()}
-          className='text-sm font-medium text-foreground/70 hover:text-foreground transition-colors [&.active]:text-foreground [&.active]:font-bold'
+          className={navLinkClass}
         >
           {link.label}
         </Link>
@@ -54,16 +57,19 @@ export function AppNav() {
   const closeMobileMenu = React.useCallback(() => setMobileMenuOpen(false), []);
 
   return (
-    <header className='sticky top-0 z-40 w-full border-b-2 bg-background'>
-      <div className='flex h-14 items-center justify-between px-4 md:px-6'>
-        <div className='flex items-center gap-6'>
-          <Link to='/' className='text-base font-bold text-foreground'>
+    <header className='sticky top-0 z-40 w-full'>
+      <div className='mx-auto flex h-14 w-full max-w-[var(--shell-max)] items-center justify-between gap-2 rounded-b-xl border-x border-b border-t-0 border-border glass-surface px-4 md:h-12 md:px-8'>
+        <div className='flex items-center gap-4 md:gap-6'>
+          <Link
+            to='/'
+            className='text-base font-semibold tracking-tight text-foreground'
+          >
             Portfolio Manager
           </Link>
           {!isMobile && <NavLinks />}
         </div>
 
-        <div className='flex items-center gap-2'>
+        <div className='flex items-center gap-1.5'>
           {!isMobile && <FxReadout />}
           <LanguageToggle />
           <ThemeToggle />
@@ -85,6 +91,7 @@ export function AppNav() {
                   variant='ghost'
                   size='icon'
                   aria-label={t('nav.openMenu')}
+                  className='size-8'
                 >
                   <Menu className='size-5' />
                 </Button>
@@ -101,7 +108,7 @@ export function AppNav() {
                     <div className='pb-2'>
                       <LanguageToggle />
                     </div>
-                    <div className='flex flex-col gap-2 border-t-2 pt-4'>
+                    <div className='flex flex-col gap-2 border-t pt-4'>
                       <Button
                         variant='outline'
                         size='sm'

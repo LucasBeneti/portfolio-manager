@@ -8,7 +8,7 @@ export function ContentLayout(props: ContentLayoutProps) {
   const { children } = props;
   return (
     <section
-      className={`flex flex-col flex-1 items-center px-4 md:px-8 w-full py-4 md:py-8 text-foreground`}
+      className={`mx-auto flex w-full max-w-[var(--content-max)] flex-1 flex-col items-center px-4 py-4 text-foreground md:px-8 md:py-8`}
     >
       {children}
     </section>

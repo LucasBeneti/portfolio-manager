@@ -37,7 +37,9 @@ export const columns: ColumnDef<Asset>[] = [
       const currentValue = parseFloat(row.getValue('currentValue'));
       const formatted = formatCurrency(currentValue);
 
-      return <div className='text-right font-medium'>{formatted}</div>;
+      return (
+        <div className='text-right font-mono font-medium'>{formatted}</div>
+      );
     },
   },
   {
@@ -48,18 +50,18 @@ export const columns: ColumnDef<Asset>[] = [
     cell: ({ row }) => {
       const currentValue = parseFloat(row.getValue('quantity'));
 
-      return <div className='text-right font-medium'>{currentValue}</div>;
+      return (
+        <div className='text-right font-mono font-medium'>{currentValue}</div>
+      );
     },
   },
   {
     accessorKey: 'grade',
-    header: () => (
-      <div className='text-right'>{i18n.t('tables.colGrade')}</div>
-    ),
+    header: () => <div className='text-right'>{i18n.t('tables.colGrade')}</div>,
     cell: ({ row }) => {
       const grade = parseFloat(row.getValue('grade'));
 
-      return <div className='text-right font-medium'>{grade}</div>;
+      return <div className='text-right font-mono font-medium'>{grade}</div>;
     },
   },
   {
